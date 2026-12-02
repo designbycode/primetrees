@@ -17,7 +17,7 @@ export default function Wrapper({
     return (
         <Component
             className={cn(
-                "mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8",
+                "mx-auto max-w-350 w-full px-4 sm:px-6 lg:px-8",
                 className,
             )}
             {...props}

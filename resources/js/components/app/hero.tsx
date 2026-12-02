@@ -1,71 +1,69 @@
-import Wrapper from "@/components/app/wrapper.tsx";
-import { Button } from "@/components/ui/button";
 import { Link } from "@inertiajs/react";
-import { trees, visit } from "@/routes";
-import { ArrowRight, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { availabilityList } from "@/routes";
+import Wrapper from "@/components/app/wrapper";
+import { useQuoteBasket } from "@/hooks/use-quote-basket";
 
 export default function Hero() {
+    const { openQuoteDrawer } = useQuoteBasket();
+
     return (
-        <Wrapper>
-            <div className="mb-14 text-left w-full pt-6 md:pt-10">
-                <div className="flex items-center gap-1.5 mb-3">
-                    <span className="inline-flex items-center gap-1.5 text-primary text-xs font-mono font-bold tracking-wider uppercase bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
-                        <ShieldCheck className="size-3.5" /> Wholesale Trees &
-                        Shrubs in Bulk • Cape Town & Paarl
-                    </span>
-                </div>
+        <section className="relative w-full overflow-hidden bg-nat-dark text-nat-on-dark">
+            {/* Full-bleed nursery photograph */}
+            <img
+                src="/images/nursery/hero-nursery.jpg"
+                alt="Rows of mature wholesale trees growing at Prime Trees Nursery in Paarl"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+                fetchPriority="high"
+            />
 
-                {/* Big Bold Typography */}
-                <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-[95px] font-geist font-black tracking-tighter uppercase leading-[0.85] text-foreground wrap-break-word">
-                    NATURE&apos;S{" "}
-                    <span className="text-primary">SCULPTURE</span>
-                    <br />
-                    BORN <span>FOR LANDSCAPES</span>
-                </h2>
+            {/* Dark gradient overlay for WCAG AA text legibility */}
+            <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-r from-nat-dark/92 via-nat-dark/75 to-nat-dark/40"
+            />
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6 items-start">
-                    <div className="lg:col-span-8">
-                        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed font-sans max-w-3xl">
-                            Prime Trees grows and supplies large volumes of
-                            uniform, top-quality trees and shrubs — from compact
-                            100L specimens to mature 2000L trees. We supply
-                            landscape architects, contractors, property
-                            developers, schools, and municipalities at
-                            competitive wholesale prices, while also offering
-                            mature 2000L trees directly to the public.
-                        </p>
+            <Wrapper className="relative z-10 py-20 sm:py-28 lg:py-36">
+                <div className="max-w-3xl">
+                    <p className="nat-eyebrow nat-eyebrow--on-dark mb-4">
+                        Paarl Wholesale Tree Nursery · Est. 2014
+                    </p>
 
-                        <div className="flex flex-wrap gap-4 mt-8">
-                            <Button
-                                asChild
-                                size="lg"
-                                className="h-12 px-6 rounded-xl font-semibold bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/10 flex items-center gap-2 group transition-all active:scale-95 cursor-pointer border-none"
-                            >
-                                <Link href={trees.url()}>
-                                    Explore Species Directory
-                                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                                </Link>
-                            </Button>
-                            <Button
-                                asChild
-                                variant="outline"
-                                size="lg"
-                                className="h-12 px-6 rounded-xl font-semibold bg-background border border-border text-foreground hover:bg-muted transition-all active:scale-95 cursor-pointer flex items-center gap-2"
-                            >
-                                <Link
-                                    href={visit.url()}
-                                    className="flex items-center gap-2"
-                                >
-                                    <Phone className="w-4 h-4" />
-                                    Contact Sales Team
-                                </Link>
-                            </Button>
-                        </div>
+                    <h1
+                        className="font-serif-display font-medium tracking-[-0.02em] leading-[1.06] text-nat-on-dark"
+                        style={{ fontSize: "clamp(2.5rem, 5.4vw, 4.5rem)" }}
+                    >
+                        Wholesale trees in bulk quantities, grown for
+                        landscapes.
+                    </h1>
+
+                    <p className="mt-5 text-base sm:text-lg text-nat-on-dark/90 leading-relaxed max-w-2xl">
+                        Prime Trees produces and supplies uniform, top-grade
+                        trees and shrubs from 100L to 2000L for landscape
+                        architects, contractors, property developers, schools,
+                        and municipalities, as well as 2000L mature trees to the
+                        public.
+                    </p>
+
+                    <div className="mt-8 flex flex-wrap items-center gap-4">
+                        <Link
+                            href={availabilityList.url()}
+                            className="nat-btn nat-btn--accent"
+                        >
+                            <span>View availability</span>
+                            <ArrowRight className="size-4" aria-hidden="true" />
+                        </Link>
+
+                        <button
+                            type="button"
+                            onClick={openQuoteDrawer}
+                            className="nat-btn nat-btn--on-dark"
+                        >
+                            Request a quote
+                        </button>
                     </div>
-
-                    {/* Stats Grid inside Hero */}
                 </div>
-            </div>
-        </Wrapper>
+            </Wrapper>
+        </section>
     );
 }

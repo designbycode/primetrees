@@ -1,16 +1,15 @@
 import { Head, Link, createInertiaApp, usePage } from "@inertiajs/react";
 import createServer from "@inertiajs/react/server";
 import { renderToString } from "react-dom/server";
-import React, { Suspense, useEffect, useState, useSyncExternalStore } from "react";
-import { CircleCheckIcon, Home, InfoIcon, LayoutDashboard, List, Loader2Icon, MapPin, Menu, Monitor, Moon, OctagonXIcon, Phone, Sun, TreeDeciduous, Trees, TriangleAlertIcon, X } from "lucide-react";
-import { cva } from "class-variance-authority";
-import { Slot, Tooltip } from "radix-ui";
+import React, { Suspense, createContext, useCallback, useContext, useEffect, useState } from "react";
+import { CircleCheckIcon, Clock, InfoIcon, Loader2Icon, MapPin, Menu, Minus, OctagonXIcon, Phone, Plus, ShoppingBag, Trash2, TriangleAlertIcon, X } from "lucide-react";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { Fragment, jsx, jsxs } from "react/jsx-runtime";
-import { useTheme } from "next-themes";
-import { Toaster } from "sonner";
-//#region node_modules/laravel-vite-plugin/inertia-helpers/index.js
+import { jsx, jsxs } from "react/jsx-runtime";
+import { Toaster as Toaster$1, toast } from "sonner";
+import { AnimatePresence, motion } from "motion/react";
+import { Tooltip } from "radix-ui";
+// node_modules/laravel-vite-plugin/inertia-helpers/index.js
 async function resolvePageComponent(path, pages) {
 	for (const p of Array.isArray(path) ? path : [path]) {
 		const page = pages[p];
@@ -19,8 +18,7 @@ async function resolvePageComponent(path, pages) {
 	}
 	throw new Error(`Page not found: ${path}`);
 }
-//#endregion
-//#region resources/js/wayfinder/index.ts
+// resources/js/wayfinder/index.ts
 var urlDefaults = () => ({});
 var getValue = (value) => {
 	if (value === true) return "1";
@@ -71,8 +69,7 @@ var applyUrlDefaults = (existing) => {
 	for (const key in defaultParams) if (existingParams[key] === void 0 && defaultParams[key] !== void 0) existingParams[key] = defaultParams[key];
 	return existingParams;
 };
-//#endregion
-//#region resources/js/routes/index.ts
+// resources/js/routes/index.ts
 /**
 * @see \App\Http\Controllers\HomePageIndexController::__invoke
 * @see app/Http/Controllers/HomePageIndexController.php:13
@@ -110,6 +107,45 @@ home.get = (options) => ({
 */
 home.head = (options) => ({
 	url: home.url(options),
+	method: "head"
+});
+/**
+* @see \App\Http\Controllers\AboutPageIndexController::__invoke
+* @see app/Http/Controllers/AboutPageIndexController.php:13
+* @route '/about'
+*/
+var about = (options) => ({
+	url: about.url(options),
+	method: "get"
+});
+about.definition = {
+	methods: ["get", "head"],
+	url: "/about"
+};
+/**
+* @see \App\Http\Controllers\AboutPageIndexController::__invoke
+* @see app/Http/Controllers/AboutPageIndexController.php:13
+* @route '/about'
+*/
+about.url = (options) => {
+	return about.definition.url + queryParams(options);
+};
+/**
+* @see \App\Http\Controllers\AboutPageIndexController::__invoke
+* @see app/Http/Controllers/AboutPageIndexController.php:13
+* @route '/about'
+*/
+about.get = (options) => ({
+	url: about.url(options),
+	method: "get"
+});
+/**
+* @see \App\Http\Controllers\AboutPageIndexController::__invoke
+* @see app/Http/Controllers/AboutPageIndexController.php:13
+* @route '/about'
+*/
+about.head = (options) => ({
+	url: about.url(options),
 	method: "head"
 });
 /**
@@ -152,6 +188,84 @@ trees.head = (options) => ({
 	method: "head"
 });
 /**
+* @see \App\Http\Controllers\AvailabilityIndexController::__invoke
+* @see app/Http/Controllers/AvailabilityIndexController.php:14
+* @route '/availability-list'
+*/
+var availabilityList = (options) => ({
+	url: availabilityList.url(options),
+	method: "get"
+});
+availabilityList.definition = {
+	methods: ["get", "head"],
+	url: "/availability-list"
+};
+/**
+* @see \App\Http\Controllers\AvailabilityIndexController::__invoke
+* @see app/Http/Controllers/AvailabilityIndexController.php:14
+* @route '/availability-list'
+*/
+availabilityList.url = (options) => {
+	return availabilityList.definition.url + queryParams(options);
+};
+/**
+* @see \App\Http\Controllers\AvailabilityIndexController::__invoke
+* @see app/Http/Controllers/AvailabilityIndexController.php:14
+* @route '/availability-list'
+*/
+availabilityList.get = (options) => ({
+	url: availabilityList.url(options),
+	method: "get"
+});
+/**
+* @see \App\Http\Controllers\AvailabilityIndexController::__invoke
+* @see app/Http/Controllers/AvailabilityIndexController.php:14
+* @route '/availability-list'
+*/
+availabilityList.head = (options) => ({
+	url: availabilityList.url(options),
+	method: "head"
+});
+/**
+* @see \App\Http\Controllers\TestimonialsPageIndexController::__invoke
+* @see app/Http/Controllers/TestimonialsPageIndexController.php:13
+* @route '/testimonials'
+*/
+var testimonials = (options) => ({
+	url: testimonials.url(options),
+	method: "get"
+});
+testimonials.definition = {
+	methods: ["get", "head"],
+	url: "/testimonials"
+};
+/**
+* @see \App\Http\Controllers\TestimonialsPageIndexController::__invoke
+* @see app/Http/Controllers/TestimonialsPageIndexController.php:13
+* @route '/testimonials'
+*/
+testimonials.url = (options) => {
+	return testimonials.definition.url + queryParams(options);
+};
+/**
+* @see \App\Http\Controllers\TestimonialsPageIndexController::__invoke
+* @see app/Http/Controllers/TestimonialsPageIndexController.php:13
+* @route '/testimonials'
+*/
+testimonials.get = (options) => ({
+	url: testimonials.url(options),
+	method: "get"
+});
+/**
+* @see \App\Http\Controllers\TestimonialsPageIndexController::__invoke
+* @see app/Http/Controllers/TestimonialsPageIndexController.php:13
+* @route '/testimonials'
+*/
+testimonials.head = (options) => ({
+	url: testimonials.url(options),
+	method: "head"
+});
+/**
 * @see \App\Http\Controllers\VisitPageIndexController::__invoke
 * @see app/Http/Controllers/VisitPageIndexController.php:13
 * @route '/visit'
@@ -191,46 +305,45 @@ visit.head = (options) => ({
 	method: "head"
 });
 /**
-* @see \App\Http\Controllers\AvailabilityIndexController::__invoke
-* @see app/Http/Controllers/AvailabilityIndexController.php:14
-* @route '/availability-list'
+* @see \App\Http\Controllers\PrivacyPolicyPageIndexController::__invoke
+* @see app/Http/Controllers/PrivacyPolicyPageIndexController.php:13
+* @route '/privacy-policy'
 */
-var availabilityList = (options) => ({
-	url: availabilityList.url(options),
+var privacyPolicy = (options) => ({
+	url: privacyPolicy.url(options),
 	method: "get"
 });
-availabilityList.definition = {
+privacyPolicy.definition = {
 	methods: ["get", "head"],
-	url: "/availability-list"
+	url: "/privacy-policy"
 };
 /**
-* @see \App\Http\Controllers\AvailabilityIndexController::__invoke
-* @see app/Http/Controllers/AvailabilityIndexController.php:14
-* @route '/availability-list'
+* @see \App\Http\Controllers\PrivacyPolicyPageIndexController::__invoke
+* @see app/Http/Controllers/PrivacyPolicyPageIndexController.php:13
+* @route '/privacy-policy'
 */
-availabilityList.url = (options) => {
-	return availabilityList.definition.url + queryParams(options);
+privacyPolicy.url = (options) => {
+	return privacyPolicy.definition.url + queryParams(options);
 };
 /**
-* @see \App\Http\Controllers\AvailabilityIndexController::__invoke
-* @see app/Http/Controllers/AvailabilityIndexController.php:14
-* @route '/availability-list'
+* @see \App\Http\Controllers\PrivacyPolicyPageIndexController::__invoke
+* @see app/Http/Controllers/PrivacyPolicyPageIndexController.php:13
+* @route '/privacy-policy'
 */
-availabilityList.get = (options) => ({
-	url: availabilityList.url(options),
+privacyPolicy.get = (options) => ({
+	url: privacyPolicy.url(options),
 	method: "get"
 });
 /**
-* @see \App\Http\Controllers\AvailabilityIndexController::__invoke
-* @see app/Http/Controllers/AvailabilityIndexController.php:14
-* @route '/availability-list'
+* @see \App\Http\Controllers\PrivacyPolicyPageIndexController::__invoke
+* @see app/Http/Controllers/PrivacyPolicyPageIndexController.php:13
+* @route '/privacy-policy'
 */
-availabilityList.head = (options) => ({
-	url: availabilityList.url(options),
+privacyPolicy.head = (options) => ({
+	url: privacyPolicy.url(options),
 	method: "head"
 });
-//#endregion
-//#region resources/js/lib/utils.ts
+// resources/js/lib/utils.ts
 function cn(...inputs) {
 	return twMerge(clsx(inputs));
 }
@@ -239,130 +352,16 @@ function toUrl(href) {
 	if (href && typeof href.toString === "function") return href.toString();
 	return String(href);
 }
-//#endregion
-//#region resources/js/components/ui/button.tsx
-var buttonVariants = cva("group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4", {
-	variants: {
-		variant: {
-			default: "bg-primary text-primary-foreground hover:bg-primary/80",
-			outline: "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-			secondary: "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
-			ghost: "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
-			destructive: "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-			link: "text-primary underline-offset-4 hover:underline"
-		},
-		size: {
-			default: "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-			xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-			sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-			lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-			icon: "size-8",
-			"icon-xs": "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
-			"icon-sm": "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
-			"icon-lg": "size-9"
-		}
-	},
-	defaultVariants: {
-		variant: "default",
-		size: "default"
-	}
-});
-function Button({ className, variant = "default", size = "default", asChild = false, ...props }) {
-	return /* @__PURE__ */ jsx(asChild ? Slot.Root : "button", {
-		"data-slot": "button",
-		"data-variant": variant,
-		"data-size": size,
-		className: cn(buttonVariants({
-			variant,
-			size,
-			className
-		})),
-		...props
-	});
-}
-//#endregion
-//#region resources/js/components/app/wrapper.tsx
+// resources/js/components/app/wrapper.tsx
 function Wrapper({ as: Component = "div", className, children, ...props }) {
 	return /* @__PURE__ */ jsx(Component, {
-		className: cn("mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8", className),
+		className: cn("mx-auto max-w-350 w-full px-4 sm:px-6 lg:px-8", className),
 		...props,
 		children
 	});
 }
 Wrapper.displayName = "Wrapper";
-//#endregion
-//#region resources/js/hooks/use-appearance.tsx
-var listeners = /* @__PURE__ */ new Set();
-var currentAppearance = "system";
-var prefersDark = () => {
-	if (typeof window === "undefined") return false;
-	return window.matchMedia("(prefers-color-scheme: dark)").matches;
-};
-var setCookie = (name, value, days = 365) => {
-	if (typeof document === "undefined") return;
-	const maxAge = days * 24 * 60 * 60;
-	document.cookie = `${name}=${value};path=/;max-age=${maxAge};SameSite=Lax`;
-};
-var isDarkMode = (appearance) => {
-	return appearance === "dark" || appearance === "system" && prefersDark();
-};
-var applyTheme = (appearance) => {
-	if (typeof document === "undefined") return;
-	const isDark = isDarkMode(appearance);
-	document.documentElement.classList.toggle("dark", isDark);
-	document.documentElement.style.colorScheme = isDark ? "dark" : "light";
-};
-var subscribe = (callback) => {
-	listeners.add(callback);
-	return () => listeners.delete(callback);
-};
-var notify = () => listeners.forEach((listener) => listener());
-function useAppearance() {
-	const appearance = useSyncExternalStore(subscribe, () => currentAppearance, () => "system");
-	const resolvedAppearance = isDarkMode(appearance) ? "dark" : "light";
-	const updateAppearance = (mode) => {
-		currentAppearance = mode;
-		localStorage.setItem("appearance", mode);
-		setCookie("appearance", mode);
-		applyTheme(mode);
-		notify();
-	};
-	return {
-		appearance,
-		resolvedAppearance,
-		updateAppearance
-	};
-}
-//#endregion
-//#region resources/js/components/theme-toggle.tsx
-function ThemeToggle() {
-	const { appearance, updateAppearance } = useAppearance();
-	const toggleTheme = () => {
-		if (appearance === "light") updateAppearance("dark");
-		else if (appearance === "dark") updateAppearance("system");
-		else updateAppearance("light");
-	};
-	const getIcon = () => {
-		switch (appearance) {
-			case "light": return /* @__PURE__ */ jsx(Sun, { className: "size-4 text-primary transition-all dark:rotate-0 dark:scale-100" });
-			case "dark": return /* @__PURE__ */ jsx(Moon, { className: "size-4 text-primary transition-all" });
-			default: return /* @__PURE__ */ jsx(Monitor, { className: "size-4 text-muted-foreground transition-all" });
-		}
-	};
-	return /* @__PURE__ */ jsxs(Button, {
-		variant: "ghost",
-		size: "icon",
-		onClick: toggleTheme,
-		className: "relative size-9 rounded-full border border-border/40 hover:border-border hover:bg-muted/60 transition-all duration-200 flex items-center justify-center",
-		title: `Theme: ${appearance}. Click to cycle (Light -> Dark -> System).`,
-		children: [getIcon(), /* @__PURE__ */ jsx("span", {
-			className: "sr-only",
-			children: "Toggle theme"
-		})]
-	});
-}
-//#endregion
-//#region resources/js/hooks/use-current-url.ts
+// resources/js/hooks/use-current-url.ts
 function useCurrentUrl() {
 	const page = usePage();
 	const currentUrlPath = new URL(page.url, typeof window !== "undefined" ? window.location.origin : "http://localhost").pathname;
@@ -390,172 +389,895 @@ function useCurrentUrl() {
 		whenCurrentUrl
 	};
 }
-//#endregion
-//#region resources/js/layouts/app/app-navigation.tsx
-var links = [
+// resources/js/hooks/use-quote-basket.tsx
+var STORAGE_KEY = "primetrees_quote_basket_v1";
+var QuoteBasketContext = createContext(null);
+function QuoteBasketProvider({ children }) {
+	const [items, setItems] = useState([]);
+	const [isOpen, setIsOpen] = useState(false);
+	useEffect(() => {
+		if (typeof window === "undefined") return;
+		try {
+			const raw = window.localStorage.getItem(STORAGE_KEY);
+			if (raw) {
+				const parsed = JSON.parse(raw);
+				if (Array.isArray(parsed)) setItems(parsed);
+			}
+		} catch {}
+	}, []);
+	useEffect(() => {
+		if (typeof window === "undefined") return;
+		try {
+			window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+		} catch {}
+	}, [items]);
+	const openQuoteDrawer = useCallback(() => {
+		setIsOpen(true);
+	}, []);
+	const closeQuoteDrawer = useCallback(() => setIsOpen(false), []);
+	const addItem = useCallback((item) => {
+		const key = `${item.treeId}-${item.containerSize}`;
+		setItems((prev) => {
+			if (prev.find((i) => i.key === key)) return prev.map((i) => i.key === key ? {
+				...i,
+				quantity: i.quantity + item.quantity
+			} : i);
+			return [...prev, {
+				...item,
+				key
+			}];
+		});
+		toast.success(`Added ${item.commonName} (${item.containerSize}) to quote basket`, { description: "Click Request a quote in the header to review and send." });
+	}, []);
+	const removeItem = useCallback((key) => {
+		const removed = items.find((i) => i.key === key);
+		setItems((prev) => prev.filter((i) => i.key !== key));
+		if (removed) toast.info(`Removed ${removed.commonName} (${removed.containerSize}) from quote basket`);
+	}, [items]);
+	const updateQuantity = useCallback((key, quantity) => {
+		if (quantity <= 0) {
+			removeItem(key);
+			return;
+		}
+		setItems((prev) => prev.map((i) => i.key === key ? {
+			...i,
+			quantity
+		} : i));
+	}, [removeItem]);
+	const clearBasket = useCallback(() => {
+		setItems([]);
+	}, []);
+	const totalCount = items.reduce((acc, item) => acc + item.quantity, 0);
+	return /* @__PURE__ */ jsx(QuoteBasketContext.Provider, {
+		value: {
+			items,
+			totalCount,
+			isOpen,
+			openQuoteDrawer,
+			closeQuoteDrawer,
+			addItem,
+			updateQuantity,
+			removeItem,
+			clearBasket
+		},
+		children
+	});
+}
+function useQuoteBasket() {
+	const ctx = useContext(QuoteBasketContext);
+	if (!ctx) return {
+		items: [],
+		totalCount: 0,
+		isOpen: false,
+		openQuoteDrawer: () => {},
+		closeQuoteDrawer: () => {},
+		addItem: () => {},
+		updateQuantity: () => {},
+		removeItem: () => {},
+		clearBasket: () => {}
+	};
+	return ctx;
+}
+// resources/images/prime-trees-western-cape-town-174.png
+var prime_trees_western_cape_town_174_default = "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png";
+// resources/js/layouts/app/app-navigation.tsx
+var navLinks = [
 	{
 		id: "home",
 		label: "Home",
-		icon: Home,
 		href: home.url()
 	},
 	{
+		id: "about",
+		label: "About",
+		href: about.url()
+	},
+	{
 		id: "trees",
-		label: "Trees Directory",
-		icon: Trees,
+		label: "Trees",
 		href: trees.url()
 	},
 	{
-		id: "availability-list",
-		label: "Availability List",
-		icon: List,
+		id: "availability",
+		label: "Availability",
 		href: availabilityList.url()
 	},
 	{
-		id: "contact-us",
-		label: "Contact & Visit",
-		icon: Phone,
+		id: "testimonials",
+		label: "Testimonials",
+		href: testimonials.url()
+	},
+	{
+		id: "delivery",
+		label: "Delivery & Visit",
 		href: visit.url()
 	}
 ];
 function AppNavigation() {
 	const { isCurrentUrl, isCurrentOrParentUrl } = useCurrentUrl();
+	const { items, openQuoteDrawer } = useQuoteBasket();
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-	return /* @__PURE__ */ jsxs("div", {
-		className: "border-b border-border bg-background/90 backdrop-blur-md sticky top-0 z-40 transition-colors duration-300 print:hidden",
+	return /* @__PURE__ */ jsxs("header", {
+		className: "sticky top-0 z-40 border-b border-nat-line bg-nat-bg/95 backdrop-blur-md print:hidden",
 		children: [/* @__PURE__ */ jsxs(Wrapper, {
-			as: `header`,
-			className: " py-2.5 flex flex-col md:flex-row items-center justify-between gap-4",
+			className: "py-3.5 flex items-center justify-between gap-4",
 			children: [
-				/* @__PURE__ */ jsxs("div", {
-					className: "flex items-center justify-between w-full md:w-auto",
-					children: [/* @__PURE__ */ jsxs(Link, {
-						prefetch: true,
-						href: home.url(),
-						className: "flex items-center gap-2.5 cursor-pointer group",
-						children: [/* @__PURE__ */ jsx("div", {
-							className: "w-9 h-9 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center transition-transform group-hover:scale-105 active:scale-95 duration-200",
-							children: /* @__PURE__ */ jsx(Trees, { className: "w-5 h-5 text-primary" })
-						}), /* @__PURE__ */ jsx("div", { children: /* @__PURE__ */ jsx("h1", {
-							className: "font-geist text-3xl font-black tracking-tighter text-primary uppercase leading-none",
-							children: "Prime Trees"
-						}) })]
-					}), /* @__PURE__ */ jsx("div", {
-						className: "flex md:hidden",
-						children: /* @__PURE__ */ jsx("button", {
-							onClick: () => setIsMobileMenuOpen(!isMobileMenuOpen),
-							className: "p-2 rounded-xl border border-border bg-card text-foreground hover:bg-muted focus:outline-hidden transition-all duration-200",
-							"aria-label": "Toggle Menu",
-							children: isMobileMenuOpen ? /* @__PURE__ */ jsx(X, { className: "size-5 animate-in spin-in-90 duration-200" }) : /* @__PURE__ */ jsx(Menu, { className: "size-5 animate-in fade-in duration-200" })
-						})
-					})]
+				/* @__PURE__ */ jsx(Link, {
+					prefetch: true,
+					href: home.url(),
+					className: "flex items-center gap-3 group focus-visible:outline-3 focus-visible:outline-nat-accent focus-visible:outline-offset-4 rounded-sm",
+					children: /* @__PURE__ */ jsx("img", {
+						src: prime_trees_western_cape_town_174_default,
+						alt: "Prime Trees",
+						className: "h-14 sm:h-16 w-auto transition-transform duration-200 group-hover:scale-[1.02]"
+					})
 				}),
 				/* @__PURE__ */ jsx("nav", {
 					"aria-label": "Primary",
-					className: "hidden items-center gap-1 rounded-full border border-border/60    bg-card px-2 py-2  md:flex",
-					children: links.map(({ id, label, icon: Icon, href }) => {
-						const isActive = href === home.url() ? isCurrentUrl(href) : isCurrentOrParentUrl(href);
-						return /* @__PURE__ */ jsxs(Link, {
+					className: "hidden lg:flex items-center gap-7",
+					children: navLinks.map((link) => {
+						const isActive = link.href === home.url() ? isCurrentUrl(link.href) : isCurrentOrParentUrl(link.href);
+						return /* @__PURE__ */ jsx(Link, {
 							prefetch: true,
-							href,
+							href: link.href,
 							"aria-current": isActive ? "page" : void 0,
-							className: `flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs font-bold uppercase tracking-wide transition-all ${isActive ? "bg-primary text-primary-foreground" : "text-foreground/60 hover:bg-muted hover:text-foreground"}`,
-							children: [/* @__PURE__ */ jsx(Icon, { className: "h-4 w-4" }), label]
-						}, id);
+							className: `text-sm font-medium transition-colors py-1 border-b-2 ${isActive ? "border-nat-green text-nat-dark" : "border-transparent text-nat-muted hover:text-nat-dark"}`,
+							children: link.label
+						}, link.id);
 					})
 				}),
-				/* @__PURE__ */ jsx("div", {
-					className: "hidden md:flex items-center gap-4",
-					children: /* @__PURE__ */ jsx(ThemeToggle, {})
+				/* @__PURE__ */ jsxs("div", {
+					className: "hidden md:flex items-center gap-3",
+					children: [/* @__PURE__ */ jsxs("a", {
+						href: "tel:0213005883",
+						className: "hidden xl:inline-flex items-center gap-1.5 text-sm font-medium text-nat-green hover:text-nat-green-deep px-2 py-2 nat-tabular",
+						children: [/* @__PURE__ */ jsx(Phone, {
+							className: "size-4",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ jsx("span", { children: "021 300 5883" })]
+					}), /* @__PURE__ */ jsxs("button", {
+						type: "button",
+						onClick: openQuoteDrawer,
+						className: "nat-btn nat-btn--primary relative",
+						children: [items.length > 0 && /* @__PURE__ */ jsxs("span", {
+							className: "inline-flex items-center gap-1 rounded-sm bg-nat-accent px-1.5 py-0.5 text-xs font-semibold text-white nat-tabular",
+							children: [/* @__PURE__ */ jsx(ShoppingBag, {
+								className: "size-3",
+								"aria-hidden": "true"
+							}), items.length]
+						}), /* @__PURE__ */ jsx("span", { children: "Request a quote" })]
+					})]
+				}),
+				/* @__PURE__ */ jsxs("div", {
+					className: "flex lg:hidden items-center gap-2",
+					children: [/* @__PURE__ */ jsxs("button", {
+						type: "button",
+						onClick: openQuoteDrawer,
+						className: "inline-flex items-center gap-1.5 rounded-sm bg-nat-green px-3 py-2.5 text-xs font-semibold text-nat-on-dark min-h-[44px]",
+						children: [items.length > 0 && /* @__PURE__ */ jsx("span", {
+							className: "rounded-sm bg-nat-accent px-1.5 py-0.5 text-[11px] text-white nat-tabular",
+							children: items.length
+						}), /* @__PURE__ */ jsx("span", { children: "Quote" })]
+					}), /* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: () => setIsMobileMenuOpen(!isMobileMenuOpen),
+						className: "flex size-11 items-center justify-center rounded-sm border border-nat-line bg-nat-surface text-nat-ink hover:bg-nat-surface-alt",
+						"aria-label": isMobileMenuOpen ? "Close menu" : "Open menu",
+						"aria-expanded": isMobileMenuOpen,
+						children: isMobileMenuOpen ? /* @__PURE__ */ jsx(X, { className: "size-5" }) : /* @__PURE__ */ jsx(Menu, { className: "size-5" })
+					})]
 				})
 			]
 		}), isMobileMenuOpen && /* @__PURE__ */ jsx("div", {
-			className: "md:hidden border-t border-border bg-background/95 backdrop-blur-lg animate-in slide-in-from-top duration-300",
-			children: /* @__PURE__ */ jsxs("div", {
-				className: "px-4 py-4 space-y-3 flex flex-col",
-				children: [
-					links.map(({ id, label, icon: Icon, href }) => {
-						return /* @__PURE__ */ jsxs(Link, {
-							prefetch: true,
-							href,
-							onClick: () => {
-								setIsMobileMenuOpen(false);
-							},
-							className: `flex items-center gap-2 rounded-lg px-3 py-2.5 font-mono text-xs font-bold uppercase tracking-wide transition-colors ${(href === home.url() ? isCurrentUrl(href) : isCurrentOrParentUrl(href)) ? "bg-primary/10 text-primary" : "text-foreground/60 hover:bg-muted hover:text-foreground"}`,
-							children: [/* @__PURE__ */ jsx(Icon, { className: "h-4 w-4" }), label]
-						}, id);
-					}),
-					/* @__PURE__ */ jsx("hr", { className: "border-border/60" }),
-					/* @__PURE__ */ jsxs("div", {
-						className: "flex flex-col gap-3",
-						children: [/* @__PURE__ */ jsxs("div", {
-							className: "flex flex-row justify-between items-center w-full px-2 py-1",
-							children: [/* @__PURE__ */ jsx("span", {
-								className: "text-xs font-mono font-bold uppercase text-muted-foreground",
-								children: "Appearance"
-							}), /* @__PURE__ */ jsx(ThemeToggle, {})]
-						}), /* @__PURE__ */ jsx(Button, {
-							asChild: true,
-							size: "sm",
-							className: "w-full justify-center font-semibold uppercase tracking-wider font-mono text-xs",
-							children: /* @__PURE__ */ jsxs("a", {
-								href: "/admin",
-								children: [/* @__PURE__ */ jsx(LayoutDashboard, { className: "size-4 mr-2" }), "Admin Panel"]
-							})
-						})]
-					})
-				]
+			className: "lg:hidden border-t border-nat-line bg-nat-bg",
+			children: /* @__PURE__ */ jsxs(Wrapper, {
+				className: "py-4 flex flex-col gap-1",
+				children: [navLinks.map((link) => {
+					const isActive = link.href === home.url() ? isCurrentUrl(link.href) : isCurrentOrParentUrl(link.href);
+					return /* @__PURE__ */ jsx(Link, {
+						href: link.href,
+						onClick: () => setIsMobileMenuOpen(false),
+						className: `px-3 py-3 rounded-sm text-base font-medium min-h-[44px] flex items-center ${isActive ? "bg-nat-green-soft text-nat-green-deep" : "text-nat-ink hover:bg-nat-surface-alt"}`,
+						children: link.label
+					}, link.id);
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "mt-3 pt-3 border-t border-nat-line flex items-center justify-between px-3",
+					children: [/* @__PURE__ */ jsxs("a", {
+						href: "tel:0213005883",
+						className: "inline-flex items-center gap-2 text-sm font-semibold text-nat-green nat-tabular",
+						children: [/* @__PURE__ */ jsx(Phone, { className: "size-4" }), "021 300 5883"]
+					}), /* @__PURE__ */ jsx("span", {
+						className: "text-xs text-nat-muted",
+						children: "Mon–Fri 08:00–17:00"
+					})]
+				})]
 			})
 		})]
 	});
 }
-AppNavigation.displayName = "AppNavigation";
-//#endregion
-//#region resources/js/layouts/app/app-footer.tsx
+// resources/js/layouts/app/app-footer.tsx
 function AppFooter() {
+	const { openQuoteDrawer } = useQuoteBasket();
 	return /* @__PURE__ */ jsx("footer", {
-		className: "bg-card border-t border-border py-8 px-6 text-center text-xs text-muted-foreground mt-auto w-full transition-colors duration-300",
+		className: "bg-nat-dark text-nat-on-dark border-t border-white/10 mt-auto w-full print:hidden",
 		children: /* @__PURE__ */ jsxs(Wrapper, {
-			className: "flex flex-col md:flex-row items-center justify-between gap-6",
+			className: "py-14 md:py-16",
 			children: [/* @__PURE__ */ jsxs("div", {
-				className: "flex items-center gap-2 text-left",
-				children: [/* @__PURE__ */ jsx(TreeDeciduous, { className: "size-6 text-primary animate-pulse" }), /* @__PURE__ */ jsxs("span", {
-					className: "font-mono tracking-tight",
-					children: [
-						"© ",
-						(/* @__PURE__ */ new Date()).getFullYear(),
-						" Primetrees. All rights reserved."
-					]
-				})]
-			}), /* @__PURE__ */ jsxs("div", {
-				className: " font-mono ",
+				className: "grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15",
 				children: [
-					"Designed and developed by",
-					" ",
-					/* @__PURE__ */ jsx("a", {
-						className: `text-primary hover:underline hover:decoration-primary`,
-						href: "https://designbycode.co.za",
-						target: `_blank`,
-						children: "designbycode"
+					/* @__PURE__ */ jsxs("div", {
+						className: "md:col-span-4 space-y-4",
+						children: [
+							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
+								className: "font-serif-display text-2xl font-semibold text-nat-on-dark",
+								children: "Prime Trees"
+							}), /* @__PURE__ */ jsx("p", {
+								className: "mt-1 text-xs uppercase tracking-[0.12em] text-nat-on-dark-muted",
+								children: "Wholesale Nursery · Est. 2014"
+							})] }),
+							/* @__PURE__ */ jsx("p", {
+								className: "text-sm text-nat-on-dark/80 leading-relaxed max-w-sm",
+								children: "Producing and supplying uniform shade, ornamental, indigenous, and exotic trees from 100L to 2000L for landscape architects, contractors, developers, municipalities, and the public."
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "pt-2 flex items-center gap-4",
+								children: [/* @__PURE__ */ jsx("img", {
+									src: "/images/nursery/sali-badge.png",
+									alt: "SALI Member",
+									className: "h-10 w-auto opacity-90 brightness-110",
+									loading: "lazy"
+								}), /* @__PURE__ */ jsx("span", {
+									className: "text-xs text-nat-on-dark/70",
+									children: "Member of the South African Landscaping Institute"
+								})]
+							})
+						]
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "md:col-span-3 space-y-3 text-sm",
+						children: [
+							/* @__PURE__ */ jsx("h3", {
+								className: "text-xs font-semibold uppercase tracking-[0.12em] text-nat-on-dark-muted",
+								children: "Nursery & Hours"
+							}),
+							/* @__PURE__ */ jsxs("address", {
+								className: "not-italic text-nat-on-dark/85 leading-relaxed",
+								children: [
+									"Mistico Equestrian Centre",
+									/* @__PURE__ */ jsx("br", {}),
+									"R312, Suid-Agter-Paarl Rd",
+									/* @__PURE__ */ jsx("br", {}),
+									"Paarl, 7630, Western Cape"
+								]
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "space-y-1 text-nat-on-dark/85 nat-tabular",
+								children: [/* @__PURE__ */ jsxs("p", { children: [
+									"Phone:",
+									" ",
+									/* @__PURE__ */ jsx("a", {
+										href: "tel:0213005883",
+										className: "font-semibold text-nat-on-dark hover:underline",
+										children: "021 300 5883"
+									})
+								] }), /* @__PURE__ */ jsxs("p", { children: [
+									"Email:",
+									" ",
+									/* @__PURE__ */ jsx("a", {
+										href: "mailto:bruce@primetrees.co.za",
+										className: "hover:underline",
+										children: "bruce@primetrees.co.za"
+									})
+								] })]
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "pt-1 text-xs text-nat-on-dark/70 space-y-0.5",
+								children: [/* @__PURE__ */ jsx("p", { children: "Monday to Friday: 08:00 – 17:00" }), /* @__PURE__ */ jsx("p", { children: "Saturday & Sunday: Closed" })]
+							})
+						]
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "md:col-span-2 space-y-3 text-sm",
+						children: [/* @__PURE__ */ jsx("h3", {
+							className: "text-xs font-semibold uppercase tracking-[0.12em] text-nat-on-dark-muted",
+							children: "Pages"
+						}), /* @__PURE__ */ jsxs("ul", {
+							className: "space-y-2 text-nat-on-dark/85",
+							children: [
+								/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
+									href: home.url(),
+									className: "hover:text-white transition-colors",
+									children: "Home"
+								}) }),
+								/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
+									href: about.url(),
+									className: "hover:text-white transition-colors",
+									children: "About Prime Trees"
+								}) }),
+								/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
+									href: trees.url(),
+									className: "hover:text-white transition-colors",
+									children: "View Our Trees"
+								}) }),
+								/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
+									href: availabilityList.url(),
+									className: "hover:text-white transition-colors",
+									children: "Availability List"
+								}) }),
+								/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
+									href: testimonials.url(),
+									className: "hover:text-white transition-colors",
+									children: "Testimonials"
+								}) }),
+								/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
+									href: visit.url(),
+									className: "hover:text-white transition-colors",
+									children: "Delivery & Visits"
+								}) })
+							]
+						})]
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "md:col-span-3 space-y-3",
+						children: [
+							/* @__PURE__ */ jsx("h3", {
+								className: "text-xs font-semibold uppercase tracking-[0.12em] text-nat-on-dark-muted",
+								children: "Delivery Regions"
+							}),
+							/* @__PURE__ */ jsx("p", {
+								className: "text-sm text-nat-on-dark/80 leading-relaxed",
+								children: "Dedicated flatbed and crane-offload delivery across Cape Town, Paarl, Stellenbosch, the Western Cape, and bulk national projects."
+							}),
+							/* @__PURE__ */ jsx("div", {
+								className: "pt-2",
+								children: /* @__PURE__ */ jsx("button", {
+									type: "button",
+									onClick: openQuoteDrawer,
+									className: "nat-btn nat-btn--on-dark w-full sm:w-auto",
+									children: "Request a trade quote"
+								})
+							})
+						]
 					})
 				]
+			}), /* @__PURE__ */ jsxs("div", {
+				className: "pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-nat-on-dark/65",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex flex-wrap items-center gap-x-4 gap-y-1",
+					children: [/* @__PURE__ */ jsxs("span", { children: [
+						"© ",
+						(/* @__PURE__ */ new Date()).getFullYear(),
+						" Prime Trees. All Rights Reserved."
+					] }), /* @__PURE__ */ jsx(Link, {
+						href: privacyPolicy.url(),
+						className: "hover:text-nat-on-dark underline-offset-2 hover:underline",
+						children: "Privacy Policy"
+					})]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "flex items-center gap-6",
+					children: [
+						/* @__PURE__ */ jsx("a", {
+							href: "https://www.facebook.com/primetrees/",
+							target: "_blank",
+							rel: "noopener noreferrer",
+							className: "hover:text-nat-on-dark transition-colors",
+							children: "Facebook"
+						}),
+						/* @__PURE__ */ jsx("a", {
+							href: "https://www.instagram.com/primetrees/",
+							target: "_blank",
+							rel: "noopener noreferrer",
+							className: "hover:text-nat-on-dark transition-colors",
+							children: "Instagram"
+						}),
+						/* @__PURE__ */ jsx("a", {
+							href: "https://www.youtube.com/channel/UC7mM3h6d8v6W2k9M3h6d8v6",
+							target: "_blank",
+							rel: "noopener noreferrer",
+							className: "hover:text-nat-on-dark transition-colors",
+							children: "YouTube"
+						})
+					]
+				})]
 			})]
 		})
 	});
 }
-AppFooter.displayName = "AppFooter";
-//#endregion
-//#region resources/js/layouts/app/app-notification-bar.tsx
+// resources/js/layouts/app/app-notification-bar.tsx
+var FIXED_SA_HOLIDAYS = /* @__PURE__ */ new Set([
+	"01-01",
+	"03-21",
+	"04-27",
+	"05-01",
+	"06-16",
+	"08-09",
+	"09-24",
+	"12-16",
+	"12-25",
+	"12-26"
+]);
+function checkNurseryOpen() {
+	try {
+		const now = /* @__PURE__ */ new Date();
+		const parts = new Intl.DateTimeFormat("en-ZA", {
+			timeZone: "Africa/Johannesburg",
+			weekday: "short",
+			month: "2-digit",
+			day: "2-digit",
+			hour: "2-digit",
+			minute: "2-digit",
+			hour12: false
+		}).formatToParts(now);
+		const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+		const weekday = map.weekday;
+		const monthDay = `${map.month}-${map.day}`;
+		const hour = parseInt(map.hour, 10);
+		if (weekday === "Sat" || weekday === "Sun") return false;
+		if (FIXED_SA_HOLIDAYS.has(monthDay)) return false;
+		return hour >= 8 && hour < 17;
+	} catch {
+		return false;
+	}
+}
 function AppNotificationBar() {
-	return /* @__PURE__ */ jsx(Fragment, { children: /* @__PURE__ */ jsxs("div", {
-		className: "bg-primary text-primary-foreground border-b border-primary-foreground/10 text-[10px] sm:text-xs font-mono py-2.5 px-4 text-center flex items-center justify-center gap-1.5 uppercase tracking-widest leading-none print:hidden",
-		children: [/* @__PURE__ */ jsx(MapPin, { className: "w-3.5 h-3.5 animate-pulse stroke-1" }), /* @__PURE__ */ jsx("span", { children: "Mistico Equestrian Centre, R312, Suid-Agter-Paarl Rd, Paarl, 7630" })]
+	const [isOpenNow, setIsOpenNow] = useState(null);
+	useEffect(() => {
+		setIsOpenNow(checkNurseryOpen());
+		const timer = window.setInterval(() => {
+			setIsOpenNow(checkNurseryOpen());
+		}, 6e4);
+		return () => window.clearInterval(timer);
+	}, []);
+	return /* @__PURE__ */ jsx("div", {
+		className: "bg-nat-dark text-nat-on-dark text-xs border-b border-white/10 print:hidden",
+		children: /* @__PURE__ */ jsxs(Wrapper, {
+			className: "py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "flex items-center gap-1.5 text-nat-on-dark/85",
+				children: [/* @__PURE__ */ jsx(MapPin, {
+					className: "size-3.5 text-nat-on-dark-muted shrink-0",
+					"aria-hidden": "true"
+				}), /* @__PURE__ */ jsx("span", { children: "Mistico Equestrian Centre, R312, Suid-Agter-Paarl Rd, Paarl, 7630" })]
+			}), /* @__PURE__ */ jsxs("div", {
+				className: "flex flex-wrap items-center gap-x-3 gap-y-1 text-nat-on-dark/90",
+				children: [/* @__PURE__ */ jsxs("span", {
+					className: "inline-flex items-center gap-1.5 nat-tabular",
+					children: [/* @__PURE__ */ jsx(Clock, {
+						className: "size-3.5 text-nat-on-dark-muted shrink-0",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ jsx("span", { children: "Mon to Fri: 08:00 to 17:00 (Closed on public holidays)" })]
+				}), isOpenNow !== null && /* @__PURE__ */ jsxs("span", {
+					className: `inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 text-[11px] font-semibold ${isOpenNow ? "bg-nat-in-stock/30 text-nat-in-stock-soft border border-nat-on-dark-muted/30" : "bg-white/10 text-nat-on-dark/80 border border-white/15"}`,
+					children: [/* @__PURE__ */ jsx("span", {
+						"aria-hidden": "true",
+						className: `size-1.5 rounded-full ${isOpenNow ? "bg-nat-in-stock-dot" : "bg-nat-on-dark/50"}`
+					}), /* @__PURE__ */ jsx("span", { children: isOpenNow ? "Open now" : "Closed now" })]
+				})]
+			})]
+		})
+	});
+}
+// resources/js/components/app/quote-drawer.tsx
+var BUYER_ROLES = [
+	"Landscape Architect",
+	"Landscape Contractor",
+	"Property Developer",
+	"Municipality",
+	"School / Institution",
+	"General Public (2000L Mature)"
+];
+function QuoteDrawer() {
+	const { items, isOpen, closeQuoteDrawer, updateQuantity, removeItem, clearBasket } = useQuoteBasket();
+	const [name, setName] = useState("");
+	const [company, setCompany] = useState("");
+	const [role, setRole] = useState(BUYER_ROLES[0]);
+	const [deliveryArea, setDeliveryArea] = useState("");
+	const [timeline, setTimeline] = useState("");
+	const [phone, setPhone] = useState("");
+	const [email, setEmail] = useState("");
+	const [notes, setNotes] = useState("");
+	const [errors, setErrors] = useState({});
+	const [isSubmitting, setIsSubmitting] = useState(false);
+	useEffect(() => {
+		if (!isOpen) return;
+		const onKeyDown = (e) => {
+			if (e.key === "Escape") closeQuoteDrawer();
+		};
+		document.body.style.overflow = "hidden";
+		window.addEventListener("keydown", onKeyDown);
+		return () => {
+			document.body.style.overflow = "";
+			window.removeEventListener("keydown", onKeyDown);
+		};
+	}, [isOpen, closeQuoteDrawer]);
+	const validate = () => {
+		const next = {};
+		if (!name.trim()) next.name = "Please enter your full name.";
+		if (!phone.trim()) next.phone = "Please enter a contact phone number.";
+		if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = "Please enter a valid email address.";
+		if (items.length === 0 && !notes.trim()) next.notes = "Add trees to your quote basket or specify the species and quantities you require.";
+		setErrors(next);
+		return Object.keys(next).length === 0;
+	};
+	const handleSubmit = (e) => {
+		e.preventDefault();
+		if (!validate()) return;
+		setIsSubmitting(true);
+		setTimeout(() => {
+			setIsSubmitting(false);
+			toast.success("Trade quote request received. Bruce Stewart and our Paarl sales team will respond within 1 business day.");
+			clearBasket();
+			setName("");
+			setCompany("");
+			setDeliveryArea("");
+			setTimeline("");
+			setPhone("");
+			setEmail("");
+			setNotes("");
+			setErrors({});
+			closeQuoteDrawer();
+		}, 700);
+	};
+	return /* @__PURE__ */ jsx(AnimatePresence, { children: isOpen && /* @__PURE__ */ jsx(motion.div, {
+		initial: { opacity: 0 },
+		animate: { opacity: 1 },
+		exit: { opacity: 0 },
+		transition: {
+			duration: .25,
+			ease: [
+				.22,
+				1,
+				.36,
+				1
+			]
+		},
+		className: "fixed inset-0 z-50 flex justify-end bg-nat-dark/60 backdrop-blur-[2px]",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-labelledby": "quote-drawer-title",
+		onClick: closeQuoteDrawer,
+		children: /* @__PURE__ */ jsxs(motion.div, {
+			initial: { x: "100%" },
+			animate: { x: 0 },
+			exit: { x: "100%" },
+			transition: {
+				type: "spring",
+				stiffness: 340,
+				damping: 24,
+				mass: .9
+			},
+			className: "relative flex h-full w-full max-w-xl flex-col bg-nat-bg text-nat-ink shadow-2xl border-l border-nat-line",
+			onClick: (e) => e.stopPropagation(),
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "flex items-start justify-between border-b border-nat-line bg-nat-surface px-6 py-5",
+				children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
+					className: "nat-eyebrow",
+					children: "Wholesale Trade Desk"
+				}), /* @__PURE__ */ jsx("h2", {
+					id: "quote-drawer-title",
+					className: "mt-1 font-serif-display text-2xl font-semibold tracking-tight text-nat-dark",
+					children: "Request a trade quote"
+				})] }), /* @__PURE__ */ jsx("button", {
+					type: "button",
+					onClick: closeQuoteDrawer,
+					className: "flex size-11 items-center justify-center rounded-sm border border-nat-line text-nat-ink hover:bg-nat-surface-alt focus-visible:outline-3 focus-visible:outline-nat-accent",
+					"aria-label": "Close quote drawer",
+					children: /* @__PURE__ */ jsx(X, { className: "size-5" })
+				})]
+			}), /* @__PURE__ */ jsxs("form", {
+				onSubmit: handleSubmit,
+				noValidate: true,
+				className: "flex-1 overflow-y-auto px-6 py-6 space-y-6",
+				children: [
+					/* @__PURE__ */ jsxs("section", {
+						"aria-label": "Selected trees in quote basket",
+						children: [/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center justify-between mb-3",
+							children: [/* @__PURE__ */ jsxs("h3", {
+								className: "text-sm font-semibold uppercase tracking-wider text-nat-muted",
+								children: [
+									"Quote Basket (",
+									items.length,
+									" ",
+									items.length === 1 ? "line" : "lines",
+									")"
+								]
+							}), items.length > 0 && /* @__PURE__ */ jsx("button", {
+								type: "button",
+								onClick: clearBasket,
+								className: "text-xs font-medium text-nat-out hover:underline",
+								children: "Clear all"
+							})]
+						}), items.length === 0 ? /* @__PURE__ */ jsxs("div", {
+							className: "rounded-md border border-dashed border-nat-line bg-nat-surface p-4 text-sm text-nat-muted",
+							children: [
+								"No trees added yet. You can add specific species and container sizes from the",
+								" ",
+								/* @__PURE__ */ jsx("span", {
+									className: "font-medium text-nat-green",
+									children: "Availability List"
+								}),
+								" ",
+								"or",
+								" ",
+								/* @__PURE__ */ jsx("span", {
+									className: "font-medium text-nat-green",
+									children: "Trees Directory"
+								}),
+								", or describe your requirements below."
+							]
+						}) : /* @__PURE__ */ jsx("ul", {
+							className: "divide-y divide-nat-line rounded-md border border-nat-line bg-nat-surface",
+							children: items.map((item) => /* @__PURE__ */ jsxs("li", {
+								className: "flex items-center justify-between gap-3 p-3.5",
+								children: [/* @__PURE__ */ jsxs("div", {
+									className: "min-w-0 flex-1",
+									children: [/* @__PURE__ */ jsx("p", {
+										className: "font-serif-display text-base font-medium text-nat-dark truncate",
+										children: item.commonName
+									}), /* @__PURE__ */ jsxs("p", {
+										className: "text-xs italic text-nat-muted truncate",
+										children: [
+											item.botanicalName,
+											" ·",
+											" ",
+											/* @__PURE__ */ jsx("span", {
+												className: "not-italic font-semibold text-nat-green",
+												children: item.containerSize
+											})
+										]
+									})]
+								}), /* @__PURE__ */ jsxs("div", {
+									className: "flex items-center gap-1.5",
+									children: [
+										/* @__PURE__ */ jsx("button", {
+											type: "button",
+											onClick: () => updateQuantity(item.key, item.quantity - 1),
+											className: "flex size-8 items-center justify-center rounded-sm border border-nat-line hover:bg-nat-surface-alt",
+											"aria-label": `Decrease quantity for ${item.commonName}`,
+											children: /* @__PURE__ */ jsx(Minus, { className: "size-3.5" })
+										}),
+										/* @__PURE__ */ jsx("input", {
+											type: "number",
+											min: 1,
+											value: item.quantity,
+											onChange: (e) => updateQuantity(item.key, Math.max(1, parseInt(e.target.value, 10) || 1)),
+											className: "w-14 h-8 rounded-sm border border-nat-line text-center text-sm font-medium nat-tabular",
+											"aria-label": `Quantity for ${item.commonName}`
+										}),
+										/* @__PURE__ */ jsx("button", {
+											type: "button",
+											onClick: () => updateQuantity(item.key, item.quantity + 1),
+											className: "flex size-8 items-center justify-center rounded-sm border border-nat-line hover:bg-nat-surface-alt",
+											"aria-label": `Increase quantity for ${item.commonName}`,
+											children: /* @__PURE__ */ jsx(Plus, { className: "size-3.5" })
+										}),
+										/* @__PURE__ */ jsx("button", {
+											type: "button",
+											onClick: () => removeItem(item.key),
+											className: "ml-1 flex size-8 items-center justify-center rounded-sm text-nat-muted hover:text-nat-out",
+											"aria-label": `Remove ${item.commonName}`,
+											children: /* @__PURE__ */ jsx(Trash2, { className: "size-4" })
+										})
+									]
+								})]
+							}, item.key))
+						})]
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+						children: [
+							/* @__PURE__ */ jsxs("div", { children: [
+								/* @__PURE__ */ jsxs("label", {
+									htmlFor: "quote-name",
+									className: "block text-sm font-medium text-nat-ink mb-1.5",
+									children: ["Full Name ", /* @__PURE__ */ jsx("span", {
+										className: "text-nat-out",
+										children: "*"
+									})]
+								}),
+								/* @__PURE__ */ jsx("input", {
+									id: "quote-name",
+									type: "text",
+									value: name,
+									onChange: (e) => setName(e.target.value),
+									className: "w-full h-11 rounded-sm border border-nat-line bg-nat-surface px-3 text-base text-nat-ink focus:border-nat-green focus:outline-none focus:ring-2 focus:ring-nat-green/20"
+								}),
+								errors.name && /* @__PURE__ */ jsx("p", {
+									className: "mt-1 text-xs text-nat-out",
+									children: errors.name
+								})
+							] }),
+							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+								htmlFor: "quote-company",
+								className: "block text-sm font-medium text-nat-ink mb-1.5",
+								children: "Company / Practice"
+							}), /* @__PURE__ */ jsx("input", {
+								id: "quote-company",
+								type: "text",
+								value: company,
+								onChange: (e) => setCompany(e.target.value),
+								className: "w-full h-11 rounded-sm border border-nat-line bg-nat-surface px-3 text-base text-nat-ink focus:border-nat-green focus:outline-none focus:ring-2 focus:ring-nat-green/20"
+							})] }),
+							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+								htmlFor: "quote-role",
+								className: "block text-sm font-medium text-nat-ink mb-1.5",
+								children: "I'm a"
+							}), /* @__PURE__ */ jsx("select", {
+								id: "quote-role",
+								value: role,
+								onChange: (e) => setRole(e.target.value),
+								className: "w-full h-11 rounded-sm border border-nat-line bg-nat-surface px-3 text-base text-nat-ink focus:border-nat-green focus:outline-none focus:ring-2 focus:ring-nat-green/20",
+								children: BUYER_ROLES.map((r) => /* @__PURE__ */ jsx("option", {
+									value: r,
+									children: r
+								}, r))
+							})] }),
+							/* @__PURE__ */ jsxs("div", { children: [
+								/* @__PURE__ */ jsxs("label", {
+									htmlFor: "quote-phone",
+									className: "block text-sm font-medium text-nat-ink mb-1.5",
+									children: ["Phone ", /* @__PURE__ */ jsx("span", {
+										className: "text-nat-out",
+										children: "*"
+									})]
+								}),
+								/* @__PURE__ */ jsx("input", {
+									id: "quote-phone",
+									type: "tel",
+									value: phone,
+									onChange: (e) => setPhone(e.target.value),
+									className: "w-full h-11 rounded-sm border border-nat-line bg-nat-surface px-3 text-base text-nat-ink focus:border-nat-green focus:outline-none focus:ring-2 focus:ring-nat-green/20"
+								}),
+								errors.phone && /* @__PURE__ */ jsx("p", {
+									className: "mt-1 text-xs text-nat-out",
+									children: errors.phone
+								})
+							] }),
+							/* @__PURE__ */ jsxs("div", { children: [
+								/* @__PURE__ */ jsxs("label", {
+									htmlFor: "quote-email",
+									className: "block text-sm font-medium text-nat-ink mb-1.5",
+									children: ["Email ", /* @__PURE__ */ jsx("span", {
+										className: "text-nat-out",
+										children: "*"
+									})]
+								}),
+								/* @__PURE__ */ jsx("input", {
+									id: "quote-email",
+									type: "email",
+									value: email,
+									onChange: (e) => setEmail(e.target.value),
+									className: "w-full h-11 rounded-sm border border-nat-line bg-nat-surface px-3 text-base text-nat-ink focus:border-nat-green focus:outline-none focus:ring-2 focus:ring-nat-green/20"
+								}),
+								errors.email && /* @__PURE__ */ jsx("p", {
+									className: "mt-1 text-xs text-nat-out",
+									children: errors.email
+								})
+							] }),
+							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+								htmlFor: "quote-delivery",
+								className: "block text-sm font-medium text-nat-ink mb-1.5",
+								children: "Delivery Area"
+							}), /* @__PURE__ */ jsx("input", {
+								id: "quote-delivery",
+								type: "text",
+								value: deliveryArea,
+								onChange: (e) => setDeliveryArea(e.target.value),
+								placeholder: "e.g. Cape Town, Paarl, Winelands",
+								className: "w-full h-11 rounded-sm border border-nat-line bg-nat-surface px-3 text-base text-nat-ink focus:border-nat-green focus:outline-none focus:ring-2 focus:ring-nat-green/20"
+							})] })
+						]
+					}),
+					/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+						htmlFor: "quote-timeline",
+						className: "block text-sm font-medium text-nat-ink mb-1.5",
+						children: "Project Timeline / Required Delivery Window"
+					}), /* @__PURE__ */ jsx("input", {
+						id: "quote-timeline",
+						type: "text",
+						value: timeline,
+						onChange: (e) => setTimeline(e.target.value),
+						placeholder: "e.g. Within 2 weeks, or Q3 planting phase",
+						className: "w-full h-11 rounded-sm border border-nat-line bg-nat-surface px-3 text-base text-nat-ink focus:border-nat-green focus:outline-none focus:ring-2 focus:ring-nat-green/20"
+					})] }),
+					/* @__PURE__ */ jsxs("div", { children: [
+						/* @__PURE__ */ jsx("label", {
+							htmlFor: "quote-notes",
+							className: "block text-sm font-medium text-nat-ink mb-1.5",
+							children: "Species, Quantities & Site Access Notes"
+						}),
+						/* @__PURE__ */ jsx("textarea", {
+							id: "quote-notes",
+							rows: 3,
+							value: notes,
+							onChange: (e) => setNotes(e.target.value),
+							placeholder: "Specify additional species, stem girth requirements, or crane offload access...",
+							className: "w-full rounded-sm border border-nat-line bg-nat-surface p-3 text-base text-nat-ink focus:border-nat-green focus:outline-none focus:ring-2 focus:ring-nat-green/20"
+						}),
+						errors.notes && /* @__PURE__ */ jsx("p", {
+							className: "mt-1 text-xs text-nat-out",
+							children: errors.notes
+						})
+					] }),
+					/* @__PURE__ */ jsxs("div", {
+						className: "border-t border-nat-line pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4",
+						children: [/* @__PURE__ */ jsxs("p", {
+							className: "text-xs text-nat-muted leading-relaxed",
+							children: [
+								"Wholesale responses within",
+								" ",
+								/* @__PURE__ */ jsx("strong", {
+									className: "text-nat-dark",
+									children: "1 business day"
+								}),
+								".",
+								/* @__PURE__ */ jsx("br", {}),
+								"Direct line:",
+								" ",
+								/* @__PURE__ */ jsx("a", {
+									href: "tel:0213005883",
+									className: "font-semibold text-nat-green hover:underline",
+									children: "021 300 5883"
+								})
+							]
+						}), /* @__PURE__ */ jsx("button", {
+							type: "submit",
+							disabled: isSubmitting,
+							className: "nat-btn nat-btn--primary shrink-0 disabled:opacity-60",
+							children: isSubmitting ? "Sending..." : "Submit Quote Request"
+						})]
+					})
+				]
+			})]
+		})
 	}) });
 }
-AppNotificationBar.displayName = "AppNotificationBar";
-//#endregion
-//#region resources/js/layouts/app-layout.tsx
-var MapSection = React.lazy(() => import("./assets/map-section-CR4sUvx9.js"));
+// resources/js/components/ui/sonner.tsx
+var Toaster = ({ ...props }) => {
+	return /* @__PURE__ */ jsx(Toaster$1, {
+		position: "bottom-right",
+		theme: "light",
+		className: "toaster group z-[100]",
+		icons: {
+			success: /* @__PURE__ */ jsx(CircleCheckIcon, { className: "size-4 text-nat-in-stock" }),
+			info: /* @__PURE__ */ jsx(InfoIcon, { className: "size-4 text-nat-green" }),
+			warning: /* @__PURE__ */ jsx(TriangleAlertIcon, { className: "size-4 text-nat-low" }),
+			error: /* @__PURE__ */ jsx(OctagonXIcon, { className: "size-4 text-nat-out" }),
+			loading: /* @__PURE__ */ jsx(Loader2Icon, { className: "size-4 animate-spin text-nat-green" })
+		},
+		style: {
+			"--normal-bg": "var(--nat-surface)",
+			"--normal-text": "var(--nat-ink)",
+			"--normal-border": "var(--nat-line)",
+			"--border-radius": "6px"
+		},
+		toastOptions: { classNames: { toast: "cn-toast shadow-lg border border-nat-line" } },
+		...props
+	});
+};
+// resources/js/layouts/app-layout.tsx
+var MapSection = React.lazy(() => import("./assets/map-section-CDZsVMTS.js"));
 function AppLayout({ children, title }) {
 	const [isMounted, setIsMounted] = useState(false);
 	const { component } = usePage();
@@ -563,14 +1285,10 @@ function AppLayout({ children, title }) {
 		setIsMounted(true);
 	}, []);
 	const isErrorPage = component === "error";
-	return /* @__PURE__ */ jsxs(Fragment, { children: [
-		/* @__PURE__ */ jsx(Head, { title: title ? `${title} - PrimeTrees` : "PrimeTrees - Premium Forestry & Tree Care" }),
+	return /* @__PURE__ */ jsxs(QuoteBasketProvider, { children: [
+		/* @__PURE__ */ jsx(Head, { title: title ? `${title} - Prime Trees` : "Prime Trees, Wholesale Trees For Sale Near Cape Town" }),
 		/* @__PURE__ */ jsxs("div", {
-			className: "fixed    inset-0 pointer-events-none overflow-hidden",
-			children: [/* @__PURE__ */ jsx("div", { className: "absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-primary/5 blur-[120px]" }), /* @__PURE__ */ jsx("div", { className: "absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-primary/5 blur-[150px]" })]
-		}),
-		/* @__PURE__ */ jsxs("div", {
-			className: "min-h-screen bg-background text-foreground font-sans selection:bg-primary/50 selection:text-white flex flex-col",
+			className: "min-h-screen bg-nat-bg text-nat-ink font-sans selection:bg-nat-green selection:text-nat-on-dark flex flex-col",
 			children: [
 				/* @__PURE__ */ jsx(AppNotificationBar, {}),
 				/* @__PURE__ */ jsx(AppNavigation, {}),
@@ -582,25 +1300,23 @@ function AppLayout({ children, title }) {
 					className: "print:hidden",
 					children: /* @__PURE__ */ jsx(Suspense, {
 						fallback: /* @__PURE__ */ jsx("div", {
-							className: "w-full bg-muted/10 py-16 px-6 border-t border-border animate-pulse",
+							className: "w-full bg-nat-surface-alt py-16 px-6 border-t border-nat-line",
 							children: /* @__PURE__ */ jsxs("div", {
-								className: "mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8",
-								children: [/* @__PURE__ */ jsx("div", { className: "lg:col-span-5 h-100 bg-muted rounded-2xl" }), /* @__PURE__ */ jsx("div", { className: "lg:col-span-7 h-100 bg-muted rounded-2xl" })]
+								className: "mx-auto max-w-350 grid grid-cols-1 lg:grid-cols-12 gap-8",
+								children: [/* @__PURE__ */ jsx("div", { className: "lg:col-span-5 h-96 bg-nat-line/50 rounded-md" }), /* @__PURE__ */ jsx("div", { className: "lg:col-span-7 h-96 bg-nat-line/50 rounded-md" })]
 							})
 						}),
 						children: /* @__PURE__ */ jsx(MapSection, {})
 					})
 				}),
-				/* @__PURE__ */ jsx("div", {
-					className: "print:hidden",
-					children: /* @__PURE__ */ jsx(AppFooter, {})
-				})
+				/* @__PURE__ */ jsx(AppFooter, {})
 			]
-		})
+		}),
+		/* @__PURE__ */ jsx(QuoteDrawer, {}),
+		/* @__PURE__ */ jsx(Toaster, {})
 	] });
 }
-//#endregion
-//#region resources/js/components/ui/tooltip.tsx
+// resources/js/components/ui/tooltip.tsx
 function TooltipProvider({ delayDuration = 0, ...props }) {
 	return /* @__PURE__ */ jsx(Tooltip.Provider, {
 		"data-slot": "tooltip-provider",
@@ -608,44 +1324,22 @@ function TooltipProvider({ delayDuration = 0, ...props }) {
 		...props
 	});
 }
-//#endregion
-//#region resources/js/components/ui/sonner.tsx
-var Toaster$1 = ({ ...props }) => {
-	const { theme = "system" } = useTheme();
-	return /* @__PURE__ */ jsx(Toaster, {
-		theme,
-		className: "toaster group",
-		icons: {
-			success: /* @__PURE__ */ jsx(CircleCheckIcon, { className: "size-4" }),
-			info: /* @__PURE__ */ jsx(InfoIcon, { className: "size-4" }),
-			warning: /* @__PURE__ */ jsx(TriangleAlertIcon, { className: "size-4" }),
-			error: /* @__PURE__ */ jsx(OctagonXIcon, { className: "size-4" }),
-			loading: /* @__PURE__ */ jsx(Loader2Icon, { className: "size-4 animate-spin" })
-		},
-		style: {
-			"--normal-bg": "var(--popover)",
-			"--normal-text": "var(--popover-foreground)",
-			"--normal-border": "var(--border)",
-			"--border-radius": "var(--radius)"
-		},
-		toastOptions: { classNames: { toast: "cn-toast" } },
-		...props
-	});
-};
-//#endregion
-//#region resources/js/ssr.tsx
-var appName = "Laravel";
+// resources/js/ssr.tsx
+var appName = "Prime Trees";
 createServer((page) => createInertiaApp({
 	page,
 	render: renderToString,
 	title: (title) => title ? `${title} - ${appName}` : appName,
 	resolve: (name) => resolvePageComponent(`./pages/${name}.tsx`, /* #__PURE__ */ Object.assign({
-		"./pages/availability-list.tsx": () => import("./assets/availability-list-Q_8s6YPB.js"),
-		"./pages/error.tsx": () => import("./assets/error-B7UHhSi5.js"),
-		"./pages/home.tsx": () => import("./assets/home-DUG5YOrN.js"),
-		"./pages/trees/index.tsx": () => import("./assets/trees-Cqq8PFoa.js"),
-		"./pages/trees/show.tsx": () => import("./assets/show-_Fiz163O.js"),
-		"./pages/visit.tsx": () => import("./assets/visit-DLgUhJ0-.js")
+		"./pages/about.tsx": () => import("./assets/about-DV0WDBx4.js"),
+		"./pages/availability-list.tsx": () => import("./assets/availability-list-DZ1Buoj5.js"),
+		"./pages/error.tsx": () => import("./assets/error-luEZaRSM.js"),
+		"./pages/home.tsx": () => import("./assets/home-D-sRH72v.js"),
+		"./pages/privacy-policy.tsx": () => import("./assets/privacy-policy-DZrXNTil.js"),
+		"./pages/testimonials.tsx": () => import("./assets/testimonials-DHbKpi5d.js"),
+		"./pages/trees/index.tsx": () => import("./assets/trees-CXwVz-aF.js"),
+		"./pages/trees/show.tsx": () => import("./assets/show-CpGRQsTJ.js"),
+		"./pages/visit.tsx": () => import("./assets/visit-Qnd9OOQ9.js")
 	})),
 	setup: ({ App, props }) => /* @__PURE__ */ jsx(App, { ...props }),
 	layout: (name) => {
@@ -656,11 +1350,10 @@ createServer((page) => createInertiaApp({
 	},
 	strictMode: true,
 	withApp(app) {
-		return /* @__PURE__ */ jsxs(TooltipProvider, {
+		return /* @__PURE__ */ jsx(TooltipProvider, {
 			delayDuration: 0,
-			children: [app, /* @__PURE__ */ jsx(Toaster$1, {})]
+			children: app
 		});
 	}
 }));
-//#endregion
-export { trees as a, queryParams as c, cn as i, Wrapper as n, visit as o, Button as r, applyUrlDefaults as s, AppLayout as t };
+export { availabilityList as a, trees as c, queryParams as d, about as i, visit as l, Wrapper as n, home as o, cn as r, testimonials as s, useQuoteBasket as t, applyUrlDefaults as u };

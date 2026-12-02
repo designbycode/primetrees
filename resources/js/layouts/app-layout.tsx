@@ -1,11 +1,13 @@
 import { Head, usePage } from "@inertiajs/react";
 import React, { Suspense, useEffect, useState } from "react";
-import AppNavigation from "@/layouts/app/app-navigation.tsx";
-import AppFooter from "@/layouts/app/app-footer.tsx";
-import AppNotificationBar from "@/layouts/app/app-notification-bar.tsx";
+import AppNavigation from "@/layouts/app/app-navigation";
+import AppFooter from "@/layouts/app/app-footer";
+import AppNotificationBar from "@/layouts/app/app-notification-bar";
+import { QuoteBasketProvider } from "@/hooks/use-quote-basket";
+import { QuoteDrawer } from "@/components/app/quote-drawer";
+import { Toaster } from "@/components/ui/sonner";
 
-// Lazy load the MapSection component to prevent SSR errors (Leaflet depends on window)
-const MapSection = React.lazy(() => import("@/components/app/map-section.tsx"));
+const MapSection = React.lazy(() => import("@/components/app/map-section"));
 
 interface AppLayoutProps {
     children: React.ReactNode;
@@ -23,36 +25,29 @@ export default function AppLayout({ children, title }: AppLayoutProps) {
     const isErrorPage = component === "error";
 
     return (
-        <>
+        <QuoteBasketProvider>
             <Head
                 title={
                     title
-                        ? `${title} - PrimeTrees`
-                        : "PrimeTrees - Premium Forestry & Tree Care"
+                        ? `${title} - Prime Trees`
+                        : "Prime Trees, Wholesale Trees For Sale Near Cape Town"
                 }
             />
-            {/* Subtle forest theme glow inside layout */}
-            <div className="fixed    inset-0 pointer-events-none overflow-hidden">
-                <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-primary/5 blur-[120px]" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-primary/5 blur-[150px]" />
-            </div>
 
-            <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/50 selection:text-white flex flex-col">
+            <div className="min-h-screen bg-nat-bg text-nat-ink font-sans selection:bg-nat-green selection:text-nat-on-dark flex flex-col">
                 <AppNotificationBar />
                 <AppNavigation />
 
-                {/* Main Content */}
                 <main className="flex-1 w-full">{children}</main>
 
-                {/* Map Section */}
                 {isMounted && !isErrorPage && (
                     <div className="print:hidden">
                         <Suspense
                             fallback={
-                                <div className="w-full bg-muted/10 py-16 px-6 border-t border-border animate-pulse">
-                                    <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-                                        <div className="lg:col-span-5 h-100 bg-muted rounded-2xl"></div>
-                                        <div className="lg:col-span-7 h-100 bg-muted rounded-2xl"></div>
+                                <div className="w-full bg-nat-surface-alt py-16 px-6 border-t border-nat-line">
+                                    <div className="mx-auto max-w-350 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                                        <div className="lg:col-span-5 h-96 bg-nat-line/50 rounded-md" />
+                                        <div className="lg:col-span-7 h-96 bg-nat-line/50 rounded-md" />
                                     </div>
                                 </div>
                             }
@@ -62,11 +57,11 @@ export default function AppLayout({ children, title }: AppLayoutProps) {
                     </div>
                 )}
 
-                {/* Footer */}
-                <div className="print:hidden">
-                    <AppFooter />
-                </div>
+                <AppFooter />
             </div>
-        </>
+
+            <QuoteDrawer />
+            <Toaster />
+        </QuoteBasketProvider>
     );
 }

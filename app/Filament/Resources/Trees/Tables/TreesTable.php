@@ -2,12 +2,15 @@
 
 namespace App\Filament\Resources\Trees\Tables;
 
+use App\Models\Tree;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 
 class TreesTable
@@ -21,47 +24,56 @@ class TreesTable
                     ->stacked()
                     ->limit(3)
                     ->circular(),
+                TextColumn::make('common_name')
+                    ->label('Tree')
+                    ->description(fn (Tree $record): ?string => $record->botanical_name)
+                    ->searchable(['common_name', 'botanical_name'])
+                    ->sortable(),
                 TextColumn::make('category.name')
                     ->label('Category')
+                    ->badge()
                     ->sortable()
-                    ->searchable(),
-                TextColumn::make('slug')
                     ->searchable(),
                 TextColumn::make('species.name')
                     ->label('Species')
                     ->sortable()
                     ->searchable(),
-                TextColumn::make('common_name')
-                    ->searchable(),
-                TextColumn::make('botanical_name')
-                    ->searchable(),
-
-                TextColumn::make('mature_height')
-                    ->searchable(),
-                TextColumn::make('mature_width')
-                    ->searchable(),
-                TextColumn::make('growth_rate')
-                    ->badge(),
-                TextColumn::make('water_requirement')
-                    ->badge(),
-                TextColumn::make('frost_tolerance')
-                    ->badge(),
-                TextColumn::make('drought_tolerance')
-                    ->badge(),
-                TextColumn::make('flower_colour')
-                    ->searchable(),
-                TextColumn::make('flowering_season')
-                    ->searchable(),
                 IconColumn::make('is_evergreen')
-                    ->boolean(),
+                    ->label('Evergreen')
+                    ->boolean()
+                    ->sortable(),
                 IconColumn::make('is_indigenous')
-                    ->boolean(),
-                IconColumn::make('is_featured')
-                    ->boolean(),
+                    ->label('Indigenous')
+                    ->boolean()
+                    ->sortable(),
                 IconColumn::make('is_active')
-                    ->boolean(),
-                TextColumn::make('meta_title')
-                    ->searchable(),
+                    ->label('Active')
+                    ->boolean()
+                    ->sortable(),
+                TextColumn::make('mature_height')
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('mature_width')
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('growth_rate')
+                    ->badge()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('water_requirement')
+                    ->badge()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('frost_tolerance')
+                    ->badge()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('drought_tolerance')
+                    ->badge()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('flower_colour')
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('flowering_season')
+                    ->toggleable(isToggledHiddenByDefault: true),
+                IconColumn::make('is_featured')
+                    ->label('Featured')
+                    ->boolean()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -72,7 +84,52 @@ class TreesTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-
+                SelectFilter::make('tree_category_id')
+                    ->label('Category')
+                    ->relationship('category', 'name')
+                    ->searchable()
+                    ->preload(),
+                SelectFilter::make('species_id')
+                    ->label('Species')
+                    ->relationship('species', 'name')
+                    ->searchable()
+                    ->preload(),
+                TernaryFilter::make('is_active')
+                    ->label('Active'),
+                TernaryFilter::make('is_evergreen')
+                    ->label('Evergreen'),
+                TernaryFilter::make('is_indigenous')
+                    ->label('Indigenous'),
+                TernaryFilter::make('is_featured')
+                    ->label('Featured'),
+                SelectFilter::make('growth_rate')
+                    ->label('Growth Rate')
+                    ->options([
+                        'slow' => 'Slow',
+                        'medium' => 'Medium',
+                        'fast' => 'Fast',
+                    ]),
+                SelectFilter::make('water_requirement')
+                    ->label('Water Requirement')
+                    ->options([
+                        'low' => 'Low',
+                        'medium' => 'Medium',
+                        'high' => 'High',
+                    ]),
+                SelectFilter::make('frost_tolerance')
+                    ->label('Frost Tolerance')
+                    ->options([
+                        'low' => 'Low',
+                        'medium' => 'Medium',
+                        'high' => 'High',
+                    ]),
+                SelectFilter::make('drought_tolerance')
+                    ->label('Drought Tolerance')
+                    ->options([
+                        'low' => 'Low',
+                        'medium' => 'Medium',
+                        'high' => 'High',
+                    ]),
             ])
             ->recordActions([
                 EditAction::make(),

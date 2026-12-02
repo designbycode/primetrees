@@ -1,34 +1,20 @@
-import { PageHeader } from "@/components/app/page-header";
-import Wrapper from "@/components/app/wrapper.tsx";
+import { useMemo, useState } from "react";
+import { Link } from "@inertiajs/react";
 import {
-    AlertTriangle,
     ArrowDown,
     ArrowUp,
     ArrowUpDown,
-    CheckCircle2,
-    Eye,
     FileDown,
-    Mail,
+    Plus,
+    Printer,
     RotateCcw,
     Search,
-    SlidersHorizontal,
-    Trees,
-    XCircle,
 } from "lucide-react";
-import { useMemo, useState } from "react";
-import { Input } from "@/components/ui/input";
-import { SelectCombobox } from "@/components/ui/combobox";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
-} from "@/components/ui/table";
-import { Link } from "@inertiajs/react";
+import { toast } from "sonner";
+import Wrapper from "@/components/app/wrapper";
+import { PageHeader } from "@/components/app/page-header";
+import { StockStatusBadge } from "@/components/app/stock-status-badge";
+import { useQuoteBasket } from "@/hooks/use-quote-basket";
 import { show as showTree } from "@/routes/trees";
 
 interface Species {
@@ -42,6 +28,7 @@ interface Tree {
     common_name: string;
     botanical_name: string;
     slug: string;
+    mature_height?: string | null;
     species?: Species;
 }
 
@@ -52,6 +39,7 @@ interface TreeStock {
     quantity: number;
     price: string | null;
     is_available: boolean;
+    updated_at?: string;
     tree: Tree;
 }
 
@@ -59,77 +47,70 @@ interface AvailabilityListProps {
     stocks?: TreeStock[];
 }
 
-type SortKey = "tree" | "species" | "quantity" | "container_size" | "price";
+type SortKey = "tree" | "species" | "container_size" | "quantity" | "price";
 type SortDirection = "asc" | "desc" | null;
 
 export default function AvailabilityList({
     stocks = [],
 }: AvailabilityListProps) {
+    const { addItem, openQuoteDrawer } = useQuoteBasket();
+
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedSpecies, setSelectedSpecies] = useState("");
     const [selectedSize, setSelectedSize] = useState("");
     const [selectedAvailability, setSelectedAvailability] = useState("all");
 
-    // Sorting state
     const [sortKey, setSortKey] = useState<SortKey>("tree");
     const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
 
-    // Dynamic lists for filters
     const allSpecies = useMemo(() => {
-        const speciesMap = new Map<string, string>();
-        stocks.forEach((stock) => {
-            const speciesName = stock.tree?.species?.name;
-            if (speciesName) {
-                speciesMap.set(speciesName, speciesName);
+        const set = new Set<string>();
+        stocks.forEach((s) => {
+            if (s.tree?.species?.name) {
+                set.add(s.tree.species.name);
             }
         });
-        return Array.from(speciesMap.values()).sort();
+        return Array.from(set).sort();
     }, [stocks]);
 
     const allSizes = useMemo(() => {
-        const sizes = new Set<string>();
-        stocks.forEach((stock) => {
-            if (stock.container_size) {
-                sizes.add(stock.container_size);
+        const set = new Set<string>();
+        stocks.forEach((s) => {
+            if (s.container_size) {
+                set.add(s.container_size);
             }
         });
-        return Array.from(sizes).sort();
+        return Array.from(set).sort((a, b) => {
+            const numA = parseInt(a, 10);
+            const numB = parseInt(b, 10);
+            if (!isNaN(numA) && !isNaN(numB)) {
+                return numA - numB;
+            }
+            return a.localeCompare(b);
+        });
     }, [stocks]);
 
-    const speciesOptions = useMemo(
-        () => [
-            { value: "", label: "All Species" },
-            ...allSpecies.map((s) => ({ value: s, label: s })),
-        ],
-        [allSpecies],
-    );
+    const lastUpdatedLabel = useMemo(() => {
+        const latest = stocks.reduce<number>((max, s) => {
+            if (!s.updated_at) {
+                return max;
+            }
+            const ts = Date.parse(s.updated_at);
+            return isNaN(ts) ? max : Math.max(max, ts);
+        }, 0);
+        const date = latest > 0 ? new Date(latest) : new Date();
+        return date.toLocaleDateString("en-ZA", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+        });
+    }, [stocks]);
 
-    const sizeOptions = useMemo(
-        () => [
-            { value: "", label: "All Container Sizes" },
-            ...allSizes.map((s) => ({ value: s, label: s })),
-        ],
-        [allSizes],
-    );
-
-    const availabilityOptions = useMemo(
-        () => [
-            { value: "all", label: "All Availability" },
-            { value: "available", label: "In Stock (Qty > 0)" },
-            { value: "low-stock", label: "Low Stock (Qty ≤ 150)" },
-            { value: "out-of-stock", label: "Out of Stock" },
-        ],
-        [],
-    );
-
-    // Handlers
     const handleSort = (key: SortKey) => {
         if (sortKey === key) {
-            setSortDirection((prev) => {
-                if (prev === "asc") return "desc";
-                if (prev === "desc") return null;
-                return "asc";
-            });
+            setSortDirection((prev) =>
+                prev === "asc" ? "desc" : prev === "desc" ? null : "asc",
+            );
         } else {
             setSortKey(key);
             setSortDirection("asc");
@@ -145,98 +126,82 @@ export default function AvailabilityList({
         setSortDirection("asc");
     };
 
-    const isFiltersActive =
-        searchQuery !== "" ||
-        selectedSpecies !== "" ||
-        selectedSize !== "" ||
-        selectedAvailability !== "all";
+    const filteredStocks = useMemo(() => {
+        const list = stocks.filter((stock) => {
+            const q = searchQuery.trim().toLowerCase();
+            if (q) {
+                const matchCommon = stock.tree?.common_name
+                    ?.toLowerCase()
+                    .includes(q);
+                const matchBotanical = stock.tree?.botanical_name
+                    ?.toLowerCase()
+                    .includes(q);
+                const matchSpecies = stock.tree?.species?.name
+                    ?.toLowerCase()
+                    .includes(q);
+                if (!matchCommon && !matchBotanical && !matchSpecies) {
+                    return false;
+                }
+            }
 
-    // Filtering and sorting logic
-    const filteredAndSortedStocks = useMemo(() => {
-        let result = [...stocks];
+            if (
+                selectedSpecies &&
+                stock.tree?.species?.name !== selectedSpecies
+            ) {
+                return false;
+            }
 
-        // Search filter
-        if (searchQuery) {
-            const query = searchQuery.toLowerCase();
-            result = result.filter((stock) => {
-                const commonName = stock.tree?.common_name?.toLowerCase() || "";
-                const botanicalName =
-                    stock.tree?.botanical_name?.toLowerCase() || "";
-                const speciesName =
-                    stock.tree?.species?.name?.toLowerCase() || "";
-                const size = stock.container_size?.toLowerCase() || "";
-                return (
-                    commonName.includes(query) ||
-                    botanicalName.includes(query) ||
-                    speciesName.includes(query) ||
-                    size.includes(query)
+            if (selectedSize && stock.container_size !== selectedSize) {
+                return false;
+            }
+
+            if (selectedAvailability === "available") {
+                if (!stock.is_available || stock.quantity <= 0) {
+                    return false;
+                }
+            } else if (selectedAvailability === "low-stock") {
+                if (
+                    !stock.is_available ||
+                    stock.quantity <= 0 ||
+                    stock.quantity > 150
+                ) {
+                    return false;
+                }
+            } else if (selectedAvailability === "out-of-stock") {
+                if (stock.is_available && stock.quantity > 0) {
+                    return false;
+                }
+            }
+
+            return true;
+        });
+
+        if (!sortDirection) {
+            return list;
+        }
+
+        return [...list].sort((a, b) => {
+            let cmp = 0;
+            if (sortKey === "tree") {
+                cmp = (a.tree?.common_name || "").localeCompare(
+                    b.tree?.common_name || "",
                 );
-            });
-        }
-
-        // Species filter
-        if (selectedSpecies) {
-            result = result.filter(
-                (stock) => stock.tree?.species?.name === selectedSpecies,
-            );
-        }
-
-        // Size filter
-        if (selectedSize) {
-            result = result.filter(
-                (stock) => stock.container_size === selectedSize,
-            );
-        }
-
-        // Availability status filter
-        if (selectedAvailability === "available") {
-            result = result.filter(
-                (stock) => stock.is_available && stock.quantity > 0,
-            );
-        } else if (selectedAvailability === "low-stock") {
-            result = result.filter(
-                (stock) => stock.quantity > 0 && stock.quantity <= 150,
-            );
-        } else if (selectedAvailability === "out-of-stock") {
-            result = result.filter(
-                (stock) => !stock.is_available || stock.quantity === 0,
-            );
-        }
-
-        // Sorting
-        if (sortKey && sortDirection) {
-            result.sort((a, b) => {
-                let valA: any = "";
-                let valB: any = "";
-
-                if (sortKey === "tree") {
-                    valA = a.tree?.common_name || "";
-                    valB = b.tree?.common_name || "";
-                } else if (sortKey === "species") {
-                    valA = a.tree?.species?.name || "";
-                    valB = b.tree?.species?.name || "";
-                } else if (sortKey === "quantity") {
-                    valA = a.quantity;
-                    valB = b.quantity;
-                } else if (sortKey === "container_size") {
-                    valA = a.container_size || "";
-                    valB = b.container_size || "";
-                } else if (sortKey === "price") {
-                    valA = parseFloat(a.price || "0");
-                    valB = parseFloat(b.price || "0");
-                }
-
-                if (typeof valA === "string") {
-                    return sortDirection === "asc"
-                        ? valA.localeCompare(valB)
-                        : valB.localeCompare(valA);
-                } else {
-                    return sortDirection === "asc" ? valA - valB : valB - valA;
-                }
-            });
-        }
-
-        return result;
+            } else if (sortKey === "species") {
+                cmp = (a.tree?.species?.name || "").localeCompare(
+                    b.tree?.species?.name || "",
+                );
+            } else if (sortKey === "container_size") {
+                cmp = (a.container_size || "").localeCompare(
+                    b.container_size || "",
+                );
+            } else if (sortKey === "quantity") {
+                cmp = a.quantity - b.quantity;
+            } else if (sortKey === "price") {
+                cmp =
+                    parseFloat(a.price || "0") - parseFloat(b.price || "0");
+            }
+            return sortDirection === "asc" ? cmp : -cmp;
+        });
     }, [
         stocks,
         searchQuery,
@@ -247,424 +212,412 @@ export default function AvailabilityList({
         sortDirection,
     ]);
 
-    // Total counts memo
-    const stats = useMemo(() => {
-        const totalUnique = new Set(stocks.map((s) => s.tree_id)).size;
-        const totalQty = stocks.reduce(
-            (acc, s) => acc + (s.is_available ? s.quantity : 0),
-            0,
+    const handleDownloadCsv = () => {
+        const headers = [
+            "Common Name",
+            "Botanical Name",
+            "Species",
+            "Container Size",
+            "Quantity Available",
+            "Status",
+            "Wholesale Price (ZAR)",
+        ];
+        const rows = filteredStocks.map((s) => {
+            const status =
+                !s.is_available || s.quantity <= 0
+                    ? "Sold out"
+                    : s.quantity <= 150
+                      ? "Limited"
+                      : "In stock";
+            return [
+                `"${(s.tree?.common_name || "").replace(/"/g, '""')}"`,
+                `"${(s.tree?.botanical_name || "").replace(/"/g, '""')}"`,
+                `"${(s.tree?.species?.name || "").replace(/"/g, '""')}"`,
+                `"${s.container_size}"`,
+                s.quantity,
+                status,
+                s.price ? `R ${s.price}` : "POA",
+            ].join(",");
+        });
+
+        const csv = [headers.join(","), ...rows].join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `primetrees-availability-list.csv`;
+        link.click();
+        URL.revokeObjectURL(url);
+        toast.success("Availability list downloaded as CSV.");
+    };
+
+    const handleAddRowToQuote = (stock: TreeStock) => {
+        addItem({
+            treeId: stock.tree_id,
+            commonName: stock.tree?.common_name || "Tree",
+            botanicalName: stock.tree?.botanical_name || "",
+            slug: stock.tree?.slug || "",
+            containerSize: stock.container_size,
+            quantity: 1,
+        });
+    };
+
+    const renderSortIcon = (key: SortKey) => {
+        if (sortKey !== key || !sortDirection) {
+            return <ArrowUpDown className="size-3.5 opacity-50" aria-hidden="true" />;
+        }
+        return sortDirection === "asc" ? (
+            <ArrowUp className="size-3.5 text-nat-green" aria-hidden="true" />
+        ) : (
+            <ArrowDown className="size-3.5 text-nat-green" aria-hidden="true" />
         );
-        const totalLines = stocks.length;
-        return { totalUnique, totalQty, totalLines };
-    }, [stocks]);
+    };
+
+    const isFiltersActive =
+        searchQuery !== "" ||
+        selectedSpecies !== "" ||
+        selectedSize !== "" ||
+        selectedAvailability !== "all";
 
     return (
-        <Wrapper className="py-12 min-h-screen">
-            {/* Branded Print Header */}
-            <div className="hidden print:flex flex-col items-center text-center border-b border-slate-350 pb-6 mb-8">
-                <h1 className="text-3xl font-black tracking-tight text-slate-900 uppercase">
-                    PRIME TREES
-                </h1>
-                <p className="text-[10px] font-mono tracking-widest text-slate-500 uppercase mt-1">
-                    Wholesale Tree Nursery • Paarl, Western Cape
-                </p>
-                <div className="w-16 h-1 bg-emerald-600 mt-3 rounded-full" />
-                <h2 className="text-xl font-bold text-slate-800 uppercase tracking-tight mt-4">
-                    Stock Availability List
-                </h2>
-                <div className="flex items-center gap-6 mt-2 text-xs text-slate-400 font-mono">
-                    <span>
-                        Date:{" "}
-                        {new Date().toLocaleDateString("en-ZA", {
-                            year: "numeric",
-                            month: "long",
-                            day: "numeric",
-                        })}
-                    </span>
-                    <span>•</span>
-                    <span>Website: www.primetrees.co.za</span>
-                </div>
-            </div>
-
-            {/* Screen Page Header */}
+        <Wrapper className="py-10 md:py-14">
             <PageHeader
-                className="print:hidden"
-                as="h2"
-                badgeText="Certified Botanical Nursery Stock"
-                title={
-                    <>
-                        Availability <span className="text-primary">List</span>
-                    </>
-                }
-                description="Browse our extensive, uniform wholesale tree stock grown at Mistico Farm in Paarl. We grow and supply top-quality container trees from compact 100L specimens up to massive, mature 2000L landscape installations. Select a category or search below to request wholesale pricing."
+                badgeText={`Live Wholesale Stock · Updated ${lastUpdatedLabel}`}
+                title="Availability list"
+                description="Current nursery stock volumes across our 100L to 2000L container range. Filter by species, container size, or stock status, and add items directly to your quote basket."
                 actions={
-                    <Button
-                        onClick={() => window.print()}
-                        className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-5 h-10 rounded-lg flex items-center gap-2 cursor-pointer shadow-xs text-sm"
-                    >
-                        <FileDown className="size-4" /> Download PDF / Print
-                    </Button>
+                    <>
+                        <button
+                            type="button"
+                            onClick={handleDownloadCsv}
+                            className="nat-btn nat-btn--secondary"
+                        >
+                            <FileDown className="size-4" aria-hidden="true" />
+                            <span>Download CSV</span>
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => window.print()}
+                            className="nat-btn nat-btn--secondary print:hidden"
+                        >
+                            <Printer className="size-4" aria-hidden="true" />
+                            <span>Print / PDF</span>
+                        </button>
+                        <button
+                            type="button"
+                            onClick={openQuoteDrawer}
+                            className="nat-btn nat-btn--primary print:hidden"
+                        >
+                            Request a quote
+                        </button>
+                    </>
                 }
             />
 
-            {/* Quick Stats Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 print:hidden">
-                <div className="bg-card border border-border/60 rounded-xl p-4 flex items-center justify-between shadow-xs">
+            {/* Visible Filter Controls */}
+            <div className="mb-6 rounded-md border border-nat-line bg-nat-surface p-4 sm:p-5 print:hidden">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div>
-                        <span className="block text-[0.65rem] font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                            Unique Species
-                        </span>
-                        <span className="text-2xl font-geist font-black text-foreground">
-                            {stats.totalUnique}
-                        </span>
-                    </div>
-                    <div className="size-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
-                        <Trees className="size-5" />
-                    </div>
-                </div>
-
-                <div className="bg-card border border-border/60 rounded-xl p-4 flex items-center justify-between shadow-xs">
-                    <div>
-                        <span className="block text-[0.65rem] font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                            Total Nursery Stock Qty
-                        </span>
-                        <span className="text-2xl font-geist font-black text-foreground">
-                            {stats.totalQty.toLocaleString()}
-                        </span>
-                    </div>
-                    <div className="size-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
-                        <CheckCircle2 className="size-5" />
-                    </div>
-                </div>
-
-                <div className="bg-card border border-border/60 rounded-xl p-4 flex items-center justify-between shadow-xs">
-                    <div>
-                        <span className="block text-[0.65rem] font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                            Product Lines Listed
-                        </span>
-                        <span className="text-2xl font-geist font-black text-foreground">
-                            {stats.totalLines}
-                        </span>
-                    </div>
-                    <div className="size-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-500">
-                        <SlidersHorizontal className="size-5" />
-                    </div>
-                </div>
-            </div>
-
-            {/* Filter Section Card */}
-            <div className="bg-card border border-border/60 rounded-xl p-5 mb-6 shadow-xs print:hidden">
-                <div className="flex items-center justify-between mb-4 pb-3 border-b border-border/40">
-                    <div className="flex items-center gap-2">
-                        <SlidersHorizontal className="size-4 text-primary" />
-                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-foreground">
-                            Table Filters
-                        </span>
-                    </div>
-                    {isFiltersActive && (
-                        <Button
-                            variant="ghost"
-                            size="xs"
-                            onClick={handleResetFilters}
-                            className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-1 cursor-pointer"
+                        <label
+                            htmlFor="avail-search"
+                            className="block text-xs font-semibold uppercase tracking-wider text-nat-muted mb-1.5"
                         >
-                            <RotateCcw className="size-3" /> Reset Filters
-                        </Button>
+                            Search species
+                        </label>
+                        <div className="relative">
+                            <Search
+                                className="size-4 text-nat-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                                aria-hidden="true"
+                            />
+                            <input
+                                id="avail-search"
+                                type="search"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder="Common or botanical..."
+                                className="w-full h-11 rounded-sm border border-nat-line bg-nat-bg/50 pl-9 pr-3 text-sm text-nat-ink focus:border-nat-green focus:outline-none focus:ring-2 focus:ring-nat-green/20"
+                            />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label
+                            htmlFor="avail-species"
+                            className="block text-xs font-semibold uppercase tracking-wider text-nat-muted mb-1.5"
+                        >
+                            Category / Species
+                        </label>
+                        <select
+                            id="avail-species"
+                            value={selectedSpecies}
+                            onChange={(e) => setSelectedSpecies(e.target.value)}
+                            className="w-full h-11 rounded-sm border border-nat-line bg-nat-bg/50 px-3 text-sm text-nat-ink focus:border-nat-green focus:outline-none focus:ring-2 focus:ring-nat-green/20"
+                        >
+                            <option value="">All Species</option>
+                            {allSpecies.map((s) => (
+                                <option key={s} value={s}>
+                                    {s}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label
+                            htmlFor="avail-size"
+                            className="block text-xs font-semibold uppercase tracking-wider text-nat-muted mb-1.5"
+                        >
+                            Container Size
+                        </label>
+                        <select
+                            id="avail-size"
+                            value={selectedSize}
+                            onChange={(e) => setSelectedSize(e.target.value)}
+                            className="w-full h-11 rounded-sm border border-nat-line bg-nat-bg/50 px-3 text-sm text-nat-ink focus:border-nat-green focus:outline-none focus:ring-2 focus:ring-nat-green/20"
+                        >
+                            <option value="">All Sizes</option>
+                            {allSizes.map((s) => (
+                                <option key={s} value={s}>
+                                    {s}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label
+                            htmlFor="avail-status"
+                            className="block text-xs font-semibold uppercase tracking-wider text-nat-muted mb-1.5"
+                        >
+                            Stock Status
+                        </label>
+                        <select
+                            id="avail-status"
+                            value={selectedAvailability}
+                            onChange={(e) =>
+                                setSelectedAvailability(e.target.value)
+                            }
+                            className="w-full h-11 rounded-sm border border-nat-line bg-nat-bg/50 px-3 text-sm text-nat-ink focus:border-nat-green focus:outline-none focus:ring-2 focus:ring-nat-green/20"
+                        >
+                            <option value="all">All Statuses</option>
+                            <option value="available">In Stock (Qty &gt; 0)</option>
+                            <option value="low-stock">Limited (Qty ≤ 150)</option>
+                            <option value="out-of-stock">Sold Out</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-nat-line flex flex-wrap items-center justify-between gap-3 text-xs text-nat-muted">
+                    <span className="nat-tabular">
+                        Showing <strong className="text-nat-dark">{filteredStocks.length}</strong>{" "}
+                        of {stocks.length} stock lines
+                    </span>
+                    {isFiltersActive && (
+                        <button
+                            type="button"
+                            onClick={handleResetFilters}
+                            className="inline-flex items-center gap-1.5 font-medium text-nat-green hover:underline"
+                        >
+                            <RotateCcw className="size-3.5" aria-hidden="true" />
+                            <span>Reset filters</span>
+                        </button>
                     )}
                 </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    {/* Search query filter */}
-                    <div className="relative">
-                        <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
-                        <Input
-                            placeholder="Search tree, species, size..."
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            className="pl-8 text-xs h-8"
-                        />
-                    </div>
-
-                    {/* Species select filter */}
-                    <SelectCombobox
-                        value={selectedSpecies}
-                        onValueChange={setSelectedSpecies}
-                        options={speciesOptions}
-                        placeholder="All Species"
-                        className="w-full text-xs h-8"
-                    />
-
-                    {/* Container size select filter */}
-                    <SelectCombobox
-                        value={selectedSize}
-                        onValueChange={setSelectedSize}
-                        options={sizeOptions}
-                        placeholder="All Container Sizes"
-                        className="w-full text-xs h-8"
-                    />
-
-                    {/* Availability status filter */}
-                    <SelectCombobox
-                        value={selectedAvailability}
-                        onValueChange={setSelectedAvailability}
-                        options={availabilityOptions}
-                        placeholder="All Availability"
-                        className="w-full text-xs h-8"
-                    />
-                </div>
             </div>
 
-            {/* Table Card */}
-            <div className="bg-card border border-border/60 rounded-xl overflow-hidden shadow-xs print:border-none print:shadow-none">
-                <Table className="print:text-black">
-                    <TableHeader className="bg-muted/30 print:bg-slate-100">
-                        <TableRow>
-                            <TableHead
-                                className="cursor-pointer select-none font-bold py-3 text-xs print:cursor-default"
-                                onClick={() => handleSort("tree")}
-                            >
-                                <div className="flex items-center gap-1.5">
-                                    Tree Name
-                                    <span className="print:hidden">
-                                        {sortKey === "tree" ? (
-                                            sortDirection === "asc" ? (
-                                                <ArrowUp className="size-3 text-primary" />
-                                            ) : (
-                                                <ArrowDown className="size-3 text-primary" />
-                                            )
-                                        ) : (
-                                            <ArrowUpDown className="size-3 text-muted-foreground/45" />
-                                        )}
-                                    </span>
-                                </div>
-                            </TableHead>
-                            <TableHead
-                                className="cursor-pointer select-none font-bold py-3 text-xs print:cursor-default"
-                                onClick={() => handleSort("species")}
-                            >
-                                <div className="flex items-center gap-1.5">
-                                    Species
-                                    <span className="print:hidden">
-                                        {sortKey === "species" ? (
-                                            sortDirection === "asc" ? (
-                                                <ArrowUp className="size-3 text-primary" />
-                                            ) : (
-                                                <ArrowDown className="size-3 text-primary" />
-                                            )
-                                        ) : (
-                                            <ArrowUpDown className="size-3 text-muted-foreground/45" />
-                                        )}
-                                    </span>
-                                </div>
-                            </TableHead>
-                            <TableHead
-                                className="cursor-pointer select-none font-bold py-3 text-xs print:cursor-default"
-                                onClick={() => handleSort("container_size")}
-                            >
-                                <div className="flex items-center gap-1.5">
-                                    Container Size
-                                    <span className="print:hidden">
-                                        {sortKey === "container_size" ? (
-                                            sortDirection === "asc" ? (
-                                                <ArrowUp className="size-3 text-primary" />
-                                            ) : (
-                                                <ArrowDown className="size-3 text-primary" />
-                                            )
-                                        ) : (
-                                            <ArrowUpDown className="size-3 text-muted-foreground/45" />
-                                        )}
-                                    </span>
-                                </div>
-                            </TableHead>
-                            <TableHead
-                                className="cursor-pointer select-none font-bold py-3 text-xs text-right print:cursor-default"
-                                onClick={() => handleSort("quantity")}
-                            >
-                                <div className="flex items-center gap-1.5 justify-end">
-                                    Quantity
-                                    <span className="print:hidden">
-                                        {sortKey === "quantity" ? (
-                                            sortDirection === "asc" ? (
-                                                <ArrowUp className="size-3 text-primary" />
-                                            ) : (
-                                                <ArrowDown className="size-3 text-primary" />
-                                            )
-                                        ) : (
-                                            <ArrowUpDown className="size-3 text-muted-foreground/45" />
-                                        )}
-                                    </span>
-                                </div>
-                            </TableHead>
-                            <TableHead
-                                className="cursor-pointer select-none font-bold py-3 text-xs text-right print:cursor-default"
-                                onClick={() => handleSort("price")}
-                            >
-                                <div className="flex items-center gap-1.5 justify-end">
-                                    Price
-                                    <span className="print:hidden">
-                                        {sortKey === "price" ? (
-                                            sortDirection === "asc" ? (
-                                                <ArrowUp className="size-3 text-primary" />
-                                            ) : (
-                                                <ArrowDown className="size-3 text-primary" />
-                                            )
-                                        ) : (
-                                            <ArrowUpDown className="size-3 text-muted-foreground/45" />
-                                        )}
-                                    </span>
-                                </div>
-                            </TableHead>
-                            <TableHead className="font-bold py-3 text-xs text-center print:text-left print:pl-4">
-                                Status
-                            </TableHead>
-                            <TableHead className="font-bold py-3 text-xs text-right print:hidden">
-                                Actions
-                            </TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {filteredAndSortedStocks.length > 0 ? (
-                            filteredAndSortedStocks.map((stock) => {
-                                const isAvailable =
-                                    stock.is_available && stock.quantity > 0;
-                                const isLowStock =
-                                    isAvailable && stock.quantity <= 150;
-
-                                return (
-                                    <TableRow
-                                        key={stock.id}
-                                        className="hover:bg-muted/20 border-b border-border/40 transition-colors print:border-slate-300"
-                                    >
-                                        <TableCell className="py-3.5">
-                                            <div className="font-semibold text-foreground text-sm print:text-slate-900">
-                                                {stock.tree?.common_name ||
-                                                    "Unknown Tree"}
-                                            </div>
-                                            <div className="text-xs text-muted-foreground italic font-sans mt-0.5 print:text-slate-500">
-                                                {stock.tree?.botanical_name}
-                                            </div>
-                                        </TableCell>
-                                        <TableCell className="py-3.5 italic text-muted-foreground text-xs font-mono print:text-slate-700 print:font-sans">
-                                            {stock.tree?.species?.name || "N/A"}
-                                        </TableCell>
-                                        <TableCell className="py-3.5">
-                                            <Badge
-                                                variant="outline"
-                                                className="font-mono text-xs border-border/80 print:border-slate-400 print:text-slate-900"
-                                            >
-                                                {stock.container_size}
-                                            </Badge>
-                                        </TableCell>
-                                        <TableCell className="py-3.5 text-right font-mono font-semibold text-sm print:text-slate-900">
-                                            {stock.quantity.toLocaleString()}
-                                        </TableCell>
-                                        <TableCell className="py-3.5 text-right font-mono text-sm text-foreground print:text-slate-900">
-                                            {stock.price
-                                                ? `R ${parseFloat(
-                                                      stock.price,
-                                                  ).toLocaleString("en-ZA", {
-                                                      minimumFractionDigits: 2,
-                                                      maximumFractionDigits: 2,
-                                                  })}`
-                                                : "On Request"}
-                                        </TableCell>
-                                        <TableCell className="py-3.5 text-center print:text-left print:pl-4">
-                                            {isAvailable ? (
-                                                isLowStock ? (
-                                                    <Badge
-                                                        variant="secondary"
-                                                        className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20 text-[10px] gap-1 px-1.5 print:bg-transparent print:text-amber-700 print:border-none print:p-0 print:font-semibold"
-                                                    >
-                                                        <AlertTriangle className="size-3 print:hidden" />{" "}
-                                                        Low Stock
-                                                    </Badge>
-                                                ) : (
-                                                    <Badge className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 text-[10px] gap-1 px-1.5 print:bg-transparent print:text-emerald-700 print:border-none print:p-0 print:font-semibold">
-                                                        <CheckCircle2 className="size-3 print:hidden" />{" "}
-                                                        In Stock
-                                                    </Badge>
-                                                )
-                                            ) : (
-                                                <Badge
-                                                    variant="destructive"
-                                                    className="bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20 text-[10px] gap-1 px-1.5 print:bg-transparent print:text-rose-700 print:border-none print:p-0 print:font-semibold"
-                                                >
-                                                    <XCircle className="size-3 print:hidden" />{" "}
-                                                    Out of Stock
-                                                </Badge>
-                                            )}
-                                        </TableCell>
-                                        <TableCell className="py-3.5 text-right print:hidden">
-                                            <div className="flex items-center justify-end gap-2">
-                                                {stock.tree?.slug && (
-                                                    <Link
-                                                        prefetch={"hover"}
-                                                        href={showTree(
-                                                            stock.tree.slug,
-                                                        )}
-                                                        className="inline-flex size-7 items-center justify-center rounded-md border border-border/60 bg-background text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer"
-                                                        title="View Details"
-                                                    >
-                                                        <Eye className="size-3.5" />
-                                                    </Link>
-                                                )}
-                                                <Button
-                                                    asChild
-                                                    variant="default"
-                                                    size="xs"
-                                                    className="h-7 text-xs bg-primary/95 hover:bg-primary font-medium cursor-pointer"
-                                                >
-                                                    <a
-                                                        href={`mailto:bruce@primetrees.co.za?subject=Wholesale Request: ${encodeURIComponent(stock.tree?.common_name || "")} (${encodeURIComponent(stock.container_size)})&body=Hi Bruce,%0D%0A%0D%0AI would like to enquire about wholesale pricing and availability for:%0D%0A-%20Tree:%20${encodeURIComponent(stock.tree?.common_name || "")}%20(${encodeURIComponent(stock.tree?.botanical_name || "")})%0D%0A-%20Container%20Size:%20${encodeURIComponent(stock.container_size)}%0D%0A-%20Quantity%20Desired:%20${encodeURIComponent(stock.quantity > 0 ? Math.min(stock.quantity, 10).toString() : "10")}%0D%0A%0D%0APlease let me know the pricing and estimated delivery details.%0D%0A%0D%0AKind regards,%0D%0A[Your Name]`}
-                                                    >
-                                                        <Mail className="size-3.5" />{" "}
-                                                        Enquire
-                                                    </a>
-                                                </Button>
-                                            </div>
-                                        </TableCell>
-                                    </TableRow>
-                                );
-                            })
-                        ) : (
-                            <TableRow>
-                                <TableCell
-                                    colSpan={7}
-                                    className="h-48 text-center py-10"
+            {/* Desktop Table */}
+            <div className="hidden md:block rounded-md border border-nat-line bg-nat-surface max-h-[72vh] overflow-auto">
+                <table className="cat-table">
+                    <caption className="sr-only">
+                        Prime Trees wholesale availability list as of{" "}
+                        {lastUpdatedLabel}
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">
+                                <button
+                                    type="button"
+                                    onClick={() => handleSort("tree")}
+                                    className="inline-flex items-center gap-1.5 font-semibold text-nat-muted hover:text-nat-dark"
                                 >
-                                    <div className="flex flex-col items-center justify-center gap-2">
-                                        <div className="size-12 rounded-full bg-muted flex items-center justify-center text-muted-foreground">
-                                            <Search className="size-6 animate-pulse" />
-                                        </div>
-                                        <h3 className="font-geist font-bold text-foreground mt-2">
-                                            No results found
-                                        </h3>
-                                        <p className="text-xs text-muted-foreground max-w-xs leading-relaxed">
-                                            We couldn't find any stock matching
-                                            your search criteria. Try removing
-                                            some filters or resetting the
-                                            search.
-                                        </p>
-                                        {isFiltersActive && (
-                                            <Button
-                                                variant="outline"
-                                                size="sm"
-                                                onClick={handleResetFilters}
-                                                className="mt-3 text-xs gap-1 border-border/80 cursor-pointer"
-                                            >
-                                                <RotateCcw className="size-3" />{" "}
-                                                Clear All Filters
-                                            </Button>
-                                        )}
-                                    </div>
-                                </TableCell>
-                            </TableRow>
+                                    <span>Tree (Common &amp; Botanical)</span>
+                                    {renderSortIcon("tree")}
+                                </button>
+                            </th>
+                            <th scope="col">
+                                <button
+                                    type="button"
+                                    onClick={() => handleSort("species")}
+                                    className="inline-flex items-center gap-1.5 font-semibold text-nat-muted hover:text-nat-dark"
+                                >
+                                    <span>Species Group</span>
+                                    {renderSortIcon("species")}
+                                </button>
+                            </th>
+                            <th scope="col">
+                                <button
+                                    type="button"
+                                    onClick={() => handleSort("container_size")}
+                                    className="inline-flex items-center gap-1.5 font-semibold text-nat-muted hover:text-nat-dark"
+                                >
+                                    <span>Container</span>
+                                    {renderSortIcon("container_size")}
+                                </button>
+                            </th>
+                            <th scope="col">
+                                <button
+                                    type="button"
+                                    onClick={() => handleSort("quantity")}
+                                    className="inline-flex items-center gap-1.5 font-semibold text-nat-muted hover:text-nat-dark"
+                                >
+                                    <span>Qty Available</span>
+                                    {renderSortIcon("quantity")}
+                                </button>
+                            </th>
+                            <th scope="col">Status</th>
+                            <th scope="col">
+                                <button
+                                    type="button"
+                                    onClick={() => handleSort("price")}
+                                    className="inline-flex items-center gap-1.5 font-semibold text-nat-muted hover:text-nat-dark"
+                                >
+                                    <span>Wholesale</span>
+                                    {renderSortIcon("price")}
+                                </button>
+                            </th>
+                            <th scope="col" className="text-right print:hidden">
+                                Action
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {filteredStocks.length === 0 ? (
+                            <tr>
+                                <td
+                                    colSpan={7}
+                                    className="py-12 text-center text-sm text-nat-muted"
+                                >
+                                    No stock lines match your current filters.
+                                </td>
+                            </tr>
+                        ) : (
+                            filteredStocks.map((stock) => (
+                                <tr key={stock.id}>
+                                    <td>
+                                        <Link
+                                            href={showTree.url({
+                                                tree: stock.tree?.slug,
+                                            })}
+                                            className="font-serif-display text-base font-medium text-nat-dark hover:text-nat-green hover:underline block"
+                                        >
+                                            {stock.tree?.common_name}
+                                        </Link>
+                                        <span className="text-xs italic text-nat-muted">
+                                            {stock.tree?.botanical_name}
+                                        </span>
+                                    </td>
+                                    <td className="text-nat-muted">
+                                        {stock.tree?.species?.name || "N/A"}
+                                    </td>
+                                    <td className="font-semibold text-nat-dark">
+                                        {stock.container_size}
+                                    </td>
+                                    <td className="font-medium text-nat-ink">
+                                        {stock.quantity.toLocaleString()}
+                                    </td>
+                                    <td>
+                                        <StockStatusBadge
+                                            isAvailable={stock.is_available}
+                                            quantity={stock.quantity}
+                                        />
+                                    </td>
+                                    <td className="font-medium text-nat-dark">
+                                        {stock.price ? `R ${stock.price}` : "POA"}
+                                    </td>
+                                    <td className="text-right print:hidden">
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                handleAddRowToQuote(stock)
+                                            }
+                                            className="inline-flex items-center gap-1 rounded-sm border border-nat-green px-3 py-1.5 text-xs font-semibold text-nat-green hover:bg-nat-green hover:text-nat-on-dark transition-colors min-h-[36px]"
+                                        >
+                                            <Plus className="size-3.5" aria-hidden="true" />
+                                            <span>Add to quote</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))
                         )}
-                    </TableBody>
-                </Table>
+                    </tbody>
+                </table>
+            </div>
+
+            {/* Mobile Stacked Cards */}
+            <div className="md:hidden space-y-3">
+                {filteredStocks.length === 0 ? (
+                    <div className="rounded-md border border-nat-line bg-nat-surface p-8 text-center text-sm text-nat-muted">
+                        No stock lines match your current filters.
+                    </div>
+                ) : (
+                    filteredStocks.map((stock) => (
+                        <article
+                            key={stock.id}
+                            className="rounded-md border border-nat-line bg-nat-surface p-4 space-y-3"
+                        >
+                            <div className="flex items-start justify-between gap-3">
+                                <div>
+                                    <Link
+                                        href={showTree.url({
+                                            tree: stock.tree?.slug,
+                                        })}
+                                        className="font-serif-display text-lg font-semibold text-nat-dark"
+                                    >
+                                        {stock.tree?.common_name}
+                                    </Link>
+                                    <p className="text-xs italic text-nat-muted">
+                                        {stock.tree?.botanical_name}
+                                    </p>
+                                </div>
+                                <StockStatusBadge
+                                    isAvailable={stock.is_available}
+                                    quantity={stock.quantity}
+                                />
+                            </div>
+
+                            <dl className="grid grid-cols-3 gap-2 pt-2 border-t border-nat-line text-xs nat-tabular">
+                                <div>
+                                    <dt className="text-nat-muted">Container</dt>
+                                    <dd className="font-semibold text-nat-dark">
+                                        {stock.container_size}
+                                    </dd>
+                                </div>
+                                <div>
+                                    <dt className="text-nat-muted">Qty</dt>
+                                    <dd className="font-semibold text-nat-dark">
+                                        {stock.quantity.toLocaleString()}
+                                    </dd>
+                                </div>
+                                <div>
+                                    <dt className="text-nat-muted">Price</dt>
+                                    <dd className="font-semibold text-nat-dark">
+                                        {stock.price ? `R ${stock.price}` : "POA"}
+                                    </dd>
+                                </div>
+                            </dl>
+
+                            <button
+                                type="button"
+                                onClick={() => handleAddRowToQuote(stock)}
+                                className="nat-btn nat-btn--primary w-full text-sm py-2.5"
+                            >
+                                <Plus className="size-4" aria-hidden="true" />
+                                <span>Add to quote</span>
+                            </button>
+                        </article>
+                    ))
+                )}
             </div>
         </Wrapper>
     );
 }
-
-AvailabilityList.displayName = "AvailabilityList";

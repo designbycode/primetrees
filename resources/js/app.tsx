@@ -1,12 +1,10 @@
 import { createInertiaApp } from "@inertiajs/react";
 import { createRoot } from "react-dom/client";
 import { resolvePageComponent } from "laravel-vite-plugin/inertia-helpers";
-import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { initializeTheme } from "@/hooks/use-appearance";
 import AppLayout from "@/layouts/app-layout";
 
-const appName = import.meta.env.VITE_APP_NAME || "PrimeTrees";
+const appName = import.meta.env.VITE_APP_NAME || "Prime Trees";
 
 createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
@@ -34,14 +32,10 @@ createInertiaApp({
         return (
             <TooltipProvider delayDuration={0}>
                 {app}
-                <Toaster />
             </TooltipProvider>
         );
     },
     progress: {
-        color: "var(--primary)",
+        color: "var(--nat-green)",
     },
 });
-
-// This will set light / dark mode on load...
-initializeTheme();

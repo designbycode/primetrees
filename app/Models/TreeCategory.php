@@ -23,16 +23,22 @@ class TreeCategory extends Model implements HasMedia
 
     protected $appends = ['image_urls'];
 
+    protected static function booted(): void
+    {
+        static::creating(function (TreeCategory $category): void {
+            if ($category->sort_order === null) {
+                $category->sort_order = ((int) static::query()->max('sort_order')) + 1;
+            }
+        });
+    }
 
     /**
-     * @param $query
      * @return mixed
      */
     public function scopeIsActive($query)
     {
         return $query->where('is_active', true);
     }
-
 
     public function getImageUrlsAttribute(): array
     {

@@ -1,20 +1,15 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @custom-variant dark (&:is(.dark *));
 
-@custom-variant dark (&:is(.dark *));
-
 @theme {
-    --font-sans:
-        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
-        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
-        "Noto Color Emoji";
+    --font-display: "Fraunces", "Playfair Display", "Source Serif 4", Georgia, serif;
+    --font-sans: "Inter", "DM Sans", system-ui, sans-serif;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -48,195 +43,277 @@
     --color-input: var(--input);
     --color-ring: var(--ring);
 
-    --color-chart-1: var(--chart-1);
-    --color-chart-2: var(--chart-2);
-    --color-chart-3: var(--chart-3);
-    --color-chart-4: var(--chart-4);
-    --color-chart-5: var(--chart-5);
-
-    --color-sidebar: var(--sidebar);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-ring: var(--sidebar-ring);
+    /* Editorial Naturalism Tailwind Color Tokens */
+    --color-nat-bg: var(--nat-bg);
+    --color-nat-surface: var(--nat-surface);
+    --color-nat-surface-alt: var(--nat-surface-alt);
+    --color-nat-dark: var(--nat-dark);
+    --color-nat-green: var(--nat-green);
+    --color-nat-green-deep: var(--nat-green-deep);
+    --color-nat-green-soft: var(--nat-green-soft);
+    --color-nat-accent: var(--nat-accent);
+    --color-nat-accent-soft: var(--nat-accent-soft);
+    --color-nat-ink: var(--nat-ink);
+    --color-nat-muted: var(--nat-muted);
+    --color-nat-on-dark: var(--nat-on-dark);
+    --color-nat-on-dark-muted: var(--nat-on-dark-muted);
+    --color-nat-line: var(--nat-line);
+    --color-nat-in-stock: var(--nat-in-stock);
+    --color-nat-in-stock-soft: var(--nat-in-stock-soft);
+    --color-nat-in-stock-dot: var(--nat-in-stock-dot);
+    --color-nat-low: var(--nat-low);
+    --color-nat-low-text: var(--nat-low-text);
+    --color-nat-out: var(--nat-out);
 }
 
 :root {
-    --background: oklch(0.985 0.005 95);
-    --foreground: oklch(0.18 0.01 95);
+    /* Editorial Naturalism Design Tokens */
+    --nat-bg: #f6f3ec;
+    --nat-surface: #ffffff;
+    --nat-surface-alt: #ece7da;
+    --nat-dark: #14251c;
 
-    --card: oklch(0.985 0.005 95);
-    --card-foreground: oklch(0.18 0.01 95);
+    --nat-green: #1f4d36;
+    --nat-green-deep: #14342a;
+    --nat-green-soft: #dfeadf;
+    --nat-accent: #b9632f;
+    --nat-accent-soft: #f3dfd0;
 
-    --popover: oklch(0.985 0.005 95);
-    --popover-foreground: oklch(0.18 0.01 95);
+    --nat-ink: #1b1f1c;
+    --nat-muted: #5d655f;
+    --nat-on-dark: #f1efe6;
+    --nat-on-dark-muted: #9ec5ad;
 
-    /* ArborRegistry Green */
-    --primary: oklch(0.39 0.08 135);
-    --primary-foreground: oklch(0.985 0 0);
+    --nat-line: #d9d3c3;
+    --nat-in-stock: #2f7d4f;
+    --nat-in-stock-soft: #c9ebd6;
+    --nat-in-stock-dot: #6ee7a0;
+    --nat-low: #b9822f;
+    --nat-low-text: #8a5d17;
+    --nat-out: #9a3b2e;
 
-    --secondary: oklch(0.92 0.01 95);
-    --secondary-foreground: oklch(0.18 0.01 95);
+    --nat-font-display: "Fraunces", "Playfair Display", "Source Serif 4", Georgia, serif;
+    --nat-font-body: "Inter", "DM Sans", system-ui, sans-serif;
 
-    --muted: oklch(0.94 0.008 95);
-    --muted-foreground: oklch(0.52 0.01 95);
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.563rem;
+    --text-2xl: 2.441rem;
+    --text-hero: clamp(2.75rem, 5.5vw, 4.75rem);
 
-    --accent: oklch(0.92 0.01 95);
-    --accent-foreground: oklch(0.18 0.01 95);
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 40px;
+    --space-5: 64px;
+    --space-6: 104px;
 
-    --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: oklch(0.985 0 0);
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --shadow-soft: 0 6px 24px rgba(20, 37, 28, 0.08);
 
-    --border: oklch(0.88 0.01 95);
-    --input: oklch(0.88 0.01 95);
-    --ring: oklch(0.39 0.08 135);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration: 400ms;
 
-    --chart-1: oklch(0.39 0.08 135);
-    --chart-2: oklch(0.55 0.06 160);
-    --chart-3: oklch(0.45 0.04 110);
-    --chart-4: oklch(0.72 0.08 85);
-    --chart-5: oklch(0.62 0.1 65);
-
-    --radius: 0.625rem;
-
-    --sidebar: oklch(0.96 0.008 95);
-    --sidebar-foreground: oklch(0.18 0.01 95);
-
-    --sidebar-primary: oklch(0.39 0.08 135);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-
-    --sidebar-accent: oklch(0.92 0.01 95);
-    --sidebar-accent-foreground: oklch(0.18 0.01 95);
-
-    --sidebar-border: oklch(0.88 0.01 95);
-    --sidebar-ring: oklch(0.39 0.08 135);
-}
-
-.dark {
-    --background: oklch(0.16 0.01 95);
-    --foreground: oklch(0.96 0.005 95);
-
-    --card: oklch(0.2 0.01 95);
-    --card-foreground: oklch(0.96 0.005 95);
-
-    --popover: oklch(0.2 0.01 95);
-    --popover-foreground: oklch(0.96 0.005 95);
-
-    --primary: oklch(0.65 0.1 135);
-    --primary-foreground: oklch(0.16 0.01 95);
-
-    --secondary: oklch(0.25 0.01 95);
-    --secondary-foreground: oklch(0.96 0.005 95);
-
-    --muted: oklch(0.25 0.01 95);
-    --muted-foreground: oklch(0.72 0.01 95);
-
-    --accent: oklch(0.25 0.01 95);
-    --accent-foreground: oklch(0.96 0.005 95);
-
-    --destructive: oklch(0.396 0.141 25.723);
-    --destructive-foreground: oklch(0.96 0.005 95);
-
-    --border: oklch(0.3 0.01 95);
-    --input: oklch(0.3 0.01 95);
-    --ring: oklch(0.65 0.1 135);
-
-    --chart-1: oklch(0.65 0.1 135);
-    --chart-2: oklch(0.7 0.08 160);
-    --chart-3: oklch(0.72 0.09 90);
-    --chart-4: oklch(0.75 0.15 300);
-    --chart-5: oklch(0.68 0.14 20);
-
-    --sidebar: oklch(0.2 0.01 95);
-    --sidebar-foreground: oklch(0.96 0.005 95);
-
-    --sidebar-primary: oklch(0.65 0.1 135);
-    --sidebar-primary-foreground: oklch(0.16 0.01 95);
-
-    --sidebar-accent: oklch(0.25 0.01 95);
-    --sidebar-accent-foreground: oklch(0.96 0.005 95);
-
-    --sidebar-border: oklch(0.3 0.01 95);
-    --sidebar-ring: oklch(0.65 0.1 135);
+    /* Map Tailwind/shadcn semantic tokens to Editorial Naturalism */
+    --background: #f6f3ec;
+    --foreground: #1b1f1c;
+    --card: #ffffff;
+    --card-foreground: #1b1f1c;
+    --popover: #ffffff;
+    --popover-foreground: #1b1f1c;
+    --primary: #1f4d36;
+    --primary-foreground: #f1efe6;
+    --secondary: #ece7da;
+    --secondary-foreground: #1b1f1c;
+    --muted: #ece7da;
+    --muted-foreground: #5d655f;
+    --accent: #dfeadf;
+    --accent-foreground: #14342a;
+    --destructive: #9a3b2e;
+    --destructive-foreground: #f1efe6;
+    --border: #d9d3c3;
+    --input: #d9d3c3;
+    --ring: #1f4d36;
+    --radius: 0.5rem;
 }
 
 @layer base {
     * {
-        @apply border-border;
+        border-color: var(--nat-line);
     }
 
     body {
-        @apply bg-background text-foreground;
+        background-color: var(--nat-bg);
+        color: var(--nat-ink);
+        font-family: var(--nat-font-body);
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-serif-display {
+        font-family: var(--nat-font-display);
     }
 }
 
-@theme inline {
-    --font-geist: "Geist", sans-serif;
+/* Editorial Naturalism Component Primitives */
+.nat-eyebrow {
+    font-family: var(--nat-font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--nat-green);
 }
 
-/* Leaflet Map Theme Integration */
+.nat-eyebrow--accent {
+    color: var(--nat-accent);
+}
+
+.nat-eyebrow--on-dark {
+    color: #9ec5ad;
+}
+
+.nat-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+.nat-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font: 600 0.9375rem/1 var(--nat-font-body);
+    padding: 14px 26px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    cursor: pointer;
+    min-height: 44px;
+    transition:
+        background-color var(--duration) var(--ease),
+        color var(--duration) var(--ease),
+        border-color var(--duration) var(--ease),
+        transform 200ms var(--ease);
+}
+
+.nat-btn:focus-visible {
+    outline: 3px solid var(--nat-accent);
+    outline-offset: 3px;
+}
+
+.nat-btn--primary {
+    background-color: var(--nat-green);
+    color: var(--nat-on-dark);
+}
+
+.nat-btn--primary:hover {
+    background-color: var(--nat-green-deep);
+}
+
+.nat-btn--accent {
+    background-color: var(--nat-accent);
+    color: #ffffff;
+}
+
+.nat-btn--accent:hover {
+    background-color: #9e5224;
+}
+
+.nat-btn--secondary {
+    background-color: transparent;
+    color: var(--nat-green);
+    border-color: var(--nat-green);
+}
+
+.nat-btn--secondary:hover {
+    background-color: var(--nat-green-soft);
+}
+
+.nat-btn--on-dark {
+    background-color: transparent;
+    color: var(--nat-on-dark);
+    border-color: rgba(241, 239, 230, 0.45);
+}
+
+.nat-btn--on-dark:hover {
+    background-color: rgba(241, 239, 230, 0.12);
+    border-color: var(--nat-on-dark);
+}
+
+/* Trade Catalogue Table */
+.cat-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--text-sm);
+}
+
+.cat-table th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--nat-muted);
+    box-shadow: inset 0 -2px 0 var(--nat-green);
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    background: var(--nat-bg);
+    z-index: 10;
+}
+
+.cat-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--nat-line);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+}
+
+.cat-table tbody tr:hover td {
+    background: var(--nat-green-soft);
+}
+
+/* Leaflet Map Integration */
 .leaflet-container {
-    background-color: var(--background) !important;
-    color: var(--foreground) !important;
-    font-family: var(--font-sans) !important;
+    background-color: var(--nat-surface-alt) !important;
+    color: var(--nat-ink) !important;
+    font-family: var(--nat-font-body) !important;
 }
 
-/* Dark mode tiles styling using CSS filter */
-.dark .leaflet-tile {
-    filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9)
-        grayscale(0.2) !important;
-}
-
-/* Light mode tile enhancement */
 .leaflet-tile {
-    filter: brightness(1.02) contrast(0.98) saturate(0.95);
+    filter: sepia(0.08) saturate(0.92) contrast(0.98);
 }
 
 .leaflet-bar {
-    border: 1px solid var(--border) !important;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
-    border-radius: var(--radius-md) !important;
+    border: 1px solid var(--nat-line) !important;
+    box-shadow: var(--shadow-soft) !important;
+    border-radius: var(--radius-sm) !important;
     overflow: hidden;
 }
 
 .leaflet-bar a {
-    background-color: var(--card) !important;
-    color: var(--foreground) !important;
-    border-bottom: 1px solid var(--border) !important;
-    transition:
-        background-color 0.2s,
-        color 0.2s;
+    background-color: var(--nat-surface) !important;
+    color: var(--nat-ink) !important;
+    border-bottom: 1px solid var(--nat-line) !important;
 }
 
 .leaflet-bar a:hover {
-    background-color: var(--accent) !important;
-    color: var(--accent-foreground) !important;
-}
-
-.leaflet-bar a:last-child {
-    border-bottom: none !important;
+    background-color: var(--nat-green-soft) !important;
+    color: var(--nat-green) !important;
 }
 
 .leaflet-popup-content-wrapper {
-    background-color: var(--card) !important;
-    color: var(--card-foreground) !important;
-    border: 1px solid var(--border) !important;
+    background-color: var(--nat-surface) !important;
+    color: var(--nat-ink) !important;
+    border: 1px solid var(--nat-line) !important;
     border-radius: var(--radius-md) !important;
-    box-shadow:
-        0 4px 6px -1px rgba(0, 0, 0, 0.1),
-        0 2px 4px -2px rgba(0, 0, 0, 0.1) !important;
-    padding: 0 !important;
+    box-shadow: var(--shadow-soft) !important;
 }
 
-.leaflet-popup-content {
-    margin: 12px 16px !important;
-}
-
-.leaflet-popup-tip {
-    background-color: var(--card) !important;
-    border: 1px solid var(--border) !important;
-    box-shadow: none !important;
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
 }

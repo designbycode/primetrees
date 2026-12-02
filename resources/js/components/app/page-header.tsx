@@ -1,61 +1,11 @@
 import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
-import { ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const pageHeaderVariants = cva(
-    "text-left w-full pt-4",
-    {
-        variants: {
-            size: {
-                lg: "mb-10",
-                sm: "mb-6",
-            },
-        },
-        defaultVariants: {
-            size: "lg",
-        },
-    }
-);
-
-const titleVariants = cva(
-    "font-geist font-black tracking-tighter uppercase leading-[0.9] text-foreground wrap-break-word",
-    {
-        variants: {
-            size: {
-                lg: "text-4xl sm:text-6xl lg:text-7xl",
-                sm: "text-3xl md:text-5xl",
-            },
-        },
-        defaultVariants: {
-            size: "lg",
-        },
-    }
-);
-
-const descriptionVariants = cva(
-    "text-muted-foreground mt-4 max-w-3xl leading-relaxed font-sans",
-    {
-        variants: {
-            size: {
-                lg: "text-base",
-                sm: "text-sm",
-            },
-        },
-        defaultVariants: {
-            size: "lg",
-        },
-    }
-);
 
 type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
-interface PageHeaderProps
-    extends Omit<React.HTMLAttributes<HTMLDivElement>, "title">,
-        VariantProps<typeof pageHeaderVariants> {
+interface PageHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
     as?: HeadingTag;
     badgeText?: string;
-    badgeIcon?: React.ComponentType<{ className?: string }> | null;
     title: React.ReactNode;
     description?: React.ReactNode;
     actions?: React.ReactNode;
@@ -64,58 +14,34 @@ interface PageHeaderProps
 export function PageHeader({
     as: TitleTag = "h1",
     badgeText,
-    badgeIcon: BadgeIcon = ShieldCheck,
     title,
     description,
     actions,
-    size = "lg",
     className,
     ...props
 }: PageHeaderProps) {
-    const leftContent = (
-        <div className="text-left max-w-3xl">
-            {badgeText && (
-                <div className="flex items-center gap-1.5 mb-3">
-                    <span className="inline-flex items-center gap-1.5 text-primary text-xs font-mono font-bold tracking-wider uppercase bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
-                        {BadgeIcon && <BadgeIcon className="size-3.5" />}
-                        {badgeText}
-                    </span>
-                </div>
-            )}
-
-            <TitleTag className={cn(titleVariants({ size }))}>
-                {title}
-            </TitleTag>
-
-            {description && (
-                <p className={cn(descriptionVariants({ size }))}>
-                    {description}
-                </p>
-            )}
-        </div>
-    );
-
-    if (actions) {
-        return (
-            <div
-                className={cn(
-                    pageHeaderVariants({ size }),
-                    "flex flex-col md:flex-row md:items-end md:justify-between gap-6",
-                    className
-                )}
-                {...props}
-            >
-                {leftContent}
-                <div className="flex shrink-0">
-                    {actions}
-                </div>
-            </div>
-        );
-    }
-
     return (
-        <div className={cn(pageHeaderVariants({ size }), className)} {...props}>
-            {leftContent}
+        <div
+            className={cn(
+                "w-full pt-4 pb-8 border-b border-nat-line mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6",
+                className,
+            )}
+            {...props}
+        >
+            <div className="max-w-3xl">
+                {badgeText && (
+                    <p className="nat-eyebrow mb-2.5">{badgeText}</p>
+                )}
+                <TitleTag className="font-serif-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08] text-nat-dark">
+                    {title}
+                </TitleTag>
+                {description && (
+                    <p className="mt-3 text-base text-nat-muted leading-relaxed max-w-2xl">
+                        {description}
+                    </p>
+                )}
+            </div>
+            {actions && <div className="flex shrink-0 flex-wrap gap-3">{actions}</div>}
         </div>
     );
 }

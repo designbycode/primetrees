@@ -1,169 +1,177 @@
 import { useState } from "react";
-import {
-    Home,
-    LayoutDashboard,
-    List,
-    Menu,
-    Phone,
-    Trees,
-    X,
-} from "lucide-react";
+import { Menu, Phone, ShoppingBag, X } from "lucide-react";
 import { Link } from "@inertiajs/react";
-import { availabilityList, home, trees, visit } from "@/routes";
-import { Button } from "@/components/ui/button";
-import Wrapper from "@/components/app/wrapper.tsx";
-import { ThemeToggle } from "@/components/theme-toggle";
+import {
+    about,
+    availabilityList,
+    home,
+    testimonials,
+    trees,
+    visit,
+} from "@/routes";
+import Wrapper from "@/components/app/wrapper";
 import { useCurrentUrl } from "@/hooks/use-current-url";
+import { useQuoteBasket } from "@/hooks/use-quote-basket";
+import primeTreesLogo from "@/../images/prime-trees-western-cape-town-174.png";
 
-const links = [
-    { id: "home", label: "Home", icon: Home, href: home.url() },
-    { id: "trees", label: "Trees Directory", icon: Trees, href: trees.url() },
+const navLinks = [
+    { id: "home", label: "Home", href: home.url() },
+    { id: "about", label: "About", href: about.url() },
+    { id: "trees", label: "Trees", href: trees.url() },
     {
-        id: "availability-list",
-        label: "Availability List",
-        icon: List,
+        id: "availability",
+        label: "Availability",
         href: availabilityList.url(),
     },
-    {
-        id: "contact-us",
-        label: "Contact & Visit",
-        icon: Phone,
-        href: visit.url(),
-    },
+    { id: "testimonials", label: "Testimonials", href: testimonials.url() },
+    { id: "delivery", label: "Delivery & Visit", href: visit.url() },
 ];
 
 export default function AppNavigation() {
     const { isCurrentUrl, isCurrentOrParentUrl } = useCurrentUrl();
+    const { items, openQuoteDrawer } = useQuoteBasket();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     return (
-        <div className="border-b border-border bg-background/90 backdrop-blur-md sticky top-0 z-40 transition-colors duration-300 print:hidden">
-            <Wrapper
-                as={`header`}
-                className=" py-2.5 flex flex-col md:flex-row items-center justify-between gap-4"
-            >
-                <div className="flex items-center justify-between w-full md:w-auto">
-                    {/* Logo wrapped in Inertia Link */}
-                    <Link
-                        prefetch={true}
-                        href={home.url()}
-                        className="flex items-center gap-2.5 cursor-pointer group"
-                    >
-                        <div className="w-9 h-9 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center transition-transform group-hover:scale-105 active:scale-95 duration-200">
-                            <Trees className="w-5 h-5 text-primary" />
-                        </div>
-                        <div>
-                            <h1 className="font-geist text-3xl font-black tracking-tighter text-primary uppercase leading-none">
-                                Prime Trees
-                            </h1>
-                        </div>
-                    </Link>
+        <header className="sticky top-0 z-40 border-b border-nat-line bg-nat-bg/95 backdrop-blur-md print:hidden">
+            <Wrapper className="py-3.5 flex items-center justify-between gap-4">
+                {/* Brand */}
+                <Link
+                    prefetch={true}
+                    href={home.url()}
+                    className="flex items-center gap-3 group focus-visible:outline-3 focus-visible:outline-nat-accent focus-visible:outline-offset-4 rounded-sm"
+                >
+                    <img
+                        src={primeTreesLogo}
+                        alt="Prime Trees"
+                        className="h-14 sm:h-16 w-auto transition-transform duration-200 group-hover:scale-[1.02]"
+                    />
+                </Link>
 
-                    {/* Mobile Menu Toggle Button */}
-                    <div className="flex md:hidden">
-                        <button
-                            onClick={() =>
-                                setIsMobileMenuOpen(!isMobileMenuOpen)
-                            }
-                            className="p-2 rounded-xl border border-border bg-card text-foreground hover:bg-muted focus:outline-hidden transition-all duration-200"
-                            aria-label="Toggle Menu"
-                        >
-                            {isMobileMenuOpen ? (
-                                <X className="size-5 animate-in spin-in-90 duration-200" />
-                            ) : (
-                                <Menu className="size-5 animate-in fade-in duration-200" />
-                            )}
-                        </button>
-                    </div>
-                </div>
-
-                {/* Desktop Navigation Tabs */}
+                {/* Desktop Navigation */}
                 <nav
                     aria-label="Primary"
-                    className="hidden items-center gap-1 rounded-full border border-border/60    bg-card px-2 py-2  md:flex"
+                    className="hidden lg:flex items-center gap-7"
                 >
-                    {links.map(({ id, label, icon: Icon, href }) => {
+                    {navLinks.map((link) => {
                         const isActive =
-                            href === home.url()
-                                ? isCurrentUrl(href)
-                                : isCurrentOrParentUrl(href);
+                            link.href === home.url()
+                                ? isCurrentUrl(link.href)
+                                : isCurrentOrParentUrl(link.href);
+
                         return (
                             <Link
+                                key={link.id}
                                 prefetch={true}
-                                key={id}
-                                href={href}
+                                href={link.href}
                                 aria-current={isActive ? "page" : undefined}
-                                className={`flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs font-bold uppercase tracking-wide transition-all ${
+                                className={`text-sm font-medium transition-colors py-1 border-b-2 ${
                                     isActive
-                                        ? "bg-primary text-primary-foreground"
-                                        : "text-foreground/60 hover:bg-muted hover:text-foreground"
+                                        ? "border-nat-green text-nat-dark"
+                                        : "border-transparent text-nat-muted hover:text-nat-dark"
                                 }`}
                             >
-                                <Icon className="h-4 w-4" />
-                                {label}
+                                {link.label}
                             </Link>
                         );
                     })}
                 </nav>
 
-                {/* Desktop Right Navigation Elements */}
-                <div className="hidden md:flex items-center gap-4">
-                    <ThemeToggle />
+                {/* Desktop Actions */}
+                <div className="hidden md:flex items-center gap-3">
+                    <a
+                        href="tel:0213005883"
+                        className="hidden xl:inline-flex items-center gap-1.5 text-sm font-medium text-nat-green hover:text-nat-green-deep px-2 py-2 nat-tabular"
+                    >
+                        <Phone className="size-4" aria-hidden="true" />
+                        <span>021 300 5883</span>
+                    </a>
+
+                    <button
+                        type="button"
+                        onClick={openQuoteDrawer}
+                        className="nat-btn nat-btn--primary relative"
+                    >
+                        {items.length > 0 && (
+                            <span className="inline-flex items-center gap-1 rounded-sm bg-nat-accent px-1.5 py-0.5 text-xs font-semibold text-white nat-tabular">
+                                <ShoppingBag className="size-3" aria-hidden="true" />
+                                {items.length}
+                            </span>
+                        )}
+                        <span>Request a quote</span>
+                    </button>
+                </div>
+
+                {/* Mobile Controls */}
+                <div className="flex lg:hidden items-center gap-2">
+                    <button
+                        type="button"
+                        onClick={openQuoteDrawer}
+                        className="inline-flex items-center gap-1.5 rounded-sm bg-nat-green px-3 py-2.5 text-xs font-semibold text-nat-on-dark min-h-[44px]"
+                    >
+                        {items.length > 0 && (
+                            <span className="rounded-sm bg-nat-accent px-1.5 py-0.5 text-[11px] text-white nat-tabular">
+                                {items.length}
+                            </span>
+                        )}
+                        <span>Quote</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        className="flex size-11 items-center justify-center rounded-sm border border-nat-line bg-nat-surface text-nat-ink hover:bg-nat-surface-alt"
+                        aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={isMobileMenuOpen}
+                    >
+                        {isMobileMenuOpen ? (
+                            <X className="size-5" />
+                        ) : (
+                            <Menu className="size-5" />
+                        )}
+                    </button>
                 </div>
             </Wrapper>
 
-            {/* Mobile Dropdown Navigation Menu */}
+            {/* Mobile Dropdown */}
             {isMobileMenuOpen && (
-                <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-lg animate-in slide-in-from-top duration-300">
-                    <div className="px-4 py-4 space-y-3 flex flex-col">
-                        {links.map(({ id, label, icon: Icon, href }) => {
+                <div className="lg:hidden border-t border-nat-line bg-nat-bg">
+                    <Wrapper className="py-4 flex flex-col gap-1">
+                        {navLinks.map((link) => {
                             const isActive =
-                                href === home.url()
-                                    ? isCurrentUrl(href)
-                                    : isCurrentOrParentUrl(href);
+                                link.href === home.url()
+                                    ? isCurrentUrl(link.href)
+                                    : isCurrentOrParentUrl(link.href);
                             return (
                                 <Link
-                                    prefetch={true}
-                                    key={id}
-                                    href={href}
-                                    onClick={() => {
-                                        setIsMobileMenuOpen(false);
-                                    }}
-                                    className={`flex items-center gap-2 rounded-lg px-3 py-2.5 font-mono text-xs font-bold uppercase tracking-wide transition-colors ${
+                                    key={link.id}
+                                    href={link.href}
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className={`px-3 py-3 rounded-sm text-base font-medium min-h-[44px] flex items-center ${
                                         isActive
-                                            ? "bg-primary/10 text-primary"
-                                            : "text-foreground/60 hover:bg-muted hover:text-foreground"
+                                            ? "bg-nat-green-soft text-nat-green-deep"
+                                            : "text-nat-ink hover:bg-nat-surface-alt"
                                     }`}
                                 >
-                                    <Icon className="h-4 w-4" />
-                                    {label}
+                                    {link.label}
                                 </Link>
                             );
                         })}
-                        <hr className="border-border/60" />
-                        <div className="flex flex-col gap-3">
-                            <div className="flex flex-row justify-between items-center w-full px-2 py-1">
-                                <span className="text-xs font-mono font-bold uppercase text-muted-foreground">
-                                    Appearance
-                                </span>
-                                <ThemeToggle />
-                            </div>
-                            <Button
-                                asChild
-                                size="sm"
-                                className="w-full justify-center font-semibold uppercase tracking-wider font-mono text-xs"
+                        <div className="mt-3 pt-3 border-t border-nat-line flex items-center justify-between px-3">
+                            <a
+                                href="tel:0213005883"
+                                className="inline-flex items-center gap-2 text-sm font-semibold text-nat-green nat-tabular"
                             >
-                                <a href="/admin">
-                                    <LayoutDashboard className="size-4 mr-2" />
-                                    Admin Panel
-                                </a>
-                            </Button>
+                                <Phone className="size-4" />
+                                021 300 5883
+                            </a>
+                            <span className="text-xs text-nat-muted">
+                                Mon–Fri 08:00–17:00
+                            </span>
                         </div>
-                    </div>
+                    </Wrapper>
                 </div>
             )}
-        </div>
+        </header>
     );
 }
-
-AppNavigation.displayName = "AppNavigation";

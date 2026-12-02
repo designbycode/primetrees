@@ -1,10 +1,13 @@
-import { useState } from "react";
-import { SelectCombobox } from "@/components/ui/combobox";
-import { ArrowLeft, Droplets, Leaf, Mail, Ruler } from "lucide-react";
+import React, { useEffect, useState } from "react";
 import { Link } from "@inertiajs/react";
-import { trees } from "@/routes";
-import AppLayout from "@/layouts/app-layout";
-import Wrapper from "@/components/app/wrapper.tsx";
+import {
+    ArrowLeft,
+    ChevronLeft,
+    ChevronRight,
+    Maximize2,
+    Plus,
+    X,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FreeMode, Thumbs } from "swiper/modules";
@@ -14,11 +17,16 @@ import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/thumbs";
 
+import Wrapper from "@/components/app/wrapper";
+import { StockStatusBadge } from "@/components/app/stock-status-badge";
+import { useQuoteBasket } from "@/hooks/use-quote-basket";
+import { trees } from "@/routes";
+
 interface TreeStock {
     id: number;
     container_size: string;
     quantity: number;
-    price: string;
+    price: string | null;
     is_available: boolean;
 }
 
@@ -69,23 +77,44 @@ interface TreeShowProps {
 }
 
 export default function TreeShowPage({ tree }: TreeShowProps) {
+    const { addItem, openQuoteDrawer } = useQuoteBasket();
+
     const [activeImageIndex, setActiveImageIndex] = useState(0);
     const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null);
+    const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+    const [mainSwiper, setMainSwiper] = useState<SwiperType | null>(null);
+    const [lightboxSwiper, setLightboxSwiper] = useState<SwiperType | null>(null);
+
+    useEffect(() => {
+        if (!isLightboxOpen) {
+            return;
+        }
+        document.body.style.overflow = "hidden";
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                setIsLightboxOpen(false);
+            }
+        };
+        window.addEventListener("keydown", handleKeyDown);
+        return () => {
+            document.body.style.overflow = "";
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [isLightboxOpen]);
 
     const images =
         tree.image_urls && tree.image_urls.length > 0
             ? tree.image_urls
             : [
                   {
-                      original: "/images/tree-placeholder.png",
-                      large: "/images/tree-placeholder.png",
-                      thumb: "/images/tree-placeholder.png",
-                      card: "/images/tree-placeholder.png",
+                      original: "/images/tree-placeholder.jpg",
+                      large: "/images/tree-placeholder.jpg",
+                      thumb: "/images/tree-placeholder.jpg",
+                      card: "/images/tree-placeholder.jpg",
                   },
               ];
 
-    // Form states
-    const availableSizes = tree.stock?.filter((s) => s.is_available) || [];
+    const availableSizes = (tree.stock || []).filter((s) => s.is_available);
     const initialSize =
         availableSizes.length > 0
             ? availableSizes[0].container_size
@@ -99,525 +128,488 @@ export default function TreeShowPage({ tree }: TreeShowProps) {
     const [enquiryEmail, setEnquiryEmail] = useState("");
     const [enquiryCompany, setEnquiryCompany] = useState("");
     const [enquiryMessage, setEnquiryMessage] = useState(
-        `Hello, I would like to request availability and wholesale pricing for the ${tree.common_name} (${tree.botanical_name}) tree. Please send through current lead times and pricing.`,
+        `Hello, I would like to request availability and wholesale pricing for ${tree.common_name} (${tree.botanical_name}).`,
     );
     const [isSubmitting, setIsSubmitting] = useState(false);
 
+    const handleAddToBasket = (containerSize: string) => {
+        addItem({
+            treeId: tree.id,
+            commonName: tree.common_name,
+            botanicalName: tree.botanical_name,
+            slug: tree.slug,
+            containerSize,
+            quantity: 1,
+            imageUrl: images[0]?.thumb,
+        });
+    };
+
     const handleEnquirySubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        if (!enquiryName || !enquiryEmail) {
-            toast.error("Please fill in your name and email.");
+        if (!enquiryName.trim() || !enquiryEmail.trim()) {
+            toast.error("Please fill in your name and email address.");
             return;
         }
-
         setIsSubmitting(true);
         setTimeout(() => {
             setIsSubmitting(false);
             toast.success(
-                `Quote request for ${tree.common_name} sent successfully! Bruce will review your enquiry and contact you shortly.`,
+                `Quote request for ${tree.common_name} sent. Our Paarl sales team will respond within 1 business day.`,
             );
             setEnquiryName("");
             setEnquiryEmail("");
             setEnquiryCompany("");
             setEnquiryQuantity(1);
-        }, 1200);
+        }, 700);
     };
 
+    const specs = [
+        { label: "Mature Height", value: tree.mature_height },
+        { label: "Mature Width", value: tree.mature_width },
+        { label: "Growth Rate", value: tree.growth_rate },
+        { label: "Water Requirement", value: tree.water_requirement },
+        { label: "Frost Tolerance", value: tree.frost_tolerance },
+        { label: "Drought Tolerance", value: tree.drought_tolerance },
+        { label: "Flower Colour", value: tree.flower_colour },
+        { label: "Flowering Season", value: tree.flowering_season },
+    ].filter((s) => Boolean(s.value));
+
     return (
-        <Wrapper className="py-12 min-h-screen">
-            {/* Back to Directory Button */}
-            <div className="mb-8">
+        <Wrapper className="py-10 md:py-14">
+            {/* Breadcrumb */}
+            <nav aria-label="Breadcrumb" className="mb-8">
                 <Link
                     href={trees.url()}
-                    className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors group cursor-pointer"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-nat-green hover:underline"
                 >
-                    <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
-                    Back to Directory
+                    <ArrowLeft className="size-4" aria-hidden="true" />
+                    <span>Back to Trees Directory</span>
                 </Link>
-            </div>
+            </nav>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-                {/* Left Column: Interactive Image Gallery (lg:col-span-7) */}
-                <div className="lg:col-span-7 space-y-4">
-                    {/* Main Image View */}
-                    <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                {/* Left Column: Gallery */}
+                <div className="lg:col-span-6 space-y-3">
+                    <div className="relative overflow-hidden rounded-md border border-nat-line bg-nat-surface-alt aspect-[4/3]">
                         <Swiper
-                            modules={[Thumbs]}
+                            spaceBetween={0}
                             thumbs={{
                                 swiper:
                                     thumbsSwiper && !thumbsSwiper.destroyed
                                         ? thumbsSwiper
                                         : null,
                             }}
-                            onSlideChange={(swiper) =>
-                                setActiveImageIndex(swiper.activeIndex)
+                            modules={[FreeMode, Thumbs]}
+                            onSwiper={setMainSwiper}
+                            onSlideChange={(s) =>
+                                setActiveImageIndex(s.activeIndex)
                             }
-                            className="w-full h-full"
-                            spaceBetween={0}
-                            slidesPerView={1}
-                            grabCursor={true}
+                            className="h-full w-full"
                         >
                             {images.map((img, idx) => (
                                 <SwiperSlide key={idx}>
                                     <img
-                                        src={
-                                            img.large ||
-                                            img.original ||
-                                            "/images/tree-placeholder.png"
-                                        }
-                                        alt={tree.common_name}
-                                        className="h-full w-full object-cover select-none"
-                                        onError={(e) => {
-                                            e.currentTarget.src =
-                                                "/images/tree-placeholder.png";
-                                        }}
+                                        src={img.large || img.original}
+                                        alt={`${tree.common_name} (${tree.botanical_name}) specimen ${idx + 1}`}
+                                        className="h-full w-full object-cover"
                                     />
                                 </SwiperSlide>
                             ))}
                         </Swiper>
 
-                        {/* Top absolute indicator badges */}
-                        <div className="absolute top-4 left-4 z-10 flex flex-wrap gap-1.5 pointer-events-none">
+                        <button
+                            type="button"
+                            onClick={() => setIsLightboxOpen(true)}
+                            aria-label="Open full-screen image"
+                            className="absolute bottom-3 right-3 z-10 flex size-10 items-center justify-center rounded-sm bg-nat-dark/80 text-nat-on-dark hover:bg-nat-dark"
+                        >
+                            <Maximize2 className="size-4" />
+                        </button>
+                    </div>
+
+                    {images.length > 1 && (
+                        <Swiper
+                            onSwiper={setThumbsSwiper}
+                            spaceBetween={10}
+                            slidesPerView={4}
+                            freeMode
+                            watchSlidesProgress
+                            modules={[FreeMode, Thumbs]}
+                            className="w-full"
+                        >
+                            {images.map((img, idx) => (
+                                <SwiperSlide key={idx}>
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            mainSwiper?.slideTo(idx)
+                                        }
+                                        className={`block w-full aspect-[4/3] overflow-hidden rounded-sm border-2 transition-colors ${
+                                            activeImageIndex === idx
+                                                ? "border-nat-green"
+                                                : "border-transparent opacity-70 hover:opacity-100"
+                                        }`}
+                                    >
+                                        <img
+                                            src={img.thumb || img.card}
+                                            alt=""
+                                            className="h-full w-full object-cover"
+                                        />
+                                    </button>
+                                </SwiperSlide>
+                            ))}
+                        </Swiper>
+                    )}
+                </div>
+
+                {/* Right Column: Botanical Info & Stock Table */}
+                <div className="lg:col-span-6 space-y-8">
+                    <div>
+                        <div className="flex flex-wrap items-center gap-2 mb-3">
+                            {tree.category && (
+                                <span className="nat-eyebrow">
+                                    {tree.category.name}
+                                </span>
+                            )}
+                            <span className="inline-flex items-center rounded-sm bg-nat-green-soft px-2.5 py-0.5 text-xs font-medium text-nat-green-deep">
+                                {tree.is_evergreen ? "Evergreen" : "Deciduous"}
+                            </span>
                             {tree.is_indigenous && (
-                                <span className="rounded-md bg-primary/95 text-primary-foreground px-2.5 py-1 text-xs font-bold uppercase tracking-wider font-mono">
+                                <span className="inline-flex items-center rounded-sm bg-nat-surface-alt px-2.5 py-0.5 text-xs font-medium text-nat-ink">
                                     Indigenous
                                 </span>
                             )}
-                            {tree.is_evergreen ? (
-                                <span className="rounded-md bg-primary/95 text-primary-foreground px-2.5 py-1 text-xs font-bold uppercase tracking-wider font-mono">
-                                    Evergreen
-                                </span>
-                            ) : (
-                                <span className="rounded-md bg-accent/95 text-accent-foreground px-2.5 py-1 text-xs font-bold uppercase tracking-wider font-mono">
-                                    Deciduous
-                                </span>
-                            )}
                         </div>
-                    </div>
 
-                    {/* Gallery Thumbnails List */}
-                    {images.length > 1 && (
-                        <div className="w-full">
-                            <Swiper
-                                onSwiper={setThumbsSwiper}
-                                modules={[FreeMode, Thumbs]}
-                                watchSlidesProgress={true}
-                                freeMode={true}
-                                spaceBetween={12}
-                                slidesPerView={Math.min(4, images.length)}
-                                grabCursor={true}
-                                className="w-full"
-                            >
-                                {images.map((img, idx) => (
-                                    <SwiperSlide
-                                        key={idx}
-                                        className="cursor-pointer"
-                                    >
-                                        <div
-                                            className={`relative aspect-video rounded-xl overflow-hidden border bg-card transition-all duration-200 ${
-                                                activeImageIndex === idx
-                                                    ? "border-primary ring-2 ring-primary/20 scale-102"
-                                                    : "border-border/80 hover:border-foreground/40"
-                                            }`}
-                                        >
-                                            <img
-                                                src={img.thumb}
-                                                alt={`${tree.common_name} thumbnail ${idx + 1}`}
-                                                className="w-full h-full object-cover select-none"
-                                                onError={(e) => {
-                                                    e.currentTarget.src =
-                                                        "/images/tree-placeholder.png";
-                                                }}
-                                            />
-                                        </div>
-                                    </SwiperSlide>
-                                ))}
-                            </Swiper>
-                        </div>
-                    )}
-
-                    {/* Horticultural Highlight Specs Grid */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
-                        <div className="bg-card border border-border rounded-2xl p-4 flex flex-col justify-between min-h-[90px]">
-                            <span className="text-[0.625rem] font-mono font-bold text-muted-foreground/60 uppercase tracking-wider">
-                                Growth Rate
-                            </span>
-                            <span className="text-sm font-geist font-black text-foreground capitalize mt-1.5">
-                                {tree.growth_rate || "Moderate"}
-                            </span>
-                        </div>
-                        <div className="bg-card border border-border rounded-2xl p-4 flex flex-col justify-between min-h-[90px]">
-                            <span className="text-[0.625rem] font-mono font-bold text-muted-foreground/60 uppercase tracking-wider">
-                                Watering
-                            </span>
-                            <span className="text-sm font-geist font-black text-foreground capitalize mt-1.5 flex items-center gap-1">
-                                <Droplets className="size-4 text-primary shrink-0" />
-                                {tree.water_requirement || "Medium"}
-                            </span>
-                        </div>
-                        <div className="bg-card border border-border rounded-2xl p-4 flex flex-col justify-between min-h-22.5">
-                            <span className="text-[0.625rem] font-mono font-bold text-muted-foreground/60 uppercase tracking-wider">
-                                Mature Height
-                            </span>
-                            <span className="text-sm font-geist font-black text-foreground capitalize mt-1.5 flex items-center gap-1">
-                                <Ruler className="size-4 text-primary shrink-0" />
-                                {tree.mature_height
-                                    ? `${tree.mature_height}m`
-                                    : "N/A"}
-                                {tree.mature_width
-                                    ? ` x ${tree.mature_width}m`
-                                    : ""}
-                            </span>
-                        </div>
-                        <div className="bg-card border border-border rounded-2xl p-4 flex flex-col justify-between min-h-22.5">
-                            <span className="text-[0.625rem] font-mono font-bold text-muted-foreground/60 uppercase tracking-wider">
-                                Foliage Type
-                            </span>
-                            <span className="text-sm font-geist font-black text-foreground capitalize mt-1.5 flex items-center gap-1">
-                                <Leaf className="size-4 text-primary shrink-0" />
-                                {tree.is_evergreen ? "Evergreen" : "Deciduous"}
-                            </span>
-                        </div>
-                    </div>
-
-                    {/* Full Description / Horticultural Profile */}
-                    <div className="pt-6 border-t border-border/60 space-y-4">
-                        <h3 className="text-lg font-geist font-black uppercase tracking-tight text-foreground">
-                            Horticultural Profile
-                        </h3>
-                        <div className="text-sm leading-relaxed text-muted-foreground font-sans space-y-3">
-                            <p>
-                                {tree.description ||
-                                    tree.short_description ||
-                                    "No extended description is currently available for this species. This specimen is cultivated under premium conditions at our Paarl valley nursery, ensuring exceptional root establishment, structural uniformity, and overall transplant success."}
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* Technical / Specs Table */}
-                    <div className="pt-6 border-t border-border/60">
-                        <h3 className="text-lg font-geist font-black uppercase tracking-tight text-foreground mb-4">
-                            Botanical & Landscape Specifications
-                        </h3>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5 text-xs font-sans">
-                            <div className="flex justify-between py-2 border-b border-border/40">
-                                <span className="text-muted-foreground">
-                                    Origin Status
-                                </span>
-                                <span className="font-semibold text-foreground">
-                                    {tree.is_indigenous
-                                        ? "Indigenous to South Africa"
-                                        : "Exotic / Cultivated"}
-                                </span>
-                            </div>
-                            <div className="flex justify-between py-2 border-b border-border/40">
-                                <span className="text-muted-foreground">
-                                    Drought Tolerance
-                                </span>
-                                <span className="font-semibold text-foreground capitalize">
-                                    {tree.drought_tolerance || "Moderate"}
-                                </span>
-                            </div>
-                            <div className="flex justify-between py-2 border-b border-border/40">
-                                <span className="text-muted-foreground">
-                                    Frost Tolerance
-                                </span>
-                                <span className="font-semibold text-foreground capitalize">
-                                    {tree.frost_tolerance || "High"}
-                                </span>
-                            </div>
-                            <div className="flex justify-between py-2 border-b border-border/40">
-                                <span className="text-muted-foreground">
-                                    Flowering Season
-                                </span>
-                                <span className="font-semibold text-foreground capitalize">
-                                    {tree.flowering_season ||
-                                        "Non-flowering / Foliage"}
-                                </span>
-                            </div>
-                            {tree.flower_colour && (
-                                <div className="flex justify-between py-2 border-b border-border/40">
-                                    <span className="text-muted-foreground">
-                                        Flower Colour
-                                    </span>
-                                    <span className="font-semibold text-foreground capitalize">
-                                        {tree.flower_colour}
-                                    </span>
-                                </div>
-                            )}
-                            {tree.category && (
-                                <div className="flex justify-between py-2 border-b border-border/40">
-                                    <span className="text-muted-foreground">
-                                        Category
-                                    </span>
-                                    <span className="font-semibold text-foreground">
-                                        {tree.category.name}
-                                    </span>
-                                </div>
-                            )}
-                            {tree.species && (
-                                <div className="flex justify-between py-2 border-b border-border/40">
-                                    <span className="text-muted-foreground">
-                                        Species family
-                                    </span>
-                                    <span className="font-semibold text-foreground">
-                                        {tree.species.name}
-                                    </span>
-                                </div>
-                            )}
-                        </div>
-                    </div>
-                </div>
-
-                {/* Right Column: Sizing Availability & Wholesale Enquiry Form (lg:col-span-5) */}
-                <div className="lg:col-span-5 space-y-6">
-                    {/* Species & Title Card */}
-                    <div className="bg-card border border-border rounded-3xl p-6 shadow-xs">
-                        {tree.category && (
-                            <span className="text-primary text-[0.625rem] font-mono font-bold tracking-wider uppercase bg-primary/10 px-2.5 py-1 rounded-md border border-primary/15">
-                                {tree.category.name}
-                            </span>
-                        )}
-                        <h1 className="text-3xl sm:text-4xl font-geist font-black text-foreground mt-4 leading-tight uppercase">
+                        <h1 className="font-serif-display text-3xl sm:text-5xl font-semibold tracking-tight text-nat-dark">
                             {tree.common_name}
                         </h1>
-                        <p className="text-base italic text-primary mt-1 font-sans font-medium">
+                        <p className="mt-1.5 text-lg italic text-nat-muted">
                             {tree.botanical_name}
                         </p>
-                        {tree.short_description && (
-                            <p className="text-xs text-muted-foreground mt-4 leading-relaxed font-sans">
-                                {tree.short_description}
+
+                        {(tree.description || tree.short_description) && (
+                            <p className="mt-4 text-base text-nat-muted leading-relaxed">
+                                {tree.description || tree.short_description}
                             </p>
                         )}
                     </div>
 
-                    {/* Stock & Sizing Card */}
-                    <div className="bg-card border border-border rounded-3xl p-6 shadow-xs space-y-4">
-                        <h3 className="text-sm font-mono font-bold uppercase tracking-wider text-foreground">
-                            Nursery Stock & Sizing
-                        </h3>
-
-                        {tree.stock && tree.stock.length > 0 ? (
-                            <div className="space-y-2.5">
-                                {tree.stock.map((st) => (
-                                    <div
-                                        key={st.id}
-                                        className={`flex items-center justify-between p-3 rounded-2xl border text-xs ${
-                                            st.is_available
-                                                ? "bg-muted/40 border-border/80"
-                                                : "bg-muted/10 border-border/20 opacity-60"
-                                        }`}
-                                    >
-                                        <div className="flex items-center gap-2">
-                                            <div
-                                                className={`w-2 h-2 rounded-full ${
-                                                    st.is_available
-                                                        ? "bg-primary"
-                                                        : "bg-muted-foreground/30"
-                                                }`}
-                                            />
-                                            <span className="font-bold text-foreground font-mono">
-                                                {st.container_size}
-                                            </span>
-                                        </div>
-                                        <div className="text-right">
-                                            {st.is_available ? (
-                                                <span className="font-mono text-muted-foreground font-semibold">
-                                                    {st.quantity} Available
-                                                </span>
-                                            ) : (
-                                                <span className="font-mono text-muted-foreground/50 line-through">
-                                                    Out of Stock
-                                                </span>
-                                            )}
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        ) : (
-                            <p className="text-xs text-muted-foreground leading-relaxed">
-                                Custom sizes from 100L up to 2000L are available
-                                on contract grow orders. Contact sales directly
-                                for specific requirements.
-                            </p>
-                        )}
-                    </div>
-
-                    {/* Enquiry Form Card */}
-                    <div className="bg-card border border-border rounded-3xl p-6 md:p-8 shadow-sm space-y-5">
-                        <div>
-                            <h3 className="text-lg font-geist font-black text-foreground uppercase tracking-tight">
-                                Wholesale Price Enquiry
-                            </h3>
-                            <p className="text-xs text-muted-foreground mt-1 font-sans">
-                                Select sizes and request pricing for commercial
-                                landscapes.
-                            </p>
+                    {/* Container Stock Table */}
+                    <section aria-labelledby="stock-heading">
+                        <div className="flex items-center justify-between mb-3">
+                            <h2
+                                id="stock-heading"
+                                className="font-serif-display text-xl font-semibold text-nat-dark"
+                            >
+                                Container sizes &amp; stock
+                            </h2>
+                            <button
+                                type="button"
+                                onClick={openQuoteDrawer}
+                                className="text-xs font-semibold text-nat-green hover:underline"
+                            >
+                                View quote basket
+                            </button>
                         </div>
 
-                        <form
-                            onSubmit={handleEnquirySubmit}
-                            className="space-y-4"
+                        {tree.stock && tree.stock.length > 0 ? (
+                            <div className="rounded-md border border-nat-line bg-nat-surface overflow-hidden">
+                                <table className="cat-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Container</th>
+                                            <th scope="col">Qty</th>
+                                            <th scope="col">Status</th>
+                                            <th scope="col">Wholesale</th>
+                                            <th scope="col" className="text-right">
+                                                Action
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {tree.stock.map((s) => (
+                                            <tr key={s.id}>
+                                                <td className="font-semibold text-nat-dark">
+                                                    {s.container_size}
+                                                </td>
+                                                <td>
+                                                    {s.quantity.toLocaleString()}
+                                                </td>
+                                                <td>
+                                                    <StockStatusBadge
+                                                        isAvailable={
+                                                            s.is_available
+                                                        }
+                                                        quantity={s.quantity}
+                                                    />
+                                                </td>
+                                                <td>
+                                                    {s.price
+                                                        ? `R ${s.price}`
+                                                        : "POA"}
+                                                </td>
+                                                <td className="text-right">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            handleAddToBasket(
+                                                                s.container_size,
+                                                            )
+                                                        }
+                                                        className="inline-flex items-center gap-1 rounded-sm border border-nat-green px-2.5 py-1.5 text-xs font-semibold text-nat-green hover:bg-nat-green hover:text-nat-on-dark transition-colors"
+                                                    >
+                                                        <Plus
+                                                            className="size-3.5"
+                                                            aria-hidden="true"
+                                                        />
+                                                        <span>Add</span>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        ) : (
+                            <div className="rounded-md border border-nat-line bg-nat-surface p-4 text-sm text-nat-muted">
+                                Stock sizes are available on request. Contact our
+                                sales team below.
+                            </div>
+                        )}
+                    </section>
+
+                    {/* Botanical Specifications */}
+                    {specs.length > 0 && (
+                        <section aria-labelledby="specs-heading">
+                            <h2
+                                id="specs-heading"
+                                className="font-serif-display text-xl font-semibold text-nat-dark mb-3"
+                            >
+                                Botanical specifications
+                            </h2>
+                            <dl className="grid grid-cols-2 sm:grid-cols-3 gap-4 rounded-md border border-nat-line bg-nat-surface p-5">
+                                {specs.map((spec) => (
+                                    <div key={spec.label}>
+                                        <dt className="text-xs uppercase tracking-wider text-nat-muted">
+                                            {spec.label}
+                                        </dt>
+                                        <dd className="mt-1 text-sm font-medium text-nat-ink nat-tabular">
+                                            {spec.value}
+                                        </dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </section>
+                    )}
+
+                    {/* Direct Quote Form */}
+                    <section
+                        aria-labelledby="direct-quote-heading"
+                        className="rounded-md border border-nat-line bg-nat-surface p-6"
+                    >
+                        <h2
+                            id="direct-quote-heading"
+                            className="font-serif-display text-xl font-semibold text-nat-dark mb-4"
                         >
-                            <div>
-                                <label
-                                    htmlFor="enquiryName"
-                                    className="block text-[0.65rem] font-mono font-bold uppercase tracking-wider text-muted-foreground mb-1"
-                                >
-                                    Your Name *
-                                </label>
-                                <input
-                                    id="enquiryName"
-                                    type="text"
-                                    required
-                                    value={enquiryName}
-                                    onChange={(e) =>
-                                        setEnquiryName(e.target.value)
-                                    }
-                                    className="w-full bg-muted/40 border border-border rounded-xl px-3 py-2.5 text-xs text-foreground focus:outline-hidden focus:border-primary/50"
-                                    placeholder="e.g. Sarah Jenkins"
-                                />
-                            </div>
-
-                            <div>
-                                <label
-                                    htmlFor="enquiryEmail"
-                                    className="block text-[0.65rem] font-mono font-bold uppercase tracking-wider text-muted-foreground mb-1"
-                                >
-                                    Email Address *
-                                </label>
-                                <input
-                                    id="enquiryEmail"
-                                    type="email"
-                                    required
-                                    value={enquiryEmail}
-                                    onChange={(e) =>
-                                        setEnquiryEmail(e.target.value)
-                                    }
-                                    className="w-full bg-muted/40 border border-border rounded-xl px-3 py-2.5 text-xs text-foreground focus:outline-hidden focus:border-primary/50"
-                                    placeholder="e.g. sarah@developer.co.za"
-                                />
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-4">
+                            Enquire about {tree.common_name}
+                        </h2>
+                        <form onSubmit={handleEnquirySubmit} className="space-y-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label
-                                        htmlFor="enquirySize"
-                                        className="block text-[0.65rem] font-mono font-bold uppercase tracking-wider text-muted-foreground mb-1"
+                                        htmlFor="tree-enq-size"
+                                        className="block text-sm font-medium text-nat-ink mb-1"
                                     >
                                         Container Size
                                     </label>
-                                    <SelectCombobox
-                                        id="enquirySize"
+                                    <input
+                                        id="tree-enq-size"
+                                        type="text"
                                         value={enquirySize}
-                                        onValueChange={setEnquirySize}
-                                        options={
-                                            tree?.stock?.length
-                                                ? tree.stock.map((st) => ({
-                                                      value: st.container_size,
-                                                      label: `${st.container_size} ${st.is_available ? "" : "(Backorder)"}`.trim(),
-                                                  }))
-                                                : [
-                                                      {
-                                                          value: "100L",
-                                                          label: "100L Specimen",
-                                                      },
-                                                      {
-                                                          value: "200L",
-                                                          label: "200L Specimen",
-                                                      },
-                                                      {
-                                                          value: "500L",
-                                                          label: "500L Specimen",
-                                                      },
-                                                      {
-                                                          value: "2000L",
-                                                          label: "2000L Mature",
-                                                      },
-                                                  ]
+                                        onChange={(e) =>
+                                            setEnquirySize(e.target.value)
                                         }
-                                        placeholder="Select Size"
-                                        className="w-full text-xs h-8"
+                                        className="w-full h-11 rounded-sm border border-nat-line px-3 text-base"
                                     />
                                 </div>
-
                                 <div>
                                     <label
-                                        htmlFor="enquiryQuantity"
-                                        className="block text-[0.65rem] font-mono font-bold uppercase tracking-wider text-muted-foreground mb-1"
+                                        htmlFor="tree-enq-qty"
+                                        className="block text-sm font-medium text-nat-ink mb-1"
                                     >
                                         Quantity
                                     </label>
                                     <input
-                                        id="enquiryQuantity"
+                                        id="tree-enq-qty"
                                         type="number"
                                         min={1}
                                         value={enquiryQuantity}
                                         onChange={(e) =>
                                             setEnquiryQuantity(
-                                                parseInt(e.target.value) || 1,
+                                                Math.max(
+                                                    1,
+                                                    parseInt(
+                                                        e.target.value,
+                                                        10,
+                                                    ) || 1,
+                                                ),
                                             )
                                         }
-                                        className="w-full bg-muted/40 border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-hidden focus:border-primary/50"
+                                        className="w-full h-11 rounded-sm border border-nat-line px-3 text-base nat-tabular"
+                                    />
+                                </div>
+                                <div>
+                                    <label
+                                        htmlFor="tree-enq-name"
+                                        className="block text-sm font-medium text-nat-ink mb-1"
+                                    >
+                                        Your Name *
+                                    </label>
+                                    <input
+                                        id="tree-enq-name"
+                                        type="text"
+                                        required
+                                        value={enquiryName}
+                                        onChange={(e) =>
+                                            setEnquiryName(e.target.value)
+                                        }
+                                        className="w-full h-11 rounded-sm border border-nat-line px-3 text-base"
+                                    />
+                                </div>
+                                <div>
+                                    <label
+                                        htmlFor="tree-enq-email"
+                                        className="block text-sm font-medium text-nat-ink mb-1"
+                                    >
+                                        Email *
+                                    </label>
+                                    <input
+                                        id="tree-enq-email"
+                                        type="email"
+                                        required
+                                        value={enquiryEmail}
+                                        onChange={(e) =>
+                                            setEnquiryEmail(e.target.value)
+                                        }
+                                        className="w-full h-11 rounded-sm border border-nat-line px-3 text-base"
                                     />
                                 </div>
                             </div>
 
                             <div>
                                 <label
-                                    htmlFor="enquiryCompany"
-                                    className="block text-[0.65rem] font-mono font-bold uppercase tracking-wider text-muted-foreground mb-1"
+                                    htmlFor="tree-enq-company"
+                                    className="block text-sm font-medium text-nat-ink mb-1"
                                 >
-                                    Company Name
+                                    Company / Practice
                                 </label>
                                 <input
-                                    id="enquiryCompany"
+                                    id="tree-enq-company"
                                     type="text"
                                     value={enquiryCompany}
                                     onChange={(e) =>
                                         setEnquiryCompany(e.target.value)
                                     }
-                                    className="w-full bg-muted/40 border border-border rounded-xl px-3 py-2.5 text-xs text-foreground focus:outline-hidden focus:border-primary/50"
-                                    placeholder="e.g. GreenScape Contractors (Optional)"
+                                    className="w-full h-11 rounded-sm border border-nat-line px-3 text-base"
                                 />
                             </div>
 
                             <div>
                                 <label
-                                    htmlFor="enquiryMessage"
-                                    className="block text-[0.65rem] font-mono font-bold uppercase tracking-wider text-muted-foreground mb-1"
+                                    htmlFor="tree-enq-msg"
+                                    className="block text-sm font-medium text-nat-ink mb-1"
                                 >
-                                    Enquiry Message
+                                    Message
                                 </label>
                                 <textarea
-                                    id="enquiryMessage"
-                                    rows={4}
+                                    id="tree-enq-msg"
+                                    rows={3}
                                     value={enquiryMessage}
                                     onChange={(e) =>
                                         setEnquiryMessage(e.target.value)
                                     }
-                                    className="w-full bg-muted/40 border border-border rounded-xl px-3 py-2.5 text-xs text-foreground focus:outline-hidden focus:border-primary/50 resize-none"
+                                    className="w-full rounded-sm border border-nat-line p-3 text-base"
                                 />
                             </div>
 
-                            <button
-                                type="submit"
-                                disabled={isSubmitting}
-                                className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-transparent bg-primary text-primary-foreground hover:bg-primary/90 py-3 text-xs font-mono font-bold uppercase tracking-wider transition-all disabled:opacity-50 mt-2 cursor-pointer shadow-sm"
-                            >
-                                <Mail className="size-4" />
-                                {isSubmitting
-                                    ? "Sending..."
-                                    : "Submit Quote Request"}
-                            </button>
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                                <span className="text-xs text-nat-muted">
+                                    Response within 1 business day · 021 300 5883
+                                </span>
+                                <button
+                                    type="submit"
+                                    disabled={isSubmitting}
+                                    className="nat-btn nat-btn--primary"
+                                >
+                                    {isSubmitting
+                                        ? "Sending..."
+                                        : "Send enquiry"}
+                                </button>
+                            </div>
                         </form>
-                    </div>
+                    </section>
                 </div>
             </div>
+
+            {/* Lightbox Modal */}
+            {isLightboxOpen && (
+                <div
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-nat-dark/95 p-4"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Full screen image gallery"
+                >
+                    <button
+                        type="button"
+                        onClick={() => setIsLightboxOpen(false)}
+                        aria-label="Close lightbox"
+                        className="absolute top-4 right-4 z-20 flex size-11 items-center justify-center rounded-sm bg-white/10 text-white hover:bg-white/20"
+                    >
+                        <X className="size-6" />
+                    </button>
+
+                    <div className="w-full max-w-4xl relative">
+                        <Swiper
+                            initialSlide={activeImageIndex}
+                            onSwiper={setLightboxSwiper}
+                            spaceBetween={20}
+                            className="w-full"
+                        >
+                            {images.map((img, idx) => (
+                                <SwiperSlide key={idx}>
+                                    <img
+                                        src={img.original || img.large}
+                                        alt={`${tree.common_name} full view ${idx + 1}`}
+                                        className="mx-auto max-h-[80vh] w-auto object-contain rounded-sm"
+                                    />
+                                </SwiperSlide>
+                            ))}
+                        </Swiper>
+
+                        {images.length > 1 && (
+                            <div className="mt-4 flex justify-center gap-3">
+                                <button
+                                    type="button"
+                                    onClick={() => lightboxSwiper?.slidePrev()}
+                                    aria-label="Previous image"
+                                    className="flex size-10 items-center justify-center rounded-sm bg-white/10 text-white hover:bg-white/20"
+                                >
+                                    <ChevronLeft className="size-5" />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => lightboxSwiper?.slideNext()}
+                                    aria-label="Next image"
+                                    className="flex size-10 items-center justify-center rounded-sm bg-white/10 text-white hover:bg-white/20"
+                                >
+                                    <ChevronRight className="size-5" />
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            )}
         </Wrapper>
     );
 }
-
-TreeShowPage.layout = (page: React.ReactNode) => (
-    <AppLayout title="Tree Details">{page}</AppLayout>
-);

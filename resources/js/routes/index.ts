@@ -43,6 +43,49 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
+* @see \App\Http\Controllers\AboutPageIndexController::__invoke
+ * @see app/Http/Controllers/AboutPageIndexController.php:13
+ * @route '/about'
+ */
+export const about = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: about.url(options),
+    method: 'get',
+})
+
+about.definition = {
+    methods: ["get","head"],
+    url: '/about',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\AboutPageIndexController::__invoke
+ * @see app/Http/Controllers/AboutPageIndexController.php:13
+ * @route '/about'
+ */
+about.url = (options?: RouteQueryOptions) => {
+    return about.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AboutPageIndexController::__invoke
+ * @see app/Http/Controllers/AboutPageIndexController.php:13
+ * @route '/about'
+ */
+about.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: about.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\AboutPageIndexController::__invoke
+ * @see app/Http/Controllers/AboutPageIndexController.php:13
+ * @route '/about'
+ */
+about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: about.url(options),
+    method: 'head',
+})
+
+/**
 * @see \App\Http\Controllers\TreesPageIndexController::__invoke
  * @see app/Http/Controllers/TreesPageIndexController.php:13
  * @route '/trees'
@@ -82,6 +125,92 @@ trees.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
  */
 trees.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: trees.url(options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\AvailabilityIndexController::__invoke
+ * @see app/Http/Controllers/AvailabilityIndexController.php:14
+ * @route '/availability-list'
+ */
+export const availabilityList = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: availabilityList.url(options),
+    method: 'get',
+})
+
+availabilityList.definition = {
+    methods: ["get","head"],
+    url: '/availability-list',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\AvailabilityIndexController::__invoke
+ * @see app/Http/Controllers/AvailabilityIndexController.php:14
+ * @route '/availability-list'
+ */
+availabilityList.url = (options?: RouteQueryOptions) => {
+    return availabilityList.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AvailabilityIndexController::__invoke
+ * @see app/Http/Controllers/AvailabilityIndexController.php:14
+ * @route '/availability-list'
+ */
+availabilityList.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: availabilityList.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\AvailabilityIndexController::__invoke
+ * @see app/Http/Controllers/AvailabilityIndexController.php:14
+ * @route '/availability-list'
+ */
+availabilityList.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: availabilityList.url(options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\TestimonialsPageIndexController::__invoke
+ * @see app/Http/Controllers/TestimonialsPageIndexController.php:13
+ * @route '/testimonials'
+ */
+export const testimonials = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: testimonials.url(options),
+    method: 'get',
+})
+
+testimonials.definition = {
+    methods: ["get","head"],
+    url: '/testimonials',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\TestimonialsPageIndexController::__invoke
+ * @see app/Http/Controllers/TestimonialsPageIndexController.php:13
+ * @route '/testimonials'
+ */
+testimonials.url = (options?: RouteQueryOptions) => {
+    return testimonials.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\TestimonialsPageIndexController::__invoke
+ * @see app/Http/Controllers/TestimonialsPageIndexController.php:13
+ * @route '/testimonials'
+ */
+testimonials.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: testimonials.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\TestimonialsPageIndexController::__invoke
+ * @see app/Http/Controllers/TestimonialsPageIndexController.php:13
+ * @route '/testimonials'
+ */
+testimonials.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: testimonials.url(options),
     method: 'head',
 })
 
@@ -129,44 +258,44 @@ visit.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see \App\Http\Controllers\AvailabilityIndexController::__invoke
- * @see app/Http/Controllers/AvailabilityIndexController.php:14
- * @route '/availability-list'
+* @see \App\Http\Controllers\PrivacyPolicyPageIndexController::__invoke
+ * @see app/Http/Controllers/PrivacyPolicyPageIndexController.php:13
+ * @route '/privacy-policy'
  */
-export const availabilityList = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: availabilityList.url(options),
+export const privacyPolicy = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: privacyPolicy.url(options),
     method: 'get',
 })
 
-availabilityList.definition = {
+privacyPolicy.definition = {
     methods: ["get","head"],
-    url: '/availability-list',
+    url: '/privacy-policy',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Http\Controllers\AvailabilityIndexController::__invoke
- * @see app/Http/Controllers/AvailabilityIndexController.php:14
- * @route '/availability-list'
+* @see \App\Http\Controllers\PrivacyPolicyPageIndexController::__invoke
+ * @see app/Http/Controllers/PrivacyPolicyPageIndexController.php:13
+ * @route '/privacy-policy'
  */
-availabilityList.url = (options?: RouteQueryOptions) => {
-    return availabilityList.definition.url + queryParams(options)
+privacyPolicy.url = (options?: RouteQueryOptions) => {
+    return privacyPolicy.definition.url + queryParams(options)
 }
 
 /**
-* @see \App\Http\Controllers\AvailabilityIndexController::__invoke
- * @see app/Http/Controllers/AvailabilityIndexController.php:14
- * @route '/availability-list'
+* @see \App\Http\Controllers\PrivacyPolicyPageIndexController::__invoke
+ * @see app/Http/Controllers/PrivacyPolicyPageIndexController.php:13
+ * @route '/privacy-policy'
  */
-availabilityList.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: availabilityList.url(options),
+privacyPolicy.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: privacyPolicy.url(options),
     method: 'get',
 })
 /**
-* @see \App\Http\Controllers\AvailabilityIndexController::__invoke
- * @see app/Http/Controllers/AvailabilityIndexController.php:14
- * @route '/availability-list'
+* @see \App\Http\Controllers\PrivacyPolicyPageIndexController::__invoke
+ * @see app/Http/Controllers/PrivacyPolicyPageIndexController.php:13
+ * @route '/privacy-policy'
  */
-availabilityList.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: availabilityList.url(options),
+privacyPolicy.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: privacyPolicy.url(options),
     method: 'head',
 })

@@ -1,314 +1,282 @@
-import AppLayout from "@/layouts/app-layout";
-import Hero from "@/components/app/hero.tsx";
-import Wrapper from "@/components/app/wrapper.tsx";
-import { GridFeatureSpotlight } from "@/components/app/grid-feature-spotlight.tsx";
-import { BentoCard, container } from "@/components/app/bento-card";
-import { motion } from "motion/react";
-import {
-    ArrowRight,
-    Award,
-    Info,
-    Layers,
-    MapPin,
-    Sparkles,
-    Trees,
-    Truck,
-} from "lucide-react";
 import { Link } from "@inertiajs/react";
-import { trees, visit } from "@/routes";
-import { Button } from "@/components/ui/button";
-import nurseryImage from "@/../images/prime-trees-wholesale-tree-nursery.jpg";
+import { ArrowRight } from "lucide-react";
+import Hero from "@/components/app/hero";
+import Wrapper from "@/components/app/wrapper";
+import {
+    about,
+    availabilityList,
+    testimonials,
+    trees,
+} from "@/routes";
+
+const STATS = [
+    { value: "2014", label: "Established in Paarl" },
+    { value: "20+ ha", label: "Mistico Farm nursery" },
+    { value: "80,000+", label: "Mature trees in stock" },
+    { value: "100L–2000L", label: "Container sizes" },
+    { value: "25+ yrs", label: "Horticultural expertise" },
+];
+
+const CATEGORIES = [
+    {
+        name: "Evergreen Trees",
+        slug: "evergreen",
+        subtitle: "Year-round foliage & screening",
+        image: "/images/nursery/cat-evergreen.jpg",
+        alt: "Outeniqua Yellowwood (Afrocarpus falcatus) 2000L evergreen tree at Prime Trees",
+    },
+    {
+        name: "Deciduous Trees",
+        slug: "deciduous",
+        subtitle: "Seasonal canopy & autumn colour",
+        image: "/images/nursery/cat-deciduous.jpg",
+        alt: "Common Coral Tree (Erythrina lysistemon) 500L deciduous tree at Prime Trees",
+    },
+    {
+        name: "Indigenous Trees",
+        slug: "indigenous",
+        subtitle: "Water-wise South African natives",
+        image: "/images/nursery/cat-indigenous.jpg",
+        alt: "Indigenous South African trees grown in bulk at Prime Trees",
+    },
+    {
+        name: "Exotic Trees",
+        slug: "exotic",
+        subtitle: "Architectural & specimen varieties",
+        image: "/images/nursery/cat-exotic.jpg",
+        alt: "Silk Floss Tree (Chorisia speciosa) 500L exotic specimen tree",
+    },
+    {
+        name: "Flowering Trees",
+        slug: "flowering",
+        subtitle: "Spring blossom & feature accents",
+        image: "/images/nursery/cat-flowering.jpg",
+        alt: "Canada Plum (Prunus nigra) 250L flowering tree at Prime Trees",
+    },
+];
+
+const FEATURED_TESTIMONIALS = [
+    {
+        company: "Alan Dawson Gardens",
+        author: "Alan Dawson",
+        avatar: "/images/nursery/testimonial-alan-dawson.jpg",
+        quote: "In Prime Trees, we have found an incredible partner that delivers on all levels all the time. The trees we receive on-site are always of an incredible standard and quality.",
+    },
+    {
+        company: "Paarman Landscapes",
+        author: "Clayton Laue",
+        avatar: "/images/nursery/testimonial-paarman.jpg",
+        quote: "Nothing is too much trouble and service delivery is a key component of Bruce’s success. Large trees for reasonable pricing are always a given.",
+    },
+];
 
 export default function Home() {
     return (
         <>
-            {/* Hero Section */}
             <Hero />
 
-            {/* Featured Species Spotlight Bento Grid */}
-            <Wrapper className="py-6">
-                <div className="mb-6">
-                    <span className="text-primary text-xs font-mono font-bold tracking-wider uppercase">
-                        • Botanical Highlights
-                    </span>
-                    <h3 className="text-3xl md:text-5xl font-geist font-black tracking-tighter uppercase text-foreground mt-1">
-                        Nursery Spotlight
-                    </h3>
-                </div>
-                <GridFeatureSpotlight />
-            </Wrapper>
+            {/* Proof Stat Band */}
+            <section className="border-b border-nat-line bg-nat-surface">
+                <Wrapper className="py-10">
+                    <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8">
+                        {STATS.map((stat) => (
+                            <div
+                                key={stat.label}
+                                className="border-l-2 border-nat-green/30 pl-4"
+                            >
+                                <dt className="text-xs font-medium uppercase tracking-[0.08em] text-nat-muted">
+                                    {stat.label}
+                                </dt>
+                                <dd className="mt-1 font-serif-display text-2xl sm:text-3xl font-semibold text-nat-dark nat-tabular">
+                                    {stat.value}
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
+                </Wrapper>
+            </section>
 
-            {/* Why Prime Trees / Strengths Bento Grid */}
-            <Wrapper className="py-12 pb-24">
-                <div className="mb-8">
-                    <span className="text-primary text-xs font-mono font-bold tracking-wider uppercase">
-                        • Wholesale Standards
-                    </span>
-                    <h3 className="text-3xl md:text-5xl font-geist font-black tracking-tighter uppercase text-foreground mt-1">
-                        The Prime Trees Difference
-                    </h3>
-                </div>
-
-                <motion.div
-                    variants={container}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, margin: "-80px" }}
-                    className="group/grid grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-5"
-                >
-                    {/* Consistent Quality & Uniformity */}
-                    <BentoCard className="md:col-span-2 flex flex-col justify-between min-h-64 md:min-h-80 border-border/80 hover:border-primary/40 hover:shadow-md transition-all">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-                                Quality Standards
-                            </span>
-                            <Award className="size-4 text-muted-foreground transition-colors group-hover:text-primary" />
+            {/* View Our Trees: 5 Categories */}
+            <section className="bg-nat-bg py-16 md:py-24">
+                <Wrapper>
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                        <div className="max-w-2xl">
+                            <p className="nat-eyebrow mb-2.5">
+                                Tree Collections
+                            </p>
+                            <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold tracking-tight text-nat-dark">
+                                View our trees by category
+                            </h2>
+                            <p className="mt-3 text-base text-nat-muted leading-relaxed">
+                                Browse our wholesale range from 100L container
+                                stock to mature 2000L specimen trees.
+                            </p>
                         </div>
 
-                        <div className="mt-4 flex-1 flex flex-col justify-between">
-                            <div>
-                                <h4 className="font-sans text-xl font-bold tracking-tight text-foreground">
-                                    Consistent Quality, Guaranteed Uniformity
-                                </h4>
-                                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                                    Each batch is meticulously matched for size,
-                                    shape, and root health, ensuring your
-                                    landscaping project looks cohesive and
-                                    balanced from day one. Since launching in
-                                    2014, we have built a reputation for
-                                    dependable supply and consistently high
-                                    standards across every order.
-                                </p>
-                            </div>
+                        <Link
+                            href={trees.url()}
+                            className="nat-btn nat-btn--secondary shrink-0"
+                        >
+                            <span>View full directory</span>
+                            <ArrowRight className="size-4" aria-hidden="true" />
+                        </Link>
+                    </div>
 
-                            {/* Uniformity Visual representation */}
-                            <div className="mt-6 flex justify-around items-end h-14 bg-muted/30 border border-border/50 rounded-xl p-2.5">
-                                {[1, 2, 3].map((i) => (
-                                    <div
-                                        key={i}
-                                        className="flex flex-col items-center gap-1 group-hover/grid:scale-105 transition-transform duration-300"
-                                    >
-                                        <div className="relative flex items-center justify-center">
-                                            <Trees className="size-6 text-primary" />
-                                            <span className="absolute -top-1 -right-1 size-2.5 bg-emerald-600 rounded-full border border-background flex items-center justify-center text-[6px] text-white">
-                                                ✓
-                                            </span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                        {CATEGORIES.map((category) => (
+                            <Link
+                                key={category.slug}
+                                href={`${trees.url()}?category=${category.slug}`}
+                                className="group flex flex-col bg-nat-surface border border-nat-line rounded-md overflow-hidden hover:border-nat-green transition-colors shadow-[0_2px_10px_rgba(20,37,28,0.04)]"
+                            >
+                                <div className="aspect-[4/3] w-full overflow-hidden bg-nat-surface-alt">
+                                    <img
+                                        src={category.image}
+                                        alt={category.alt}
+                                        loading="lazy"
+                                        className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                                    />
+                                </div>
+                                <div className="p-4 flex flex-col flex-1 justify-between">
+                                    <div>
+                                        <h3 className="font-serif-display text-lg font-semibold text-nat-dark group-hover:text-nat-green transition-colors">
+                                            {category.name}
+                                        </h3>
+                                        <p className="mt-1 text-xs text-nat-muted">
+                                            {category.subtitle}
+                                        </p>
+                                    </div>
+                                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-nat-green">
+                                        <span>View gallery</span>
+                                        <ArrowRight
+                                            className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                                            aria-hidden="true"
+                                        />
+                                    </span>
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </Wrapper>
+            </section>
+
+            {/* About Teaser */}
+            <section className="bg-nat-surface-alt border-y border-nat-line py-16 md:py-20">
+                <Wrapper className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div className="lg:col-span-6">
+                        <div className="overflow-hidden rounded-md border border-nat-line bg-nat-surface aspect-[4/3] shadow-[0_6px_24px_rgba(20,37,28,0.08)]">
+                            <img
+                                src="/images/nursery/hero-nursery.jpg"
+                                alt="Prime Trees 20-hectare nursery at Mistico Farm in Paarl"
+                                loading="lazy"
+                                className="h-full w-full object-cover"
+                            />
+                        </div>
+                    </div>
+
+                    <div className="lg:col-span-6 space-y-4">
+                        <p className="nat-eyebrow">About Prime Trees</p>
+                        <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold tracking-tight text-nat-dark">
+                            20 hectares of uniform wholesale stock at Mistico
+                            Farm, Paarl.
+                        </h2>
+                        <p className="text-base text-nat-muted leading-relaxed">
+                            Founded in 2014 by horticulturalist Bruce Stewart,
+                            Prime Trees grows more than 80,000 mature shade,
+                            ornamental, indigenous, and exotic trees with
+                            end-to-end flatbed and crane delivery.
+                        </p>
+                        <div className="pt-2">
+                            <Link
+                                href={about.url()}
+                                className="nat-btn nat-btn--primary"
+                            >
+                                <span>Read our story &amp; standards</span>
+                                <ArrowRight className="size-4" aria-hidden="true" />
+                            </Link>
+                        </div>
+                    </div>
+                </Wrapper>
+            </section>
+
+            {/* Testimonials Preview */}
+            <section className="bg-nat-dark text-nat-on-dark py-16 md:py-20">
+                <Wrapper>
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                        <div>
+                            <p className="nat-eyebrow nat-eyebrow--on-dark mb-2">
+                                Trade Proof
+                            </p>
+                            <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-nat-on-dark">
+                                Trusted by Western Cape landscapers
+                            </h2>
+                        </div>
+                        <Link
+                            href={testimonials.url()}
+                            className="nat-btn nat-btn--on-dark shrink-0"
+                        >
+                            <span>Read all testimonials</span>
+                            <ArrowRight className="size-4" aria-hidden="true" />
+                        </Link>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {FEATURED_TESTIMONIALS.map((t) => (
+                            <figure
+                                key={t.company}
+                                className="flex flex-col justify-between rounded-md border border-white/15 bg-white/[0.04] p-6"
+                            >
+                                <blockquote className="text-base text-nat-on-dark/90 leading-relaxed">
+                                    &ldquo;{t.quote}&rdquo;
+                                </blockquote>
+                                <figcaption className="mt-6 pt-4 border-t border-white/10 flex items-center gap-3.5">
+                                    <img
+                                        src={t.avatar}
+                                        alt={t.company}
+                                        loading="lazy"
+                                        className="size-11 rounded-full object-cover border border-white/20 shrink-0"
+                                    />
+                                    <div>
+                                        <div className="text-sm font-semibold text-nat-on-dark">
+                                            {t.company}
                                         </div>
-                                        <span className="text-[0.55rem] font-mono font-bold text-muted-foreground">
-                                            Match {i}
-                                        </span>
+                                        <div className="text-xs text-nat-on-dark-muted">
+                                            {t.author}
+                                        </div>
                                     </div>
-                                ))}
-                                <div className="text-right flex flex-col justify-center border-l border-border/60 pl-3">
-                                    <span className="text-xs font-mono font-bold text-primary">
-                                        100% MATCHED
-                                    </span>
-                                    <span className="text-[0.6rem] text-muted-foreground font-sans">
-                                        For Caliper & Canopy
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </BentoCard>
+                                </figcaption>
+                            </figure>
+                        ))}
+                    </div>
+                </Wrapper>
+            </section>
 
-                    {/* Bruce Stewart - Passion */}
-                    <BentoCard className="md:col-span-1 flex flex-col justify-between min-h-64 md:min-h-80 border-border/80 hover:border-primary/40 hover:shadow-md transition-all">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-                                Founder & Expertise
-                            </span>
-                            <Sparkles className="size-4 text-muted-foreground transition-colors group-hover:text-primary" />
-                        </div>
+            {/* Availability Callout */}
+            <section className="bg-nat-surface border-t border-nat-line py-14 md:py-16">
+                <Wrapper className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div className="max-w-2xl">
+                        <p className="nat-eyebrow nat-eyebrow--accent mb-2">
+                            Live Wholesale Stock
+                        </p>
+                        <h2 className="font-serif-display text-2xl sm:text-3xl font-semibold text-nat-dark">
+                            Need current container quantities and sizes?
+                        </h2>
+                        <p className="mt-2 text-sm sm:text-base text-nat-muted">
+                            Search our live availability list by species,
+                            container volume, and stock status, or download a
+                            CSV copy for your tender schedule.
+                        </p>
+                    </div>
 
-                        <div className="mt-4 flex flex-col justify-between h-full">
-                            <div>
-                                <h4 className="font-sans text-xl font-bold tracking-tight text-foreground">
-                                    A Passion for Trees
-                                </h4>
-                                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                                    Prime Trees was founded by Bruce Stewart, a
-                                    horticulturalist with over 25 years of
-                                    hands-on experience growing premium trees.
-                                    Bruce&apos;s deep understanding of
-                                    cultivation and attention to detail sets the
-                                    quality standard.
-                                </p>
-                            </div>
-
-                            <div className="mt-4 pt-3 border-t border-border/60 flex items-center gap-2.5">
-                                <div className="size-8 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-geist font-black text-xs">
-                                    BS
-                                </div>
-                                <div className="leading-tight">
-                                    <span className="block text-[0.7rem] uppercase tracking-wide text-foreground font-bold">
-                                        Bruce Stewart
-                                    </span>
-                                    <span className="text-[0.65rem] text-muted-foreground font-mono">
-                                        Founder / Horticulturalist
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </BentoCard>
-
-                    {/* End to End Delivery */}
-                    <BentoCard className="md:col-span-1 flex flex-col justify-between min-h-64 md:min-h-80 border-border/80 hover:border-primary/40 hover:shadow-md transition-all">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-                                Logistics
-                            </span>
-                            <Truck className="size-4 text-muted-foreground transition-colors group-hover:text-primary" />
-                        </div>
-
-                        <div className="mt-4 flex flex-col justify-between h-full">
-                            <div>
-                                <h4 className="font-sans text-xl font-bold tracking-tight text-foreground">
-                                    End-to-End Delivery
-                                </h4>
-                                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                                    Transporting large mature trees safely takes
-                                    experience. Our dedicated transport and
-                                    delivery service handles loading, secure
-                                    hauling, and precise crane placement on-site
-                                    — minimizing stress on the plant and project
-                                    delays.
-                                </p>
-                            </div>
-                            <div className="mt-4 flex items-center gap-2 text-[0.65rem] font-mono text-primary font-bold bg-primary/5 p-2 rounded-lg border border-primary/10">
-                                <span className="relative flex h-1.5 w-1.5 shrink-0">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary"></span>
-                                </span>
-                                HYDRAULIC PLACEMENT ACTIVE
-                            </div>
-                        </div>
-                    </BentoCard>
-
-                    {/* Visit Paarl Farm Nursery */}
-                    <BentoCard className="md:col-span-2 flex flex-col justify-between min-h-64 md:min-h-80 border-border/80 hover:border-primary/40 hover:shadow-md transition-all">
-                        <img
-                            src={nurseryImage}
-                            alt="Prime Trees wholesale tree nursery in Paarl"
-                            className="absolute inset-0 -z-20 h-full w-full object-cover opacity-20 group-hover:scale-[1.02] group-hover:opacity-35 transition-all duration-500"
-                        />
-                        <div className="absolute inset-0 -z-10 bg-linear-to-b from-card/30 via-card/80 to-card backdrop-blur-[1px]" />
-
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-                                Nursery Tour
-                            </span>
-                            <MapPin className="size-4 text-muted-foreground transition-colors group-hover:text-primary" />
-                        </div>
-
-                        <div className="mt-4 flex-1 flex flex-col justify-between">
-                            <div>
-                                <h4 className="font-sans text-xl font-bold tracking-tight text-foreground">
-                                    Visit Our Farm Nursery in Paarl
-                                </h4>
-                                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                                    Set against the stunning mountain backdrop
-                                    of the Paarl region, Mistico Farm is home to
-                                    the Prime Trees nursery — a thriving
-                                    20-hectare operation with more than 80,000
-                                    mature trees growing on-site. Visitors are
-                                    welcome to tour the farm and see the scale
-                                    and quality firsthand.
-                                </p>
-                            </div>
-
-                            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                                <div className="flex items-center gap-3 text-xs font-mono font-bold text-muted-foreground">
-                                    <span className="flex items-center gap-1">
-                                        <Trees className="size-3 text-primary" />{" "}
-                                        20+ Hectares
-                                    </span>
-                                    <span className="flex items-center gap-1">
-                                        <Layers className="size-3 text-primary" />{" "}
-                                        80,000+ Stock
-                                    </span>
-                                </div>
-                                <Button
-                                    asChild
-                                    size="sm"
-                                    className="bg-primary/90 text-primary-foreground hover:bg-primary font-mono text-[0.65rem] font-bold uppercase tracking-wider h-8 rounded-lg border-none cursor-pointer"
-                                >
-                                    <Link href={visit.url()}>
-                                        Book Tour{" "}
-                                        <ArrowRight className="size-3 ml-1" />
-                                    </Link>
-                                </Button>
-                            </div>
-                        </div>
-                    </BentoCard>
-
-                    {/* Quick Wholesale Target Specs */}
-                    <BentoCard className="md:col-span-2 flex flex-col justify-between min-h-64 md:min-h-80 border-border/80 hover:border-primary/40 hover:shadow-md transition-all">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-                                Sizing Catalog
-                            </span>
-                            <Info className="size-4 text-muted-foreground transition-colors group-hover:text-primary" />
-                        </div>
-
-                        <div className="mt-4 flex-1 flex flex-col justify-between">
-                            <div>
-                                <h4 className="font-sans text-xl font-bold tracking-tight text-foreground">
-                                    From 100L Specimens to Mature 2000L Giants
-                                </h4>
-                                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                                    We cater specifically to landscape
-                                    architects, property developers, schools,
-                                    contractors, and municipalities. Our stock
-                                    ranges from compact starter specimens to
-                                    fully mature canopy-instant trees.
-                                </p>
-                            </div>
-
-                            {/* Size list visualizer */}
-                            <div className="mt-4 grid grid-cols-4 gap-2 text-center items-center">
-                                {[
-                                    { label: "100L", desc: "Compact" },
-                                    { label: "200L", desc: "Established" },
-                                    { label: "500L", desc: "Specimen" },
-                                    { label: "2000L", desc: "Mature" },
-                                ].map((size) => (
-                                    <div
-                                        key={size.label}
-                                        className="bg-muted/40 border border-border/60 rounded-xl p-2 flex flex-col justify-center hover:border-primary/30 transition-all"
-                                    >
-                                        <span className="text-sm font-geist font-black text-primary">
-                                            {size.label}
-                                        </span>
-                                        <span className="text-[0.55rem] text-muted-foreground mt-0.5 leading-tight font-sans">
-                                            {size.desc}
-                                        </span>
-                                    </div>
-                                ))}
-                            </div>
-
-                            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-border/60">
-                                <span className="text-[0.65rem] font-mono text-muted-foreground">
-                                    Wholesale Inventory Sizing Guide
-                                </span>
-                                <Button
-                                    asChild
-                                    size="sm"
-                                    className="bg-primary/90 text-primary-foreground hover:bg-primary font-mono text-[0.65rem] font-bold uppercase tracking-wider h-8 rounded-lg border-none cursor-pointer"
-                                >
-                                    <Link href={trees.url()}>
-                                        View Stock{" "}
-                                        <ArrowRight className="size-3 ml-1" />
-                                    </Link>
-                                </Button>
-                            </div>
-                        </div>
-                    </BentoCard>
-                </motion.div>
-            </Wrapper>
+                    <Link
+                        href={availabilityList.url()}
+                        className="nat-btn nat-btn--primary shrink-0"
+                    >
+                        <span>Open Availability List</span>
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                    </Link>
+                </Wrapper>
+            </section>
         </>
     );
 }
-
-Home.layout = (page: React.ReactNode) => (
-    <AppLayout title="Home">{page}</AppLayout>
-);

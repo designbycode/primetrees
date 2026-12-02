@@ -58,8 +58,8 @@ export function GridFeatureSpotlight() {
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                         <em className="font-medium text-foreground/80">
                             Acer palmatum
-                        </em>{" "}
-                        — a graceful ornamental prized for its fiery, lace-like
+                        </em>{", "}
+                        a graceful ornamental prized for its fiery, lace-like
                         canopy through autumn.
                     </p>
                 </div>

@@ -1,174 +1,116 @@
 {
-  "node_modules/laravel-vite-plugin/inertia-helpers/index.js": [],
+  "node_modules/laravel-vite-plugin/inertia-helpers/index.js": [
+    "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png"
+  ],
   "node_modules/leaflet/dist/leaflet.css": [
-    "/build/assets/map-section-CR4sUvx9.js",
+    "/build/assets/map-section-CDZsVMTS.js",
     "/build/assets/map-section-1DTFk8zz.css",
     "/build/assets/layers-BWBAp2CZ.png",
     "/build/assets/layers-2x-Bpkbi35X.png",
     "/build/assets/marker-icon-hN30_KVU.png"
   ],
   "node_modules/swiper/modules/free-mode.css": [
-    "/build/assets/show-_Fiz163O.js",
+    "/build/assets/show-CpGRQsTJ.js",
     "/build/assets/show-B92ORD6a.css"
   ],
   "node_modules/swiper/modules/thumbs.css": [
-    "/build/assets/show-_Fiz163O.js",
+    "/build/assets/show-CpGRQsTJ.js",
     "/build/assets/show-B92ORD6a.css"
   ],
   "node_modules/swiper/swiper.css": [
-    "/build/assets/show-_Fiz163O.js",
+    "/build/assets/show-CpGRQsTJ.js",
     "/build/assets/show-B92ORD6a.css"
   ],
-  "resources/images/field.png": [
-    "/build/assets/home-DUG5YOrN.js",
-    "/build/assets/maple-BxqZ8PyM.png",
-    "/build/assets/leaves-BwvxAKwZ.png",
-    "/build/assets/forest-C4g0yAM8.png",
-    "/build/assets/field-WdJ_SHc0.png",
-    "/build/assets/mountains-D61bn7K8.png",
-    "/build/assets/prime-trees-wholesale-tree-nursery-CUhFS5Vc.jpg"
-  ],
-  "resources/images/forest.png": [
-    "/build/assets/home-DUG5YOrN.js",
-    "/build/assets/maple-BxqZ8PyM.png",
-    "/build/assets/leaves-BwvxAKwZ.png",
-    "/build/assets/forest-C4g0yAM8.png",
-    "/build/assets/field-WdJ_SHc0.png",
-    "/build/assets/mountains-D61bn7K8.png",
-    "/build/assets/prime-trees-wholesale-tree-nursery-CUhFS5Vc.jpg"
-  ],
-  "resources/images/leaves.png": [
-    "/build/assets/home-DUG5YOrN.js",
-    "/build/assets/maple-BxqZ8PyM.png",
-    "/build/assets/leaves-BwvxAKwZ.png",
-    "/build/assets/forest-C4g0yAM8.png",
-    "/build/assets/field-WdJ_SHc0.png",
-    "/build/assets/mountains-D61bn7K8.png",
-    "/build/assets/prime-trees-wholesale-tree-nursery-CUhFS5Vc.jpg"
-  ],
-  "resources/images/maple.png": [
-    "/build/assets/home-DUG5YOrN.js",
-    "/build/assets/maple-BxqZ8PyM.png",
-    "/build/assets/leaves-BwvxAKwZ.png",
-    "/build/assets/forest-C4g0yAM8.png",
-    "/build/assets/field-WdJ_SHc0.png",
-    "/build/assets/mountains-D61bn7K8.png",
-    "/build/assets/prime-trees-wholesale-tree-nursery-CUhFS5Vc.jpg"
-  ],
-  "resources/images/mountains.png": [
-    "/build/assets/home-DUG5YOrN.js",
-    "/build/assets/maple-BxqZ8PyM.png",
-    "/build/assets/leaves-BwvxAKwZ.png",
-    "/build/assets/forest-C4g0yAM8.png",
-    "/build/assets/field-WdJ_SHc0.png",
-    "/build/assets/mountains-D61bn7K8.png",
-    "/build/assets/prime-trees-wholesale-tree-nursery-CUhFS5Vc.jpg"
-  ],
-  "resources/images/prime-trees-wholesale-tree-nursery.jpg": [
-    "/build/assets/home-DUG5YOrN.js",
-    "/build/assets/maple-BxqZ8PyM.png",
-    "/build/assets/leaves-BwvxAKwZ.png",
-    "/build/assets/forest-C4g0yAM8.png",
-    "/build/assets/field-WdJ_SHc0.png",
-    "/build/assets/mountains-D61bn7K8.png",
-    "/build/assets/prime-trees-wholesale-tree-nursery-CUhFS5Vc.jpg"
-  ],
-  "resources/js/components/app/bento-card.tsx": [
-    "/build/assets/home-DUG5YOrN.js",
-    "/build/assets/maple-BxqZ8PyM.png",
-    "/build/assets/leaves-BwvxAKwZ.png",
-    "/build/assets/forest-C4g0yAM8.png",
-    "/build/assets/field-WdJ_SHc0.png",
-    "/build/assets/mountains-D61bn7K8.png",
-    "/build/assets/prime-trees-wholesale-tree-nursery-CUhFS5Vc.jpg"
-  ],
-  "resources/js/components/app/grid-feature-spotlight.tsx": [
-    "/build/assets/home-DUG5YOrN.js",
-    "/build/assets/maple-BxqZ8PyM.png",
-    "/build/assets/leaves-BwvxAKwZ.png",
-    "/build/assets/forest-C4g0yAM8.png",
-    "/build/assets/field-WdJ_SHc0.png",
-    "/build/assets/mountains-D61bn7K8.png",
-    "/build/assets/prime-trees-wholesale-tree-nursery-CUhFS5Vc.jpg"
+  "resources/images/prime-trees-western-cape-town-174.png": [
+    "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png"
   ],
   "resources/js/components/app/hero.tsx": [
-    "/build/assets/home-DUG5YOrN.js",
-    "/build/assets/maple-BxqZ8PyM.png",
-    "/build/assets/leaves-BwvxAKwZ.png",
-    "/build/assets/forest-C4g0yAM8.png",
-    "/build/assets/field-WdJ_SHc0.png",
-    "/build/assets/mountains-D61bn7K8.png",
-    "/build/assets/prime-trees-wholesale-tree-nursery-CUhFS5Vc.jpg"
+    "/build/assets/home-D-sRH72v.js"
   ],
   "resources/js/components/app/map-section.tsx": [
-    "/build/assets/map-section-CR4sUvx9.js",
+    "/build/assets/map-section-CDZsVMTS.js",
     "/build/assets/map-section-1DTFk8zz.css",
     "/build/assets/layers-BWBAp2CZ.png",
     "/build/assets/layers-2x-Bpkbi35X.png",
     "/build/assets/marker-icon-hN30_KVU.png"
   ],
   "resources/js/components/app/page-header.tsx": [
-    "/build/assets/page-header-BUogbAqS.js"
+    "/build/assets/page-header-DaoiyeoP.js"
   ],
-  "resources/js/components/app/wrapper.tsx": [],
-  "resources/js/components/theme-toggle.tsx": [],
-  "resources/js/components/ui/badge.tsx": [
-    "/build/assets/availability-list-Q_8s6YPB.js"
+  "resources/js/components/app/quote-drawer.tsx": [
+    "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png"
   ],
-  "resources/js/components/ui/button.tsx": [],
-  "resources/js/components/ui/combobox.tsx": [
-    "/build/assets/combobox-DShYAb7e.js"
+  "resources/js/components/app/stock-status-badge.tsx": [
+    "/build/assets/stock-status-badge-BRA531Zh.js"
   ],
-  "resources/js/components/ui/input-group.tsx": [
-    "/build/assets/combobox-DShYAb7e.js"
+  "resources/js/components/app/wrapper.tsx": [
+    "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png"
   ],
-  "resources/js/components/ui/input.tsx": [
-    "/build/assets/combobox-DShYAb7e.js"
+  "resources/js/components/ui/sonner.tsx": [
+    "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png"
   ],
-  "resources/js/components/ui/sonner.tsx": [],
-  "resources/js/components/ui/table.tsx": [
-    "/build/assets/availability-list-Q_8s6YPB.js"
+  "resources/js/components/ui/tooltip.tsx": [
+    "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png"
   ],
-  "resources/js/components/ui/textarea.tsx": [
-    "/build/assets/combobox-DShYAb7e.js"
+  "resources/js/hooks/use-current-url.ts": [
+    "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png"
   ],
-  "resources/js/components/ui/tooltip.tsx": [],
-  "resources/js/hooks/use-appearance.tsx": [],
-  "resources/js/hooks/use-current-url.ts": [],
-  "resources/js/layouts/app-layout.tsx": [],
-  "resources/js/layouts/app/app-footer.tsx": [],
-  "resources/js/layouts/app/app-navigation.tsx": [],
-  "resources/js/layouts/app/app-notification-bar.tsx": [],
-  "resources/js/lib/utils.ts": [],
+  "resources/js/hooks/use-quote-basket.tsx": [
+    "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png"
+  ],
+  "resources/js/layouts/app-layout.tsx": [
+    "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png"
+  ],
+  "resources/js/layouts/app/app-footer.tsx": [
+    "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png"
+  ],
+  "resources/js/layouts/app/app-navigation.tsx": [
+    "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png"
+  ],
+  "resources/js/layouts/app/app-notification-bar.tsx": [
+    "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png"
+  ],
+  "resources/js/lib/utils.ts": [
+    "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png"
+  ],
+  "resources/js/pages/about.tsx": [
+    "/build/assets/about-DV0WDBx4.js"
+  ],
   "resources/js/pages/availability-list.tsx": [
-    "/build/assets/availability-list-Q_8s6YPB.js"
+    "/build/assets/availability-list-DZ1Buoj5.js"
   ],
   "resources/js/pages/error.tsx": [
-    "/build/assets/error-B7UHhSi5.js"
+    "/build/assets/error-luEZaRSM.js"
   ],
   "resources/js/pages/home.tsx": [
-    "/build/assets/home-DUG5YOrN.js",
-    "/build/assets/maple-BxqZ8PyM.png",
-    "/build/assets/leaves-BwvxAKwZ.png",
-    "/build/assets/forest-C4g0yAM8.png",
-    "/build/assets/field-WdJ_SHc0.png",
-    "/build/assets/mountains-D61bn7K8.png",
-    "/build/assets/prime-trees-wholesale-tree-nursery-CUhFS5Vc.jpg"
+    "/build/assets/home-D-sRH72v.js"
+  ],
+  "resources/js/pages/privacy-policy.tsx": [
+    "/build/assets/privacy-policy-DZrXNTil.js"
+  ],
+  "resources/js/pages/testimonials.tsx": [
+    "/build/assets/testimonials-DHbKpi5d.js"
   ],
   "resources/js/pages/trees/index.tsx": [
-    "/build/assets/trees-Cqq8PFoa.js"
+    "/build/assets/trees-CXwVz-aF.js"
   ],
   "resources/js/pages/trees/show.tsx": [
-    "/build/assets/show-_Fiz163O.js",
+    "/build/assets/show-CpGRQsTJ.js",
     "/build/assets/show-B92ORD6a.css"
   ],
   "resources/js/pages/visit.tsx": [
-    "/build/assets/visit-DLgUhJ0-.js"
+    "/build/assets/visit-Qnd9OOQ9.js"
   ],
-  "resources/js/routes/index.ts": [],
+  "resources/js/routes/index.ts": [
+    "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png"
+  ],
   "resources/js/routes/trees/index.ts": [
-    "/build/assets/trees-Cc6CRQbY.js"
+    "/build/assets/trees-DoYFGMng.js"
   ],
-  "resources/js/ssr.tsx": [],
-  "resources/js/wayfinder/index.ts": []
+  "resources/js/ssr.tsx": [
+    "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png"
+  ],
+  "resources/js/wayfinder/index.ts": [
+    "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png"
+  ]
 }
