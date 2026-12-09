@@ -24,19 +24,21 @@ class TreeCategoryForm
                         TextInput::make('name')
                             ->required()
                             ->live(onBlur: true)
-                            ->afterStateUpdated(fn(Set $set, ?string $state) => $set('slug', Str::slug($state))),
+                            ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state))),
                         TextInput::make('slug')
                             ->required(),
                         Textarea::make('description')
                             ->columnSpanFull(),
                     ]),
 
-
                 Section::make('Category Imagery')
                     ->description('Representative photographs used for this category across the storefront.')
                     ->schema([
                         SpatieMediaLibraryFileUpload::make('images')
                             ->collection('images')
+                            ->image()
+                            ->imageEditor()
+                            ->imageEditorAspectRatios(['1:1'])
                             ->multiple()
                             ->reorderable()
                             ->appendFiles()
@@ -59,7 +61,6 @@ class TreeCategoryForm
                         Toggle::make('is_active')
                             ->required(),
                     ]),
-
 
             ])->columns(1);
     }

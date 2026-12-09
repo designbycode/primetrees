@@ -1,6 +1,7 @@
 import { Link } from "@inertiajs/react";
 import { Home, Trees } from "lucide-react";
 import Wrapper from "@/components/app/wrapper";
+import { FixedBotanicalBg } from "@/components/app/fixed-botanical-bg";
 import { availabilityList, home, trees } from "@/routes";
 
 interface ErrorPageProps {
@@ -38,8 +39,14 @@ export default function ErrorPage({ status }: ErrorPageProps) {
     };
 
     return (
-        <div className="min-h-screen bg-nat-bg text-nat-ink flex items-center">
-            <Wrapper className="py-20 text-center max-w-xl">
+        <div className="relative overflow-hidden min-h-screen bg-nat-bg text-nat-ink flex items-center">
+            <FixedBotanicalBg variant="light" />
+            <Wrapper className="relative z-10 py-20 text-center max-w-xl">
+                <img
+                    src="/images/nursery/botanical-watercolor-sapling.jpg"
+                    alt="Watercolor illustration of a young specimen sapling"
+                    className="mx-auto mb-4 size-28 object-contain mix-blend-multiply"
+                />
                 <p className="nat-eyebrow mb-3 nat-tabular">Error {status}</p>
                 <h1 className="font-serif-display text-4xl sm:text-5xl font-semibold text-nat-dark">
                     {info.title}

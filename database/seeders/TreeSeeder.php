@@ -21,7 +21,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'afrocarpus-falcatus',
                 'is_indigenous' => true,
                 'is_evergreen' => true,
-                'sizes' => ['500L', '1000L'],
+                'stock' => ['500L' => 20, '1000L' => 13],
             ],
             [
                 'common_name' => 'Tree Aloe',
@@ -30,16 +30,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'aloe-barberae',
                 'is_indigenous' => true,
                 'is_evergreen' => true,
-                'sizes' => ['250L', '500L', '1000L', '2000L'],
-            ],
-            [
-                'common_name' => 'Masada Aloe',
-                'botanical_name' => 'Aloe masada',
-                'category_slug' => 'exotic-trees',
-                'species_slug' => 'aloe-masada',
-                'is_indigenous' => false,
-                'is_evergreen' => true,
-                'sizes' => ['250L'],
+                'stock' => ['100L' => 435, '250L' => 29, '500L' => 18, '1000L' => 34, '2000L' => 2],
             ],
             [
                 'common_name' => 'Bitter Aloe',
@@ -48,7 +39,16 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'aloe-ferox',
                 'is_indigenous' => true,
                 'is_evergreen' => true,
-                'sizes' => ['100L'],
+                'stock' => ['100L' => 265],
+            ],
+            [
+                'common_name' => 'Masada Aloe',
+                'botanical_name' => 'Aloe masada',
+                'category_slug' => 'exotic-trees',
+                'species_slug' => 'aloe-masada',
+                'is_indigenous' => false,
+                'is_evergreen' => true,
+                'stock' => ['250L' => 46],
             ],
             [
                 'common_name' => 'Dune Aloe',
@@ -57,7 +57,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'aloe-thraskii',
                 'is_indigenous' => true,
                 'is_evergreen' => true,
-                'sizes' => ['100L'],
+                'stock' => ['100L' => 17],
             ],
             [
                 'common_name' => 'Bougainvillea',
@@ -66,7 +66,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'bougainvillea',
                 'is_indigenous' => false,
                 'is_evergreen' => true,
-                'sizes' => ['250L'],
+                'stock' => ['250L' => 144],
             ],
             [
                 'common_name' => 'Coastal Silver Oak',
@@ -75,7 +75,16 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'brachylaena-discolor',
                 'is_indigenous' => true,
                 'is_evergreen' => true,
-                'sizes' => ['100L'],
+                'stock' => ['100L' => 43, '250L' => 37],
+            ],
+            [
+                'common_name' => 'Leopard Tree',
+                'botanical_name' => 'Caesalpinia ferrea',
+                'category_slug' => 'exotic-trees',
+                'species_slug' => 'caesalpinia-ferrea',
+                'is_indigenous' => false,
+                'is_evergreen' => true,
+                'stock' => ['250L' => 87],
             ],
             [
                 'common_name' => 'Chinese Hackberry',
@@ -84,7 +93,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'celtis-sinensis',
                 'is_indigenous' => false,
                 'is_evergreen' => false,
-                'sizes' => ['250L', '500L', '1000L'],
+                'stock' => ['250L' => 51, '500L' => 26, '1000L' => 17],
             ],
             [
                 'common_name' => 'Carob Tree',
@@ -93,7 +102,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'ceratonia-siliqua',
                 'is_indigenous' => false,
                 'is_evergreen' => true,
-                'sizes' => ['1000L'],
+                'stock' => ['1000L' => 7],
             ],
             [
                 'common_name' => 'Silk Floss Tree',
@@ -102,7 +111,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'chorisa-speciosa',
                 'is_indigenous' => false,
                 'is_evergreen' => false,
-                'sizes' => ['1000L'],
+                'stock' => ['1000L' => 3],
             ],
             [
                 'common_name' => 'Eureka Lemon',
@@ -111,25 +120,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'citrus-limon-eureka',
                 'is_indigenous' => false,
                 'is_evergreen' => true,
-                'sizes' => ['250L'],
-            ],
-            [
-                'common_name' => 'Italian Cypress',
-                'botanical_name' => 'Cupressus sempervirens Stricta',
-                'category_slug' => 'exotic-trees',
-                'species_slug' => 'cupressus-sempervirens-stricta',
-                'is_indigenous' => false,
-                'is_evergreen' => true,
-                'sizes' => ['250L', '500L'],
-            ],
-            [
-                'common_name' => 'Leyland Cypress',
-                'botanical_name' => 'Cupressus x leylandii',
-                'category_slug' => 'exotic-trees',
-                'species_slug' => 'cupressus-x-leylandii',
-                'is_indigenous' => false,
-                'is_evergreen' => true,
-                'sizes' => ['250L'],
+                'stock' => ['250L' => 43],
             ],
             [
                 'common_name' => 'Forest Bushwillow',
@@ -138,16 +129,16 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'combretum-kraussii',
                 'is_indigenous' => true,
                 'is_evergreen' => false,
-                'sizes' => ['250L'],
+                'stock' => ['250L' => 89],
             ],
             [
-                'common_name' => 'Flamboyant Tree',
-                'botanical_name' => 'Delonix regia',
-                'category_slug' => 'flowering-trees',
-                'species_slug' => 'delonix-regia',
+                'common_name' => 'Italian Cypress',
+                'botanical_name' => 'Cupressus sempervirens Stricta',
+                'category_slug' => 'exotic-trees',
+                'species_slug' => 'cupressus-sempervirens-stricta',
                 'is_indigenous' => false,
-                'is_evergreen' => false,
-                'sizes' => ['100L'],
+                'is_evergreen' => true,
+                'stock' => ['500L' => 4],
             ],
             [
                 'common_name' => 'Cape Ash',
@@ -156,7 +147,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'ekebergia-capensis',
                 'is_indigenous' => true,
                 'is_evergreen' => true,
-                'sizes' => ['100L', '250L'],
+                'stock' => ['100L' => 71],
             ],
             [
                 'common_name' => 'Coast Coral Tree',
@@ -165,7 +156,16 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'erythrina-caffra',
                 'is_indigenous' => true,
                 'is_evergreen' => false,
-                'sizes' => ['100L', '500L', '1000L', '2000L'],
+                'stock' => ['100L' => 106, '250L' => 38, '500L' => 32, '1000L' => 60, '2000L' => 86],
+            ],
+            [
+                'common_name' => 'Sacred Coral Tree',
+                'botanical_name' => 'Erythrina lysistemon',
+                'category_slug' => 'indigenous-trees',
+                'species_slug' => 'erythrina-lysistemon',
+                'is_indigenous' => true,
+                'is_evergreen' => false,
+                'stock' => ['500L' => 85, '1000L' => 74],
             ],
             [
                 'common_name' => 'Natal Fig',
@@ -174,7 +174,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'ficus-natalensis',
                 'is_indigenous' => true,
                 'is_evergreen' => true,
-                'sizes' => ['250L', '500L', '1000L'],
+                'stock' => ['100L' => 17, '250L' => 63, '500L' => 19, '1000L' => 5],
             ],
             [
                 'common_name' => 'Port Jackson Fig',
@@ -183,16 +183,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'ficus-rubiginosa',
                 'is_indigenous' => false,
                 'is_evergreen' => true,
-                'sizes' => ['250L', '500L', '1000L', '2000L'],
-            ],
-            [
-                'common_name' => 'Jacaranda',
-                'botanical_name' => 'Jacaranda mimosifolia',
-                'category_slug' => 'flowering-trees',
-                'species_slug' => 'jacaranda-mimosifolia',
-                'is_indigenous' => false,
-                'is_evergreen' => false,
-                'sizes' => ['500L'],
+                'stock' => ['250L' => 75, '500L' => 66, '1000L' => 15, '2000L' => 11],
             ],
             [
                 'common_name' => 'Wild Plum',
@@ -201,7 +192,25 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'harpephyllum-caffrum',
                 'is_indigenous' => true,
                 'is_evergreen' => true,
-                'sizes' => ['100L', '1000L'],
+                'stock' => ['250L' => 28, '1000L' => 17],
+            ],
+            [
+                'common_name' => 'Cape Holly',
+                'botanical_name' => 'Ilex mitis',
+                'category_slug' => 'indigenous-trees',
+                'species_slug' => 'ilex-mitis',
+                'is_indigenous' => true,
+                'is_evergreen' => true,
+                'stock' => ['250L' => 24],
+            ],
+            [
+                'common_name' => 'Jacaranda',
+                'botanical_name' => 'Jacaranda mimosifolia',
+                'category_slug' => 'flowering-trees',
+                'species_slug' => 'jacaranda-mimosifolia',
+                'is_indigenous' => false,
+                'is_evergreen' => false,
+                'stock' => ['500L' => 40],
             ],
             [
                 'common_name' => 'Chinese Juniper',
@@ -210,7 +219,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'juniperus-chinensis',
                 'is_indigenous' => false,
                 'is_evergreen' => true,
-                'sizes' => ['100L', '250L'],
+                'stock' => ['100L' => 238, '250L' => 24],
             ],
             [
                 'common_name' => 'Crape Myrtle',
@@ -219,7 +228,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'lagerstroemia-indica',
                 'is_indigenous' => false,
                 'is_evergreen' => false,
-                'sizes' => ['250L', '2000L'],
+                'stock' => ['250L' => 29, '2000L' => 3],
             ],
             [
                 'common_name' => 'Sweetgum',
@@ -228,7 +237,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'liquidambar-styraciflua',
                 'is_indigenous' => false,
                 'is_evergreen' => false,
-                'sizes' => ['500L'],
+                'stock' => ['500L' => 79],
             ],
             [
                 'common_name' => 'Peach Mango',
@@ -237,7 +246,16 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'mangifera-peach',
                 'is_indigenous' => false,
                 'is_evergreen' => true,
-                'sizes' => ['100L'],
+                'stock' => ['500L' => 77],
+            ],
+            [
+                'common_name' => 'Delicious Monster',
+                'botanical_name' => 'Monstera deliciosa',
+                'category_slug' => 'exotic-trees',
+                'species_slug' => 'monstera-deliciosa',
+                'is_indigenous' => false,
+                'is_evergreen' => true,
+                'stock' => ['100L' => 57],
             ],
             [
                 'common_name' => 'Forest Elder',
@@ -246,7 +264,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'nuxia-floribunda',
                 'is_indigenous' => true,
                 'is_evergreen' => true,
-                'sizes' => ['100L', '250L'],
+                'stock' => ['250L' => 217],
             ],
             [
                 'common_name' => 'Frantoio Olive',
@@ -255,7 +273,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'olea-europaea-frantoio',
                 'is_indigenous' => false,
                 'is_evergreen' => true,
-                'sizes' => ['100L', '250L', '500L'],
+                'stock' => ['100L' => 91, '250L' => 47, '500L' => 25],
             ],
             [
                 'common_name' => 'Mission Olive',
@@ -264,16 +282,25 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'olea-europaea-mission',
                 'is_indigenous' => false,
                 'is_evergreen' => true,
-                'sizes' => ['100L', '250L'],
+                'stock' => ['100L' => 17, '250L' => 34],
             ],
             [
                 'common_name' => 'Wild Olive',
-                'botanical_name' => 'Olea europaea subsp. africana',
+                'botanical_name' => 'Olea europaea subsp africana',
                 'category_slug' => 'indigenous-trees',
                 'species_slug' => 'olea-europaea-subsp-africana',
                 'is_indigenous' => true,
                 'is_evergreen' => true,
-                'sizes' => ['100L', '250L', '500L', '1000L'],
+                'stock' => ['100L' => 346, '250L' => 142, '500L' => 92, '1000L' => 66],
+            ],
+            [
+                'common_name' => 'Tree Philodendron',
+                'botanical_name' => 'Philodendron selloum',
+                'category_slug' => 'exotic-trees',
+                'species_slug' => 'philodendron-selloum',
+                'is_indigenous' => false,
+                'is_evergreen' => true,
+                'stock' => ['100L' => 46],
             ],
             [
                 'common_name' => 'London Plane',
@@ -282,7 +309,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'platanus-x-acerifolia',
                 'is_indigenous' => false,
                 'is_evergreen' => false,
-                'sizes' => ['100L', '250L', '500L', '1000L'],
+                'stock' => ['250L' => 79, '500L' => 50, '1000L' => 13],
             ],
             [
                 'common_name' => 'Frangipani',
@@ -291,7 +318,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'plumeria-rubra',
                 'is_indigenous' => false,
                 'is_evergreen' => false,
-                'sizes' => ['250L'],
+                'stock' => ['100L' => 44, '250L' => 49],
             ],
             [
                 'common_name' => 'Simon Poplar',
@@ -300,7 +327,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'populus-simonii',
                 'is_indigenous' => false,
                 'is_evergreen' => false,
-                'sizes' => ['100L', '200L', '250L', '500L'],
+                'stock' => ['100L' => 80, '200L' => 22, '250L' => 25, '500L' => 69],
             ],
             [
                 'common_name' => 'English Oak',
@@ -309,7 +336,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'quercus-robur',
                 'is_indigenous' => false,
                 'is_evergreen' => false,
-                'sizes' => ['1000L'],
+                'stock' => ['1000L' => 20],
             ],
             [
                 'common_name' => 'Cork Oak',
@@ -318,7 +345,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'quercus-suber',
                 'is_indigenous' => false,
                 'is_evergreen' => true,
-                'sizes' => ['500L'],
+                'stock' => ['500L' => 52, '1000L' => 22],
             ],
             [
                 'common_name' => 'Marula',
@@ -327,7 +354,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'sclerocarya-birrea',
                 'is_indigenous' => true,
                 'is_evergreen' => false,
-                'sizes' => ['100L'],
+                'stock' => ['100L' => 6],
             ],
             [
                 'common_name' => 'White Milkwood',
@@ -336,7 +363,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'sideroxylon-inerme',
                 'is_indigenous' => true,
                 'is_evergreen' => true,
-                'sizes' => ['100L', '250L', '500L', '1000L'],
+                'stock' => ['100L' => 100, '500L' => 27, '1000L' => 21],
             ],
             [
                 'common_name' => 'Waterberry',
@@ -345,7 +372,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'syzygium-cordatum',
                 'is_indigenous' => true,
                 'is_evergreen' => true,
-                'sizes' => ['250L', '1000L'],
+                'stock' => ['250L' => 80, '1000L' => 30],
             ],
             [
                 'common_name' => 'Water Pear',
@@ -354,7 +381,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'syzygium-guineense',
                 'is_indigenous' => true,
                 'is_evergreen' => true,
-                'sizes' => ['250L', '500L', '1000L'],
+                'stock' => ['250L' => 114],
             ],
             [
                 'common_name' => 'Water Pear (Exotic)',
@@ -363,16 +390,25 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'syzygium-paniculatum',
                 'is_indigenous' => false,
                 'is_evergreen' => true,
-                'sizes' => ['100L'],
+                'stock' => ['100L' => 73],
+            ],
+            [
+                'common_name' => 'Camphor Bush',
+                'botanical_name' => 'Tarchonanthus camphoratus',
+                'category_slug' => 'indigenous-trees',
+                'species_slug' => 'tarchonanthus-camphoratus',
+                'is_indigenous' => true,
+                'is_evergreen' => true,
+                'stock' => ['100L' => 13],
             ],
             [
                 'common_name' => 'Natal Mahogany',
                 'botanical_name' => 'Trichilia emetica',
                 'category_slug' => 'indigenous-trees',
-                'species_slug' => 'trichillia-emetica',
+                'species_slug' => 'trichilia-emetica',
                 'is_indigenous' => true,
                 'is_evergreen' => true,
-                'sizes' => ['250L', '500L', '1000L'],
+                'stock' => ['250L' => 63, '500L' => 29, '1000L' => 25],
             ],
             [
                 'common_name' => 'Monkey Thorn',
@@ -381,7 +417,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'vachellia-galpinii',
                 'is_indigenous' => true,
                 'is_evergreen' => false,
-                'sizes' => ['250L'],
+                'stock' => ['250L' => 32],
             ],
             [
                 'common_name' => 'Fever Tree',
@@ -390,7 +426,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'vachellia-xanthophloea',
                 'is_indigenous' => true,
                 'is_evergreen' => false,
-                'sizes' => ['500L'],
+                'stock' => ['500L' => 60],
             ],
             [
                 'common_name' => 'Laurustinus (Chinese)',
@@ -399,7 +435,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'viburnum-sinensis',
                 'is_indigenous' => false,
                 'is_evergreen' => true,
-                'sizes' => ['250L', '500L'],
+                'stock' => ['100L' => 51, '250L' => 41, '500L' => 11],
             ],
             [
                 'common_name' => 'Laurustinus',
@@ -408,7 +444,7 @@ class TreeSeeder extends Seeder
                 'species_slug' => 'viburnum-tinus',
                 'is_indigenous' => false,
                 'is_evergreen' => true,
-                'sizes' => ['100L', '250L'],
+                'stock' => ['100L' => 58],
             ],
         ];
 
@@ -421,30 +457,41 @@ class TreeSeeder extends Seeder
             '2000L' => 19500.00,
         ];
 
+        $treeSlugs = [];
+
         foreach ($trees as $treeData) {
             $category = TreeCategory::where('slug', $treeData['category_slug'])->first();
             $species = Species::where('slug', $treeData['species_slug'])->first();
 
-            if (!$category) {
+            if (! $category) {
                 continue;
             }
 
+            $slug = Str::slug($treeData['common_name']);
+            $treeSlugs[] = $slug;
+
             $tree = Tree::updateOrCreate(
-                ['slug' => Str::slug($treeData['common_name'])],
+                ['slug' => $slug],
                 [
                     'tree_category_id' => $category->id,
                     'species_id' => $species?->id,
                     'common_name' => $treeData['common_name'],
                     'botanical_name' => $treeData['botanical_name'],
-                    'slug' => Str::slug($treeData['common_name']),
+                    'slug' => $slug,
                     'is_indigenous' => $treeData['is_indigenous'],
                     'is_evergreen' => $treeData['is_evergreen'],
                     'is_active' => true,
                 ]
             );
 
-            // Seed stock for this tree
-            foreach ($treeData['sizes'] as $size) {
+            $sizes = array_keys($treeData['stock']);
+
+            TreeStock::query()
+                ->where('tree_id', $tree->id)
+                ->whereNotIn('container_size', $sizes)
+                ->delete();
+
+            foreach ($treeData['stock'] as $size => $quantity) {
                 $price = $pricesMap[$size] ?? 2000.00;
                 TreeStock::updateOrCreate(
                     [
@@ -452,12 +499,15 @@ class TreeSeeder extends Seeder
                         'container_size' => $size,
                     ],
                     [
-                        'quantity' => rand(20, 200),
+                        'quantity' => $quantity,
                         'price' => $price,
-                        'is_available' => true,
+                        'is_available' => $quantity > 0,
                     ]
                 );
             }
         }
+
+        Tree::query()->whereNotIn('slug', $treeSlugs)->delete();
+        Species::query()->whereNotIn('slug', collect($trees)->pluck('species_slug')->all())->delete();
     }
 }

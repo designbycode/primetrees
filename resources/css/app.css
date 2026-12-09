@@ -310,6 +310,29 @@
     box-shadow: var(--shadow-soft) !important;
 }
 
+@keyframes saliClipWipe {
+    from {
+        clip-path: inset(0 100% 0 0);
+        opacity: 0.4;
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
+    }
+}
+
+.sali-wipe {
+    animation: saliClipWipe 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sali-cta-arrow {
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sali-cta:hover .sali-cta-arrow {
+    transform: translateX(4px);
+}
+
 @media (prefers-reduced-motion: reduce) {
     * {
         transition: none !important;

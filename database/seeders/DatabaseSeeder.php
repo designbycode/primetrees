@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder
             TreeCategorySeeder::class,
             SpeciesSeeder::class,
             TreeSeeder::class,
+            TestimonialSeeder::class,
         ]);
 
     }

@@ -16,33 +16,36 @@ class SpeciesSeeder extends Seeder
         $speciesNames = [
             'Afrocarpus falcatus',
             'Aloe barberae',
-            'Aloe masada',
             'Aloe ferox',
+            'Aloe masada',
             'Aloe thraskii',
             'Bougainvillea',
             'Brachylaena discolor',
+            'Caesalpinia ferrea',
             'Celtis sinensis',
             'Ceratonia siliqua',
             'Chorisa speciosa',
             'Citrus limon Eureka',
-            'Cupressus sempervirens Stricta',
-            'Cupressus x leylandii',
             'Combretum kraussii',
-            'Delonix regia',
+            'Cupressus sempervirens Stricta',
             'Ekebergia capensis',
             'Erythrina caffra',
+            'Erythrina lysistemon',
             'Ficus natalensis',
             'Ficus rubiginosa',
-            'Jacaranda mimosifolia',
             'Harpephyllum caffrum',
+            'Ilex mitis',
+            'Jacaranda mimosifolia',
             'Juniperus chinensis',
             'Lagerstroemia indica',
             'Liquidambar styraciflua',
             'Mangifera peach',
+            'Monstera deliciosa',
             'Nuxia floribunda',
             'Olea europaea Frantoio',
             'Olea europaea Mission',
             'Olea europaea subsp africana',
+            'Philodendron selloum',
             'Platanus x acerifolia',
             'Plumeria rubra',
             'Populus simonii',
@@ -51,8 +54,9 @@ class SpeciesSeeder extends Seeder
             'Sclerocarya birrea',
             'Sideroxylon inerme',
             'Syzygium cordatum',
-            'Syzygium paniculatum',
             'Syzygium guineense',
+            'Syzygium paniculatum',
+            'Tarchonanthus camphoratus',
             'Trichilia emetica',
             'Vachellia galpinii',
             'Vachellia xanthophloea',
@@ -60,11 +64,21 @@ class SpeciesSeeder extends Seeder
             'Viburnum tinus',
         ];
 
+        $slugs = [];
+
         foreach ($speciesNames as $name) {
+            $slug = Str::slug($name);
+            $slugs[] = $slug;
+
             Species::updateOrCreate(
-                ['slug' => Str::slug($name)],
+                ['slug' => $slug],
                 ['name' => $name]
             );
         }
+
+        Species::query()
+            ->whereNotIn('slug', $slugs)
+            ->doesntHave('trees')
+            ->delete();
     }
 }

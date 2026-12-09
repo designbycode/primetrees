@@ -2,16 +2,8 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Minus, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
+import { BUYER_ROLES } from "@/data/nursery-profile";
 import { useQuoteBasket } from "@/hooks/use-quote-basket";
-
-const BUYER_ROLES = [
-    "Landscape Architect",
-    "Landscape Contractor",
-    "Property Developer",
-    "Municipality",
-    "School / Institution",
-    "General Public (2000L Mature)",
-];
 
 export function QuoteDrawer() {
     const {
@@ -25,7 +17,7 @@ export function QuoteDrawer() {
 
     const [name, setName] = useState("");
     const [company, setCompany] = useState("");
-    const [role, setRole] = useState(BUYER_ROLES[0]);
+    const [role, setRole] = useState<string>(BUYER_ROLES[0]);
     const [deliveryArea, setDeliveryArea] = useState("");
     const [timeline, setTimeline] = useState("");
     const [phone, setPhone] = useState("");

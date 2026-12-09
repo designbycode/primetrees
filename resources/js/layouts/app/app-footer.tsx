@@ -9,6 +9,7 @@ import {
     visit,
 } from "@/routes";
 import Wrapper from "@/components/app/wrapper";
+import { NURSERY_CONTACT } from "@/data/nursery-profile";
 import { useQuoteBasket } from "@/hooks/use-quote-basket";
 
 export default function AppFooter() {
@@ -18,15 +19,18 @@ export default function AppFooter() {
         <footer className="bg-nat-dark text-nat-on-dark border-t border-white/10 mt-auto w-full print:hidden">
             <Wrapper className="py-14 md:py-16">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
-                    {/* Brand & Summary */}
                     <div className="md:col-span-4 space-y-4">
                         <div>
                             <span className="font-serif-display text-2xl font-semibold text-nat-on-dark">
                                 Prime Trees
                             </span>
-                            <p className="mt-1 text-xs uppercase tracking-[0.12em] text-nat-on-dark-muted">
-                                Wholesale Nursery · Est. 2014
+                            <p className="font-serif-display italic text-sm text-nat-on-dark-muted mt-1">
+                                Grown in the Winelands · 100L – 2000L
                             </p>
+                            <div
+                                className="mt-2.5 h-0.5 w-12 bg-nat-accent"
+                                aria-hidden="true"
+                            />
                         </div>
                         <p className="text-sm text-nat-on-dark/80 leading-relaxed max-w-sm">
                             Producing and supplying uniform shade, ornamental,
@@ -41,90 +45,106 @@ export default function AppFooter() {
                                 className="h-10 w-auto opacity-90 brightness-110"
                                 loading="lazy"
                             />
-                            <span className="text-xs text-nat-on-dark/70">
-                                Member of the South African Landscaping Institute
+                            <span className="text-xs text-nat-on-dark/75">
+                                Member of the South African Landscaping
+                                Institute
                             </span>
                         </div>
                     </div>
 
-                    {/* Nursery Contact & Hours */}
                     <div className="md:col-span-3 space-y-3 text-sm">
                         <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-nat-on-dark-muted">
                             Nursery &amp; Hours
                         </h3>
                         <address className="not-italic text-nat-on-dark/85 leading-relaxed">
-                            Mistico Equestrian Centre
+                            {NURSERY_CONTACT.farmName}
                             <br />
-                            R312, Suid-Agter-Paarl Rd
+                            {NURSERY_CONTACT.street}
                             <br />
-                            Paarl, 7630, Western Cape
+                            {NURSERY_CONTACT.cityPostal}
                         </address>
                         <div className="space-y-1 text-nat-on-dark/85 nat-tabular">
                             <p>
                                 Phone:{" "}
                                 <a
-                                    href="tel:0213005883"
+                                    href={NURSERY_CONTACT.phoneHref}
                                     className="font-semibold text-nat-on-dark hover:underline"
                                 >
-                                    021 300 5883
+                                    {NURSERY_CONTACT.phoneDisplay}
                                 </a>
                             </p>
                             <p>
                                 Email:{" "}
                                 <a
-                                    href="mailto:bruce@primetrees.co.za"
+                                    href={NURSERY_CONTACT.emailHref}
                                     className="hover:underline"
                                 >
-                                    bruce@primetrees.co.za
+                                    {NURSERY_CONTACT.email}
                                 </a>
                             </p>
                         </div>
-                        <div className="pt-1 text-xs text-nat-on-dark/70 space-y-0.5">
-                            <p>Monday to Friday: 08:00 – 17:00</p>
-                            <p>Saturday &amp; Sunday: Closed</p>
+                        <div className="pt-1 text-xs text-nat-on-dark/75 space-y-0.5 nat-tabular">
+                            <p>{NURSERY_CONTACT.weekdayHours}</p>
+                            <p>{NURSERY_CONTACT.weekendHours}</p>
                         </div>
                     </div>
 
-                    {/* Navigation */}
                     <div className="md:col-span-2 space-y-3 text-sm">
                         <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-nat-on-dark-muted">
                             Pages
                         </h3>
                         <ul className="space-y-2 text-nat-on-dark/85">
                             <li>
-                                <Link href={home.url()} className="hover:text-white transition-colors">
+                                <Link
+                                    href={home.url()}
+                                    className="hover:text-white transition-colors"
+                                >
                                     Home
                                 </Link>
                             </li>
                             <li>
-                                <Link href={about.url()} className="hover:text-white transition-colors">
+                                <Link
+                                    href={about.url()}
+                                    className="hover:text-white transition-colors"
+                                >
                                     About Prime Trees
                                 </Link>
                             </li>
                             <li>
-                                <Link href={trees.url()} className="hover:text-white transition-colors">
+                                <Link
+                                    href={trees.url()}
+                                    className="hover:text-white transition-colors"
+                                >
                                     View Our Trees
                                 </Link>
                             </li>
                             <li>
-                                <Link href={availabilityList.url()} className="hover:text-white transition-colors">
+                                <Link
+                                    href={availabilityList.url()}
+                                    className="hover:text-white transition-colors"
+                                >
                                     Availability List
                                 </Link>
                             </li>
                             <li>
-                                <Link href={testimonials.url()} className="hover:text-white transition-colors">
+                                <Link
+                                    href={testimonials.url()}
+                                    className="hover:text-white transition-colors"
+                                >
                                     Testimonials
                                 </Link>
                             </li>
                             <li>
-                                <Link href={visit.url()} className="hover:text-white transition-colors">
+                                <Link
+                                    href={visit.url()}
+                                    className="hover:text-white transition-colors"
+                                >
                                     Delivery &amp; Visits
                                 </Link>
                             </li>
                         </ul>
                     </div>
 
-                    {/* Trade Enquiry Prompt */}
                     <div className="md:col-span-3 space-y-3">
                         <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-nat-on-dark-muted">
                             Delivery Regions
@@ -146,44 +166,56 @@ export default function AppFooter() {
                     </div>
                 </div>
 
-                {/* Bottom Legal & Social */}
-                <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-nat-on-dark/65">
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                        <span>
-                            &copy; {new Date().getFullYear()} Prime Trees. All
-                            Rights Reserved.
-                        </span>
-                        <Link
-                            href={privacyPolicy.url()}
-                            className="hover:text-nat-on-dark underline-offset-2 hover:underline"
-                        >
-                            Privacy Policy
-                        </Link>
+                <div className="pt-6 flex flex-col gap-4 text-xs text-nat-on-dark/75">
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                            <span>
+                                &copy; {new Date().getFullYear()} Prime Trees. All
+                                Rights Reserved.
+                            </span>
+                            <Link
+                                href={privacyPolicy.url()}
+                                className="hover:text-nat-on-dark underline-offset-4 hover:underline"
+                            >
+                                Privacy Policy
+                            </Link>
+                        </div>
+                        <div className="flex items-center gap-6">
+                            <a
+                                href="https://www.facebook.com/primetrees/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:text-nat-on-dark transition-colors"
+                            >
+                                Facebook
+                            </a>
+                            <a
+                                href="https://www.instagram.com/primetrees/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:text-nat-on-dark transition-colors"
+                            >
+                                Instagram
+                            </a>
+                            <a
+                                href="https://www.youtube.com/channel/UC7mM3h6d8v6W2k9M3h6d8v6"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:text-nat-on-dark transition-colors"
+                            >
+                                YouTube
+                            </a>
+                        </div>
                     </div>
-                    <div className="flex items-center gap-6">
+                    <div className="pt-3.5 border-t border-white/10 text-nat-on-dark/70">
+                        Designed and developed by{" "}
                         <a
-                            href="https://www.facebook.com/primetrees/"
+                            href="https://designbycode.co.za"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="hover:text-nat-on-dark transition-colors"
+                            className="font-medium text-nat-on-dark/90 hover:underline underline-offset-4"
                         >
-                            Facebook
-                        </a>
-                        <a
-                            href="https://www.instagram.com/primetrees/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="hover:text-nat-on-dark transition-colors"
-                        >
-                            Instagram
-                        </a>
-                        <a
-                            href="https://www.youtube.com/channel/UC7mM3h6d8v6W2k9M3h6d8v6"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="hover:text-nat-on-dark transition-colors"
-                        >
-                            YouTube
+                            designbycode
                         </a>
                     </div>
                 </div>

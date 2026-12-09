@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T18:40:30+02:00",
+  "title": "Design System: Prime Trees",
+  "extensions": {
+    "colorMeta": {
+      "canopy-forest": {
+        "role": "primary",
+        "displayName": "Canopy Forest",
+        "canonical": "#1f4d36",
+        "tonalRamp": ["#0d2117", "#14342a", "#1f4d36", "#2f6b4d", "#4b896a", "#75aa8e", "#a9cbb8", "#dfeadf"]
+      },
+      "canopy-deep": {
+        "role": "primary",
+        "displayName": "Canopy Deep",
+        "canonical": "#14342a",
+        "tonalRamp": ["#081612", "#0f261e", "#14342a", "#224d3f", "#3a6b5b", "#5c8c7c", "#8eb4a7", "#cde0d9"]
+      },
+      "canopy-soft": {
+        "role": "primary",
+        "displayName": "Canopy Soft",
+        "canonical": "#dfeadf",
+        "tonalRamp": ["#1f4d36", "#36654d", "#528068", "#749d87", "#9abca9", "#bdd5c7", "#dfeadf", "#f2f7f2"]
+      },
+      "terracotta-clay": {
+        "role": "secondary",
+        "displayName": "Terracotta Clay",
+        "canonical": "#b9632f",
+        "tonalRamp": ["#3d1d0b", "#643215", "#8f4920", "#b9632f", "#cf8150", "#dfa27b", "#ecc4aa", "#f7e6da"]
+      },
+      "terracotta-hover": {
+        "role": "secondary",
+        "displayName": "Terracotta Hover",
+        "canonical": "#9e5224",
+        "tonalRamp": ["#331808", "#572b10", "#7b3e1a", "#9e5224", "#ba6e40", "#d19068", "#e5b89c", "#f5dfd1"]
+      },
+      "terracotta-soft": {
+        "role": "secondary",
+        "displayName": "Terracotta Soft",
+        "canonical": "#f3dfd0",
+        "tonalRamp": ["#4d2610", "#733c1d", "#9a552e", "#bd754c", "#d59875", "#e6bca3", "#f3dfd0", "#fbf3ed"]
+      },
+      "warm-limestone": {
+        "role": "neutral",
+        "displayName": "Warm Limestone",
+        "canonical": "#f6f3ec",
+        "tonalRamp": ["#24211b", "#423d33", "#645d50", "#878071", "#aba496", "#ccc6b9", "#e6e1d6", "#f6f3ec"]
+      },
+      "surface-white": {
+        "role": "neutral",
+        "displayName": "Surface White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#1b1f1c", "#3c413d", "#606561", "#858a86", "#abb0ac", "#cfd3d0", "#ebeeec", "#ffffff"]
+      },
+      "sand-surface": {
+        "role": "neutral",
+        "displayName": "Sand Surface",
+        "canonical": "#ece7da",
+        "tonalRamp": ["#211e17", "#3f3a2e", "#615949", "#847b67", "#a89f8b", "#c8c0ae", "#ded8c8", "#ece7da"]
+      },
+      "deep-loam": {
+        "role": "neutral",
+        "displayName": "Deep Loam",
+        "canonical": "#14251c",
+        "tonalRamp": ["#09110d", "#14251c", "#213a2d", "#345443", "#4f725f", "#739382", "#a2baad", "#dce6e0"]
+      },
+      "charcoal-ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "canonical": "#1b1f1c",
+        "tonalRamp": ["#0d0f0d", "#1b1f1c", "#2f3530", "#49504a", "#676e68", "#8b928c", "#b7bdb8", "#e5e8e6"]
+      },
+      "sage-muted": {
+        "role": "neutral",
+        "displayName": "Sage Muted",
+        "canonical": "#5d655f",
+        "tonalRamp": ["#191c1a", "#2d322e", "#444b46", "#5d655f", "#79817b", "#99a09b", "#bcc2be", "#e3e6e4"]
+      },
+      "ivory-on-dark": {
+        "role": "neutral",
+        "displayName": "Ivory On Dark",
+        "canonical": "#f1efe6",
+        "tonalRamp": ["#23221d", "#413f37", "#625f55", "#858176", "#a8a498", "#c9c6bb", "#e2e0d6", "#f1efe6"]
+      },
+      "sage-on-dark": {
+        "role": "neutral",
+        "displayName": "Sage On Dark",
+        "canonical": "#9ec5ad",
+        "tonalRamp": ["#16261d", "#264031", "#3a5f49", "#538065", "#72a185", "#9ec5ad", "#c5ddd0", "#e6f2eb"]
+      },
+      "limestone-line": {
+        "role": "neutral",
+        "displayName": "Limestone Line",
+        "canonical": "#d9d3c3",
+        "tonalRamp": ["#211f1a", "#3f3b31", "#605a4c", "#827a68", "#a49c89", "#c2baa7", "#d9d3c3", "#efece3"]
+      },
+      "in-stock": {
+        "role": "neutral",
+        "displayName": "In Stock",
+        "canonical": "#2f7d4f",
+        "tonalRamp": ["#0f2b1b", "#1a462c", "#24613d", "#2f7d4f", "#4a996a", "#72b68d", "#a5d3b7", "#dcf0e4"]
+      },
+      "in-stock-soft": {
+        "role": "neutral",
+        "displayName": "In Stock Soft",
+        "canonical": "#c9ebd6",
+        "tonalRamp": ["#193b26", "#2a5c3d", "#407e57", "#5da076", "#81be97", "#a6d5b7", "#c9ebd6", "#e8f7ee"]
+      },
+      "low-stock": {
+        "role": "neutral",
+        "displayName": "Low Stock",
+        "canonical": "#b9822f",
+        "tonalRamp": ["#3b280b", "#604214", "#8b6020", "#b9822f", "#cf9d50", "#dfb97c", "#edd5ad", "#f8eedc"]
+      },
+      "low-stock-text": {
+        "role": "neutral",
+        "displayName": "Low Stock Text",
+        "canonical": "#8a5d17",
+        "tonalRamp": ["#2b1b05", "#4b310b", "#6b4711", "#8a5d17", "#ab7a32", "#c69c5c", "#dec293", "#f2e5cf"]
+      },
+      "sold-out": {
+        "role": "neutral",
+        "displayName": "Sold Out",
+        "canonical": "#9a3b2e",
+        "tonalRamp": ["#33110c", "#561e16", "#782c22", "#9a3b2e", "#b8594b", "#cf7f73", "#e4aca3", "#f6deda"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headlines and primary landing statements." },
+      "headline": { "displayName": "Headline", "purpose": "Major section headings and page titles." },
+      "title": { "displayName": "Title", "purpose": "Feature card titles, drawer headers, and sub-section headings." },
+      "body": { "displayName": "Body", "purpose": "Narrative paragraphs and product descriptions (65-75ch)." },
+      "label": { "displayName": "Label", "purpose": "Section eyebrows, footer directory headings, and status tags." }
+    },
+    "shadows": [
+      {
+        "name": "soft-ambient",
+        "value": "0 6px 24px rgba(20, 37, 28, 0.08)",
+        "purpose": "Floating map controls, Leaflet popups, and elevated overlay surfaces."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-botanical",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Exponential ease-out for button and surface transitions (400ms default)."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Canopy Forest primary CTA for quote requests and key conversions.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-primary\">Request a trade quote</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font: 600 0.9375rem/1 var(--nat-font-body, Inter, sans-serif); padding: 14px 26px; border-radius: var(--radius-sm, 4px); border: 1px solid transparent; cursor: pointer; min-height: 44px; transition: background-color 400ms cubic-bezier(0.22, 1, 0.36, 1), color 400ms cubic-bezier(0.22, 1, 0.36, 1), border-color 400ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:focus-visible { outline: 3px solid var(--nat-accent, #b9632f); outline-offset: 3px; } .ds-btn-primary { background-color: var(--nat-green, #1f4d36); color: var(--nat-on-dark, #f1efe6); } .ds-btn-primary:hover { background-color: var(--nat-green-deep, #14342a); }"
+    },
+    {
+      "name": "Accent Button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Terracotta Clay CTA reserved for high-emphasis conversion prompts.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-accent\">Submit trade enquiry</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font: 600 0.9375rem/1 var(--nat-font-body, Inter, sans-serif); padding: 14px 26px; border-radius: var(--radius-sm, 4px); border: 1px solid transparent; cursor: pointer; min-height: 44px; transition: background-color 400ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:focus-visible { outline: 3px solid var(--nat-accent, #b9632f); outline-offset: 3px; } .ds-btn-accent { background-color: var(--nat-accent, #b9632f); color: #ffffff; } .ds-btn-accent:hover { background-color: #9e5224; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined Canopy Forest button for secondary navigation and exports.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-secondary\">View availability list</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font: 600 0.9375rem/1 var(--nat-font-body, Inter, sans-serif); padding: 14px 26px; border-radius: var(--radius-sm, 4px); border: 1px solid transparent; cursor: pointer; min-height: 44px; transition: background-color 400ms cubic-bezier(0.22, 1, 0.36, 1), border-color 400ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:focus-visible { outline: 3px solid var(--nat-accent, #b9632f); outline-offset: 3px; } .ds-btn-secondary { background-color: transparent; color: var(--nat-green, #1f4d36); border-color: var(--nat-green, #1f4d36); } .ds-btn-secondary:hover { background-color: var(--nat-green-soft, #dfeadf); }"
+    },
+    {
+      "name": "On-Dark Button",
+      "kind": "button",
+      "refersTo": "button-on-dark",
+      "description": "Ghost button with translucent ivory border for Deep Loam footer and dark bands.",
+      "html": "<div class=\"ds-dark-stage\"><button type=\"button\" class=\"ds-btn ds-btn-on-dark\">Request a trade quote</button></div>",
+      "css": ".ds-dark-stage { background: var(--nat-dark, #14251c); padding: 16px; border-radius: 8px; display: inline-block; } .ds-btn { display: inline-flex; align-items: center; justify-content: center; font: 600 0.9375rem/1 var(--nat-font-body, Inter, sans-serif); padding: 14px 26px; border-radius: var(--radius-sm, 4px); border: 1px solid transparent; cursor: pointer; min-height: 44px; transition: background-color 400ms cubic-bezier(0.22, 1, 0.36, 1), border-color 400ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:focus-visible { outline: 3px solid var(--nat-accent, #b9632f); outline-offset: 3px; } .ds-btn-on-dark { background-color: transparent; color: var(--nat-on-dark, #f1efe6); border-color: rgba(241, 239, 230, 0.45); } .ds-btn-on-dark:hover { background-color: rgba(241, 239, 230, 0.12); border-color: var(--nat-on-dark, #f1efe6); }"
+    },
+    {
+      "name": "Stock Status Badge",
+      "kind": "chip",
+      "description": "Three-state availability pill for In stock, Limited (<=150), and Sold out.",
+      "html": "<div class=\"ds-badge-row\"><span class=\"ds-badge ds-badge-in\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>In stock</span><span class=\"ds-badge ds-badge-low\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></svg>Limited (48)</span><span class=\"ds-badge ds-badge-out\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/></svg>Sold out</span></div>",
+      "css": ".ds-badge-row { display: flex; flex-wrap: wrap; gap: 8px; } .ds-badge { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--radius-sm, 4px); padding: 4px 10px; font-family: var(--nat-font-body, Inter, sans-serif); font-size: 0.75rem; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-badge-in { background: var(--nat-green-soft, #dfeadf); color: var(--nat-green-deep, #14342a); } .ds-badge-in svg { color: var(--nat-in-stock, #2f7d4f); } .ds-badge-low { background: rgba(185, 130, 47, 0.12); color: var(--nat-low-text, #8a5d17); } .ds-badge-out { background: rgba(154, 59, 46, 0.1); color: var(--nat-out, #9a3b2e); }"
+    },
+    {
+      "name": "Trade Catalogue Table",
+      "kind": "custom",
+      "description": "Sticky-header wholesale availability table with Canopy Forest bottom rule and tabular numerals.",
+      "html": "<table class=\"ds-cat-table\"><thead><tr><th>Species</th><th>Container</th><th>Status</th></tr></thead><tbody><tr><td>Quercus robur</td><td>400L</td><td>In stock</td></tr><tr><td>Olea europaea subsp. africana</td><td>1000L</td><td>Limited</td></tr></tbody></table>",
+      "css": ".ds-cat-table { width: 100%; border-collapse: separate; border-spacing: 0; font-family: var(--nat-font-body, Inter, sans-serif); font-size: 0.875rem; background: var(--nat-bg, #f6f3ec); color: var(--nat-ink, #1b1f1c); } .ds-cat-table th { text-align: left; font-weight: 600; color: var(--nat-muted, #5d655f); box-shadow: inset 0 -2px 0 var(--nat-green, #1f4d36); padding: 12px 16px; background: var(--nat-bg, #f6f3ec); } .ds-cat-table td { padding: 14px 16px; border-bottom: 1px solid var(--nat-line, #d9d3c3); font-variant-numeric: tabular-nums; } .ds-cat-table tbody tr:hover td { background: var(--nat-green-soft, #dfeadf); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Botanical Ledger",
+    "overview": "Prime Trees' visual system pairs the editorial authority of a botanical monograph with the precision of a wholesale specimen ledger. Grounded in sunlit Western Cape earth tones—warm limestone paper, deep canopy green, and terracotta clay—the interface balances generous editorial breathing room with crisp, tabular inventory clarity for landscape architects, contractors, and developers.\n\nThe design rejects sterile SaaS chrome, synthetic gradients, and glossy retail garden-centre clichés. Instead, real nursery photography, natural paper surfaces, and tactile hairline borders carry horticultural credibility, while interactive controls stay direct, scannable, and trade-ready.",
+    "keyCharacteristics": [
+      "Grounded, sunlit, and trade-credible palette built on warm limestone and deep forest tones",
+      "Warm editorial restraint with generous vertical rhythm and crisp tabular inventory data",
+      "Botanical authenticity anchored by real Paarl nursery photography and natural paper surfaces",
+      "Tactile, trade-ready controls with 44px minimum touch targets and clear terracotta focus rings"
+    ],
+    "rules": [
+      {
+        "name": "The Terracotta Restraint Rule",
+        "body": "Terracotta Clay is reserved for primary conversion actions, key accent rules, and keyboard focus rings. Do not use it as a broad background fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Limestone Ground Rule",
+        "body": "Pages rest on Warm Limestone rather than pure white; reserve Surface White for distinct cards, overlays, and interactive controls.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Ledger Rule",
+        "body": "All container sizes (100L–2000L), quantities, phone numbers, operating hours, and availability table cells must use tabular numerals (`font-variant-numeric: tabular-nums`) so columns align vertically.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tonal Layering Rule",
+        "body": "Cards and sections establish hierarchy through surface contrast and 1px hairline borders at rest, never drop shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use tabular numerals on all container volumes, stock counts, phone numbers, and opening hours.",
+      "**Do** pair every interactive button and control with at least a 44px hit target and the 3px terracotta focus-visible ring.",
+      "**Do** keep typography grounded in Fraunces for display/headings and Inter for body/tables/labels.",
+      "**Do** respect `prefers-reduced-motion: reduce` by disabling transitions, animations, and smooth scrolling."
+    ],
+    "donts": [
+      "**Don't** display public unit prices anywhere; pricing is strictly handled via the trade quote workflow.",
+      "**Don't** use pure `#ffffff` as the main page background; anchor pages on Warm Limestone (`#f6f3ec`).",
+      "**Don't** apply drop shadows to static cards or tables; use tonal surface shifts and 1px Limestone Line borders instead.",
+      "**Don't** replace real nursery photography or SALI/testimonial assets with generic stock or synthetic illustrations."
+    ]
+  }
+}

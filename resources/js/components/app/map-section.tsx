@@ -1,8 +1,9 @@
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Clock, MapPin, Navigation, Phone } from "lucide-react";
 import Wrapper from "@/components/app/wrapper";
+import { NURSERY_CONTACT } from "@/data/nursery-profile";
 
 const customIcon = L.divIcon({
     html: `
@@ -22,25 +23,46 @@ export default function MapSection() {
     const position: [number, number] = [-33.7599571, 18.8092257];
 
     return (
-        <section className="w-full border-t border-nat-line bg-nat-surface-alt py-16 print:hidden">
-            <Wrapper className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <section className="relative w-full overflow-hidden border-t border-nat-line bg-nat-surface-alt py-16 print:hidden">
+            {/* Subtle watercolor outline map of Mistico Farm / R312 Paarl */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-cover bg-center bg-fixed opacity-35"
+                style={{
+                    backgroundImage:
+                        "url('/images/nursery/map-location-watercolor.jpg')",
+                }}
+            />
+            {/*<div*/}
+            {/*    aria-hidden="true"*/}
+            {/*    className="pointer-events-none absolute inset-0 bg-linear-to-b from-nat-surface-alt/80 via-nat-surface-alt/55 to-nat-surface-alt/80"*/}
+            {/*/>*/}
+            <Wrapper className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                 {/* Information Card */}
                 <div className="lg:col-span-5 flex flex-col justify-between p-7 md:p-8 bg-nat-surface border border-nat-line rounded-md shadow-[0_6px_24px_rgba(20,37,28,0.06)]">
                     <div className="space-y-6">
-                        <div>
-                            <span className="nat-eyebrow">
-                                Visit &amp; Collection
-                            </span>
-                            <h2 className="mt-2 font-serif-display text-3xl font-semibold tracking-tight text-nat-dark">
-                                Mistico Farm, Paarl
-                            </h2>
-                            <p className="mt-3 text-sm text-nat-muted leading-relaxed">
-                                Visitors are welcome at the farm nursery to tour
-                                our 20-hectare facilities, tag specific
-                                specimens for your project, and browse our range
-                                of 100L to 2000L stock.
-                            </p>
+                        <div className="flex items-start justify-between gap-4">
+                            <div>
+                                <span className="nat-eyebrow">
+                                    Visit &amp; Collection
+                                </span>
+                                <h2 className="mt-2 font-serif-display text-3xl font-semibold tracking-tight text-nat-dark">
+                                    Mistico Farm, Paarl
+                                </h2>
+                            </div>
+                            <img
+                                src="/images/nursery/nursery-watercolor-pin.jpg"
+                                alt="Watercolor illustration of Mistico Farm nursery signpost"
+                                loading="lazy"
+                                className="size-20 shrink-0 object-contain mix-blend-multiply"
+                            />
                         </div>
+                        <p className="text-sm text-nat-muted leading-relaxed">
+                            Visitors are welcome at the farm nursery to tour
+                            our 20-hectare facilities, tag specific
+                            specimens for your project, and browse our range
+                            of 100L to 2000L stock.
+                        </p>
 
                         <div className="space-y-4 pt-2 border-t border-nat-line">
                             <div className="flex items-start gap-3.5">
@@ -54,8 +76,7 @@ export default function MapSection() {
                                         Address
                                     </span>
                                     <span className="text-sm font-medium text-nat-ink">
-                                        Mistico Equestrian Centre, R312,
-                                        Suid-Agter-Paarl Rd, Paarl, 7630
+                                        {NURSERY_CONTACT.fullAddress}
                                     </span>
                                 </div>
                             </div>
@@ -71,10 +92,10 @@ export default function MapSection() {
                                         Opening Hours
                                     </span>
                                     <span className="text-sm font-medium text-nat-ink nat-tabular">
-                                        Monday to Friday: 08:00 – 17:00
+                                        {NURSERY_CONTACT.weekdayHours}
                                     </span>
                                     <span className="block text-xs text-nat-muted">
-                                        Saturday &amp; Sunday: Closed
+                                        {NURSERY_CONTACT.weekendHours}
                                     </span>
                                 </div>
                             </div>
@@ -90,10 +111,10 @@ export default function MapSection() {
                                         Sales Desk
                                     </span>
                                     <a
-                                        href="tel:0213005883"
+                                        href={NURSERY_CONTACT.phoneHref}
                                         className="text-sm font-semibold text-nat-green hover:underline nat-tabular"
                                     >
-                                        021 300 5883
+                                        {NURSERY_CONTACT.phoneDisplay}
                                     </a>
                                 </div>
                             </div>

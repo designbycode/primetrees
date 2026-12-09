@@ -81,24 +81,39 @@ export default function AppNavigation() {
                 <div className="hidden md:flex items-center gap-3">
                     <a
                         href="tel:0213005883"
-                        className="hidden xl:inline-flex items-center gap-1.5 text-sm font-medium text-nat-green hover:text-nat-green-deep px-2 py-2 nat-tabular"
+                        className="hidden xl:inline-flex items-center gap-2.5 min-h-[44px] px-2 py-1 rounded-md transition-colors hover:bg-nat-green-soft/50 focus-visible:outline-3 focus-visible:outline-nat-accent focus-visible:outline-offset-3"
                     >
-                        <Phone className="size-4" aria-hidden="true" />
-                        <span>021 300 5883</span>
+                        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-nat-green-soft text-nat-green">
+                            <Phone className="size-4" aria-hidden="true" />
+                        </span>
+                        <span className="flex flex-col leading-[1.15]">
+                            <span className="text-[10px] font-semibold tracking-[0.08em] uppercase text-nat-muted">
+                                Sales Desk
+                            </span>
+                            <span className="text-sm font-semibold text-nat-dark nat-tabular">
+                                021 300 5883
+                            </span>
+                        </span>
                     </a>
 
                     <button
                         type="button"
                         onClick={openQuoteDrawer}
-                        className="nat-btn nat-btn--primary relative"
+                        className="inline-flex items-center gap-2.5 min-h-[44px] px-5 rounded-sm bg-nat-green text-nat-on-dark text-[15px] font-semibold leading-none cursor-pointer transition-colors hover:bg-nat-green-deep focus-visible:outline-3 focus-visible:outline-nat-accent focus-visible:outline-offset-3"
                     >
-                        {items.length > 0 && (
-                            <span className="inline-flex items-center gap-1 rounded-sm bg-nat-accent px-1.5 py-0.5 text-xs font-semibold text-white nat-tabular">
-                                <ShoppingBag className="size-3" aria-hidden="true" />
-                                {items.length}
-                            </span>
-                        )}
+                        <ShoppingBag className="size-4" aria-hidden="true" />
                         <span>Request a quote</span>
+                        {items.length > 0 && (
+                            <>
+                                <span
+                                    className="w-px h-4 bg-nat-on-dark/30"
+                                    aria-hidden="true"
+                                />
+                                <span className="text-[13px] text-nat-accent-soft nat-tabular">
+                                    {items.length}
+                                </span>
+                            </>
+                        )}
                     </button>
                 </div>
 

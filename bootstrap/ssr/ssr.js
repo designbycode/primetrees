@@ -5,7 +5,7 @@ import React, { Suspense, createContext, useCallback, useContext, useEffect, use
 import { CircleCheckIcon, Clock, InfoIcon, Loader2Icon, MapPin, Menu, Minus, OctagonXIcon, Phone, Plus, ShoppingBag, Trash2, TriangleAlertIcon, X } from "lucide-react";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { jsx, jsxs } from "react/jsx-runtime";
+import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { Toaster as Toaster$1, toast } from "sonner";
 import { AnimatePresence, motion } from "motion/react";
 import { Tooltip } from "radix-ui";
@@ -72,7 +72,7 @@ var applyUrlDefaults = (existing) => {
 // resources/js/routes/index.ts
 /**
 * @see \App\Http\Controllers\HomePageIndexController::__invoke
-* @see app/Http/Controllers/HomePageIndexController.php:13
+* @see app/Http/Controllers/HomePageIndexController.php:17
 * @route '/'
 */
 var home = (options) => ({
@@ -85,7 +85,7 @@ home.definition = {
 };
 /**
 * @see \App\Http\Controllers\HomePageIndexController::__invoke
-* @see app/Http/Controllers/HomePageIndexController.php:13
+* @see app/Http/Controllers/HomePageIndexController.php:17
 * @route '/'
 */
 home.url = (options) => {
@@ -93,7 +93,7 @@ home.url = (options) => {
 };
 /**
 * @see \App\Http\Controllers\HomePageIndexController::__invoke
-* @see app/Http/Controllers/HomePageIndexController.php:13
+* @see app/Http/Controllers/HomePageIndexController.php:17
 * @route '/'
 */
 home.get = (options) => ({
@@ -102,7 +102,7 @@ home.get = (options) => ({
 });
 /**
 * @see \App\Http\Controllers\HomePageIndexController::__invoke
-* @see app/Http/Controllers/HomePageIndexController.php:13
+* @see app/Http/Controllers/HomePageIndexController.php:17
 * @route '/'
 */
 home.head = (options) => ({
@@ -228,7 +228,7 @@ availabilityList.head = (options) => ({
 });
 /**
 * @see \App\Http\Controllers\TestimonialsPageIndexController::__invoke
-* @see app/Http/Controllers/TestimonialsPageIndexController.php:13
+* @see app/Http/Controllers/TestimonialsPageIndexController.php:14
 * @route '/testimonials'
 */
 var testimonials = (options) => ({
@@ -241,7 +241,7 @@ testimonials.definition = {
 };
 /**
 * @see \App\Http\Controllers\TestimonialsPageIndexController::__invoke
-* @see app/Http/Controllers/TestimonialsPageIndexController.php:13
+* @see app/Http/Controllers/TestimonialsPageIndexController.php:14
 * @route '/testimonials'
 */
 testimonials.url = (options) => {
@@ -249,7 +249,7 @@ testimonials.url = (options) => {
 };
 /**
 * @see \App\Http\Controllers\TestimonialsPageIndexController::__invoke
-* @see app/Http/Controllers/TestimonialsPageIndexController.php:13
+* @see app/Http/Controllers/TestimonialsPageIndexController.php:14
 * @route '/testimonials'
 */
 testimonials.get = (options) => ({
@@ -258,7 +258,7 @@ testimonials.get = (options) => ({
 });
 /**
 * @see \App\Http\Controllers\TestimonialsPageIndexController::__invoke
-* @see app/Http/Controllers/TestimonialsPageIndexController.php:13
+* @see app/Http/Controllers/TestimonialsPageIndexController.php:14
 * @route '/testimonials'
 */
 testimonials.head = (options) => ({
@@ -479,7 +479,7 @@ function useQuoteBasket() {
 	return ctx;
 }
 // resources/images/prime-trees-western-cape-town-174.png
-var prime_trees_western_cape_town_174_default = "/build/assets/prime-trees-western-cape-town-174-DeZfpiGi.png";
+var prime_trees_western_cape_town_174_default = "/build/assets/prime-trees-western-cape-town-174-Cf1Sj_s5.png";
 // resources/js/layouts/app/app-navigation.tsx
 var navLinks = [
 	{
@@ -550,22 +550,41 @@ function AppNavigation() {
 					className: "hidden md:flex items-center gap-3",
 					children: [/* @__PURE__ */ jsxs("a", {
 						href: "tel:0213005883",
-						className: "hidden xl:inline-flex items-center gap-1.5 text-sm font-medium text-nat-green hover:text-nat-green-deep px-2 py-2 nat-tabular",
-						children: [/* @__PURE__ */ jsx(Phone, {
-							className: "size-4",
-							"aria-hidden": "true"
-						}), /* @__PURE__ */ jsx("span", { children: "021 300 5883" })]
+						className: "hidden xl:inline-flex items-center gap-2.5 min-h-[44px] px-2 py-1 rounded-md transition-colors hover:bg-nat-green-soft/50 focus-visible:outline-3 focus-visible:outline-nat-accent focus-visible:outline-offset-3",
+						children: [/* @__PURE__ */ jsx("span", {
+							className: "inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-nat-green-soft text-nat-green",
+							children: /* @__PURE__ */ jsx(Phone, {
+								className: "size-4",
+								"aria-hidden": "true"
+							})
+						}), /* @__PURE__ */ jsxs("span", {
+							className: "flex flex-col leading-[1.15]",
+							children: [/* @__PURE__ */ jsx("span", {
+								className: "text-[10px] font-semibold tracking-[0.08em] uppercase text-nat-muted",
+								children: "Sales Desk"
+							}), /* @__PURE__ */ jsx("span", {
+								className: "text-sm font-semibold text-nat-dark nat-tabular",
+								children: "021 300 5883"
+							})]
+						})]
 					}), /* @__PURE__ */ jsxs("button", {
 						type: "button",
 						onClick: openQuoteDrawer,
-						className: "nat-btn nat-btn--primary relative",
-						children: [items.length > 0 && /* @__PURE__ */ jsxs("span", {
-							className: "inline-flex items-center gap-1 rounded-sm bg-nat-accent px-1.5 py-0.5 text-xs font-semibold text-white nat-tabular",
-							children: [/* @__PURE__ */ jsx(ShoppingBag, {
-								className: "size-3",
+						className: "inline-flex items-center gap-2.5 min-h-[44px] px-5 rounded-sm bg-nat-green text-nat-on-dark text-[15px] font-semibold leading-none cursor-pointer transition-colors hover:bg-nat-green-deep focus-visible:outline-3 focus-visible:outline-nat-accent focus-visible:outline-offset-3",
+						children: [
+							/* @__PURE__ */ jsx(ShoppingBag, {
+								className: "size-4",
 								"aria-hidden": "true"
-							}), items.length]
-						}), /* @__PURE__ */ jsx("span", { children: "Request a quote" })]
+							}),
+							/* @__PURE__ */ jsx("span", { children: "Request a quote" }),
+							items.length > 0 && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
+								className: "w-px h-4 bg-nat-on-dark/30",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ jsx("span", {
+								className: "text-[13px] text-nat-accent-soft nat-tabular",
+								children: items.length
+							})] })
+						]
 					})]
 				}),
 				/* @__PURE__ */ jsxs("div", {
@@ -615,6 +634,67 @@ function AppNavigation() {
 		})]
 	});
 }
+// resources/js/data/nursery-profile.ts
+var NURSERY_CONTACT = {
+	farmName: "Mistico Equestrian Centre",
+	street: "R312, Suid-Agter-Paarl Rd",
+	cityPostal: "Paarl, 7630, Western Cape",
+	fullAddress: "Mistico Equestrian Centre, R312, Suid-Agter-Paarl Rd, Paarl, 7630",
+	phoneDisplay: "021 300 5883",
+	phoneHref: "tel:0213005883",
+	email: "bruce@primetrees.co.za",
+	emailHref: "mailto:bruce@primetrees.co.za",
+	weekdayHours: "Monday to Friday: 08:00 – 17:00",
+	weekendHours: "Saturday & Sunday: Closed"
+};
+var BUYER_ROLES = [
+	"Landscape Architect",
+	"Landscape Contractor",
+	"Property Developer",
+	"Municipality",
+	"School / Institution",
+	"General Public (2000L Mature)"
+];
+var SECTORS_SUPPLIED = [
+	"Landscape Architects",
+	"Landscape Contractors",
+	"Property Developers",
+	"Municipalities",
+	"Schools & Campuses",
+	"Private Estates (2000L Mature)"
+];
+var NURSERY_STATS = [
+	{
+		value: "2014",
+		label: "Established in Paarl",
+		iconSrc: "/images/nursery/stat-watercolor-established.jpg",
+		iconAlt: "Watercolor illustration of Paarl Mountain and a mature tree"
+	},
+	{
+		value: "20+ ha",
+		label: "Mistico Farm nursery",
+		iconSrc: "/images/nursery/stat-watercolor-nursery.jpg",
+		iconAlt: "Watercolor illustration of rolling nursery tree rows"
+	},
+	{
+		value: "80,000+",
+		label: "Mature trees in stock",
+		iconSrc: "/images/nursery/stat-watercolor-stock.jpg",
+		iconAlt: "Watercolor illustration of three mature canopy trees"
+	},
+	{
+		value: "100L-2000L",
+		label: "Container sizes",
+		iconSrc: "/images/nursery/botanical-watercolor-sapling.jpg",
+		iconAlt: "Watercolor illustration of a specimen tree in a nursery container"
+	},
+	{
+		value: "25+ yrs",
+		label: "Horticultural expertise",
+		iconSrc: "/images/nursery/pillar-watercolor-uniformity.jpg",
+		iconAlt: "Watercolor illustration of a botanical heritage wreath seal"
+	}
+];
 // resources/js/layouts/app/app-footer.tsx
 function AppFooter() {
 	const { openQuoteDrawer } = useQuoteBasket();
@@ -628,13 +708,20 @@ function AppFooter() {
 					/* @__PURE__ */ jsxs("div", {
 						className: "md:col-span-4 space-y-4",
 						children: [
-							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
-								className: "font-serif-display text-2xl font-semibold text-nat-on-dark",
-								children: "Prime Trees"
-							}), /* @__PURE__ */ jsx("p", {
-								className: "mt-1 text-xs uppercase tracking-[0.12em] text-nat-on-dark-muted",
-								children: "Wholesale Nursery · Est. 2014"
-							})] }),
+							/* @__PURE__ */ jsxs("div", { children: [
+								/* @__PURE__ */ jsx("span", {
+									className: "font-serif-display text-2xl font-semibold text-nat-on-dark",
+									children: "Prime Trees"
+								}),
+								/* @__PURE__ */ jsx("p", {
+									className: "font-serif-display italic text-sm text-nat-on-dark-muted mt-1",
+									children: "Grown in the Winelands · 100L – 2000L"
+								}),
+								/* @__PURE__ */ jsx("div", {
+									className: "mt-2.5 h-0.5 w-12 bg-nat-accent",
+									"aria-hidden": "true"
+								})
+							] }),
 							/* @__PURE__ */ jsx("p", {
 								className: "text-sm text-nat-on-dark/80 leading-relaxed max-w-sm",
 								children: "Producing and supplying uniform shade, ornamental, indigenous, and exotic trees from 100L to 2000L for landscape architects, contractors, developers, municipalities, and the public."
@@ -647,7 +734,7 @@ function AppFooter() {
 									className: "h-10 w-auto opacity-90 brightness-110",
 									loading: "lazy"
 								}), /* @__PURE__ */ jsx("span", {
-									className: "text-xs text-nat-on-dark/70",
+									className: "text-xs text-nat-on-dark/75",
 									children: "Member of the South African Landscaping Institute"
 								})]
 							})
@@ -663,11 +750,11 @@ function AppFooter() {
 							/* @__PURE__ */ jsxs("address", {
 								className: "not-italic text-nat-on-dark/85 leading-relaxed",
 								children: [
-									"Mistico Equestrian Centre",
+									NURSERY_CONTACT.farmName,
 									/* @__PURE__ */ jsx("br", {}),
-									"R312, Suid-Agter-Paarl Rd",
+									NURSERY_CONTACT.street,
 									/* @__PURE__ */ jsx("br", {}),
-									"Paarl, 7630, Western Cape"
+									NURSERY_CONTACT.cityPostal
 								]
 							}),
 							/* @__PURE__ */ jsxs("div", {
@@ -676,23 +763,23 @@ function AppFooter() {
 									"Phone:",
 									" ",
 									/* @__PURE__ */ jsx("a", {
-										href: "tel:0213005883",
+										href: NURSERY_CONTACT.phoneHref,
 										className: "font-semibold text-nat-on-dark hover:underline",
-										children: "021 300 5883"
+										children: NURSERY_CONTACT.phoneDisplay
 									})
 								] }), /* @__PURE__ */ jsxs("p", { children: [
 									"Email:",
 									" ",
 									/* @__PURE__ */ jsx("a", {
-										href: "mailto:bruce@primetrees.co.za",
+										href: NURSERY_CONTACT.emailHref,
 										className: "hover:underline",
-										children: "bruce@primetrees.co.za"
+										children: NURSERY_CONTACT.email
 									})
 								] })]
 							}),
 							/* @__PURE__ */ jsxs("div", {
-								className: "pt-1 text-xs text-nat-on-dark/70 space-y-0.5",
-								children: [/* @__PURE__ */ jsx("p", { children: "Monday to Friday: 08:00 – 17:00" }), /* @__PURE__ */ jsx("p", { children: "Saturday & Sunday: Closed" })]
+								className: "pt-1 text-xs text-nat-on-dark/75 space-y-0.5 nat-tabular",
+								children: [/* @__PURE__ */ jsx("p", { children: NURSERY_CONTACT.weekdayHours }), /* @__PURE__ */ jsx("p", { children: NURSERY_CONTACT.weekendHours })]
 							})
 						]
 					}),
@@ -761,41 +848,57 @@ function AppFooter() {
 					})
 				]
 			}), /* @__PURE__ */ jsxs("div", {
-				className: "pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-nat-on-dark/65",
+				className: "pt-6 flex flex-col gap-4 text-xs text-nat-on-dark/75",
 				children: [/* @__PURE__ */ jsxs("div", {
-					className: "flex flex-wrap items-center gap-x-4 gap-y-1",
-					children: [/* @__PURE__ */ jsxs("span", { children: [
-						"© ",
-						(/* @__PURE__ */ new Date()).getFullYear(),
-						" Prime Trees. All Rights Reserved."
-					] }), /* @__PURE__ */ jsx(Link, {
-						href: privacyPolicy.url(),
-						className: "hover:text-nat-on-dark underline-offset-2 hover:underline",
-						children: "Privacy Policy"
+					className: "flex flex-col sm:flex-row items-center justify-between gap-4",
+					children: [/* @__PURE__ */ jsxs("div", {
+						className: "flex flex-wrap items-center gap-x-4 gap-y-1",
+						children: [/* @__PURE__ */ jsxs("span", { children: [
+							"© ",
+							(/* @__PURE__ */ new Date()).getFullYear(),
+							" Prime Trees. All Rights Reserved."
+						] }), /* @__PURE__ */ jsx(Link, {
+							href: privacyPolicy.url(),
+							className: "hover:text-nat-on-dark underline-offset-4 hover:underline",
+							children: "Privacy Policy"
+						})]
+					}), /* @__PURE__ */ jsxs("div", {
+						className: "flex items-center gap-6",
+						children: [
+							/* @__PURE__ */ jsx("a", {
+								href: "https://www.facebook.com/primetrees/",
+								target: "_blank",
+								rel: "noopener noreferrer",
+								className: "hover:text-nat-on-dark transition-colors",
+								children: "Facebook"
+							}),
+							/* @__PURE__ */ jsx("a", {
+								href: "https://www.instagram.com/primetrees/",
+								target: "_blank",
+								rel: "noopener noreferrer",
+								className: "hover:text-nat-on-dark transition-colors",
+								children: "Instagram"
+							}),
+							/* @__PURE__ */ jsx("a", {
+								href: "https://www.youtube.com/channel/UC7mM3h6d8v6W2k9M3h6d8v6",
+								target: "_blank",
+								rel: "noopener noreferrer",
+								className: "hover:text-nat-on-dark transition-colors",
+								children: "YouTube"
+							})
+						]
 					})]
 				}), /* @__PURE__ */ jsxs("div", {
-					className: "flex items-center gap-6",
+					className: "pt-3.5 border-t border-white/10 text-nat-on-dark/70",
 					children: [
+						"Designed and developed by",
+						" ",
 						/* @__PURE__ */ jsx("a", {
-							href: "https://www.facebook.com/primetrees/",
+							href: "https://designbycode.co.za",
 							target: "_blank",
 							rel: "noopener noreferrer",
-							className: "hover:text-nat-on-dark transition-colors",
-							children: "Facebook"
-						}),
-						/* @__PURE__ */ jsx("a", {
-							href: "https://www.instagram.com/primetrees/",
-							target: "_blank",
-							rel: "noopener noreferrer",
-							className: "hover:text-nat-on-dark transition-colors",
-							children: "Instagram"
-						}),
-						/* @__PURE__ */ jsx("a", {
-							href: "https://www.youtube.com/channel/UC7mM3h6d8v6W2k9M3h6d8v6",
-							target: "_blank",
-							rel: "noopener noreferrer",
-							className: "hover:text-nat-on-dark transition-colors",
-							children: "YouTube"
+							className: "font-medium text-nat-on-dark/90 hover:underline underline-offset-4",
+							children: "designbycode"
 						})
 					]
 				})]
@@ -878,14 +981,6 @@ function AppNotificationBar() {
 	});
 }
 // resources/js/components/app/quote-drawer.tsx
-var BUYER_ROLES = [
-	"Landscape Architect",
-	"Landscape Contractor",
-	"Property Developer",
-	"Municipality",
-	"School / Institution",
-	"General Public (2000L Mature)"
-];
 function QuoteDrawer() {
 	const { items, isOpen, closeQuoteDrawer, updateQuantity, removeItem, clearBasket } = useQuoteBasket();
 	const [name, setName] = useState("");
@@ -1277,7 +1372,7 @@ var Toaster = ({ ...props }) => {
 	});
 };
 // resources/js/layouts/app-layout.tsx
-var MapSection = React.lazy(() => import("./assets/map-section-CDZsVMTS.js"));
+var MapSection = React.lazy(() => import("./assets/map-section-Bnc3jKhF.js"));
 function AppLayout({ children, title }) {
 	const [isMounted, setIsMounted] = useState(false);
 	const { component } = usePage();
@@ -1331,15 +1426,15 @@ createServer((page) => createInertiaApp({
 	render: renderToString,
 	title: (title) => title ? `${title} - ${appName}` : appName,
 	resolve: (name) => resolvePageComponent(`./pages/${name}.tsx`, /* #__PURE__ */ Object.assign({
-		"./pages/about.tsx": () => import("./assets/about-DV0WDBx4.js"),
-		"./pages/availability-list.tsx": () => import("./assets/availability-list-DZ1Buoj5.js"),
-		"./pages/error.tsx": () => import("./assets/error-luEZaRSM.js"),
-		"./pages/home.tsx": () => import("./assets/home-D-sRH72v.js"),
-		"./pages/privacy-policy.tsx": () => import("./assets/privacy-policy-DZrXNTil.js"),
-		"./pages/testimonials.tsx": () => import("./assets/testimonials-DHbKpi5d.js"),
-		"./pages/trees/index.tsx": () => import("./assets/trees-CXwVz-aF.js"),
-		"./pages/trees/show.tsx": () => import("./assets/show-CpGRQsTJ.js"),
-		"./pages/visit.tsx": () => import("./assets/visit-Qnd9OOQ9.js")
+		"./pages/about.tsx": () => import("./assets/about-x3h8YUUd.js"),
+		"./pages/availability-list.tsx": () => import("./assets/availability-list-BzuM-xLR.js"),
+		"./pages/error.tsx": () => import("./assets/error-Dy4iITJb.js"),
+		"./pages/home.tsx": () => import("./assets/home--Nm70yjA.js"),
+		"./pages/privacy-policy.tsx": () => import("./assets/privacy-policy-Dy23Wv_9.js"),
+		"./pages/testimonials.tsx": () => import("./assets/testimonials-uzwlXaP5.js"),
+		"./pages/trees/index.tsx": () => import("./assets/trees-Bw9U5r-O.js"),
+		"./pages/trees/show.tsx": () => import("./assets/show-BefufaxI.js"),
+		"./pages/visit.tsx": () => import("./assets/visit-CXV60vMP.js")
 	})),
 	setup: ({ App, props }) => /* @__PURE__ */ jsx(App, { ...props }),
 	layout: (name) => {
@@ -1356,4 +1451,4 @@ createServer((page) => createInertiaApp({
 		});
 	}
 }));
-export { availabilityList as a, trees as c, queryParams as d, about as i, visit as l, Wrapper as n, home as o, cn as r, testimonials as s, useQuoteBasket as t, applyUrlDefaults as u };
+export { useQuoteBasket as a, about as c, testimonials as d, trees as f, queryParams as h, SECTORS_SUPPLIED as i, availabilityList as l, applyUrlDefaults as m, NURSERY_CONTACT as n, Wrapper as o, visit as p, NURSERY_STATS as r, cn as s, BUYER_ROLES as t, home as u };

@@ -1,9 +1,12 @@
 import Wrapper from "@/components/app/wrapper";
 import { PageHeader } from "@/components/app/page-header";
+import { FixedBotanicalBg } from "@/components/app/fixed-botanical-bg";
 
 export default function PrivacyPolicyPage() {
     return (
-        <Wrapper className="py-10 md:py-14 max-w-4xl">
+        <section className="relative overflow-hidden bg-nat-bg">
+            <FixedBotanicalBg variant="light" />
+            <Wrapper className="relative z-10 py-10 md:py-14 max-w-4xl">
             <PageHeader
                 badgeText="Legal & Data Protection"
                 title="Privacy policy"
@@ -75,6 +78,7 @@ export default function PrivacyPolicyPage() {
                     </p>
                 </section>
             </div>
-        </Wrapper>
+            </Wrapper>
+        </section>
     );
 }

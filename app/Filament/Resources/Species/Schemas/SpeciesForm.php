@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Species\Schemas;
 
+use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Set;
@@ -25,6 +26,16 @@ class SpeciesForm
                         TextInput::make('slug')
                             ->required()
                             ->unique(ignoreRecord: true),
+                    ]),
+
+                Section::make('Species Imagery')
+                    ->description('Representative photograph displayed for this species on the storefront.')
+                    ->schema([
+                        SpatieMediaLibraryFileUpload::make('images')
+                            ->collection('images')
+                            ->image()
+                            ->panelLayout('grid')
+                            ->columnSpanFull(),
                     ]),
             ])->columns(1);
     }

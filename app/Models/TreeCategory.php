@@ -74,17 +74,20 @@ class TreeCategory extends Model implements HasMedia
     public function registerMediaConversions(?Media $media = null): void
     {
         $this->addMediaConversion('thumb')
-            ->fit(Fit::Crop, 320, 180)
+            ->fit(Fit::Fill, 320, 320)
+            ->background('ffffff')
             ->format('webp')
             ->quality(80);
 
         $this->addMediaConversion('card')
-            ->fit(Fit::Crop, 640, 360)
+            ->fit(Fit::Fill, 640, 640)
+            ->background('ffffff')
             ->format('webp')
-            ->quality(80);
+            ->quality(85);
 
         $this->addMediaConversion('large')
-            ->fit(Fit::Crop, 1280, 720)
+            ->fit(Fit::Fill, 1024, 1024)
+            ->background('ffffff')
             ->format('webp')
             ->quality(85);
     }

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\TestimonialsPageIndexController::__invoke
- * @see app/Http/Controllers/TestimonialsPageIndexController.php:13
+ * @see app/Http/Controllers/TestimonialsPageIndexController.php:14
  * @route '/testimonials'
  */
 const TestimonialsPageIndexController = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ TestimonialsPageIndexController.definition = {
 
 /**
 * @see \App\Http\Controllers\TestimonialsPageIndexController::__invoke
- * @see app/Http/Controllers/TestimonialsPageIndexController.php:13
+ * @see app/Http/Controllers/TestimonialsPageIndexController.php:14
  * @route '/testimonials'
  */
 TestimonialsPageIndexController.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ TestimonialsPageIndexController.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\TestimonialsPageIndexController::__invoke
- * @see app/Http/Controllers/TestimonialsPageIndexController.php:13
+ * @see app/Http/Controllers/TestimonialsPageIndexController.php:14
  * @route '/testimonials'
  */
 TestimonialsPageIndexController.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ TestimonialsPageIndexController.get = (options?: RouteQueryOptions): RouteDefini
 })
 /**
 * @see \App\Http\Controllers\TestimonialsPageIndexController::__invoke
- * @see app/Http/Controllers/TestimonialsPageIndexController.php:13
+ * @see app/Http/Controllers/TestimonialsPageIndexController.php:14
  * @route '/testimonials'
  */
 TestimonialsPageIndexController.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
