@@ -22,7 +22,24 @@ class TreeStockResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCube;
+
+    public static function getNavigationBadge(): ?string
+    {
+        $lowOrUnavailable = static::getModel()::query()
+            ->where(function ($query): void {
+                $query->where('is_available', false)
+                    ->orWhere('quantity', '<=', 10);
+            })
+            ->count();
+
+        return $lowOrUnavailable > 0 ? (string) $lowOrUnavailable : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'warning';
+    }
 
     public static function form(Schema $schema): Schema
     {

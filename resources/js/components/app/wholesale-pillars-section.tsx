@@ -31,7 +31,7 @@ const PILLARS: WholesalePillar[] = [
 
 export function WholesalePillarsSection() {
     return (
-        <section className="relative overflow-hidden bg-nat-surface border-y border-nat-line py-16 md:py-20">
+        <section className="relative overflow-hidden bg-nat-surface nat-burned-section border-y border-nat-line py-16 md:py-20">
             <FixedBotanicalBg variant="light" />
             <Wrapper className="relative z-10">
                 <div className="max-w-2xl mb-10">
@@ -44,7 +44,7 @@ export function WholesalePillarsSection() {
                     {PILLARS.map((pillar) => (
                         <article
                             key={pillar.title}
-                            className="flex flex-col rounded-lg border border-nat-line border-t-[3px] border-t-nat-accent bg-nat-bg p-7"
+                            className="flex flex-col rounded-lg border border-nat-line border-t-[3px] border-t-nat-accent bg-nat-bg nat-burned-card p-7"
                         >
                             <img
                                 src={pillar.iconSrc}

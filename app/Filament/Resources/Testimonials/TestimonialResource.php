@@ -18,11 +18,18 @@ class TestimonialResource extends Resource
 {
     protected static ?string $model = Testimonial::class;
 
+    protected static \UnitEnum|string|null $navigationGroup = 'Content';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleBottomCenterText;
 
     protected static ?string $recordTitleAttribute = 'company';
 
     protected static ?int $navigationSort = 1;
+
+    public static function getNavigationBadge(): ?string
+    {
+        return (string) static::getModel()::query()->where('is_active', true)->count();
+    }
 
     public static function form(Schema $schema): Schema
     {

@@ -12,11 +12,11 @@ test('trees index page renders successfully and displays categories', function (
     ]);
 
     $tree = Tree::create([
-        'tree_category_id' => $category->id,
         'common_name' => 'American Elm',
         'slug' => 'american-elm',
         'is_active' => true,
     ]);
+    $tree->categories()->attach($category->id);
 
     $response = $this->get(route('trees'));
 
@@ -29,19 +29,24 @@ test('trees index page renders successfully and displays categories', function (
     );
 });
 
-test('tree show page renders successfully for an active tree', function () {
-    $category = TreeCategory::create([
+test('tree show page renders successfully for an active tree with multiple categories', function () {
+    $deciduous = TreeCategory::create([
         'name' => 'Deciduous',
         'slug' => 'deciduous',
         'is_active' => true,
     ]);
+    $flowering = TreeCategory::create([
+        'name' => 'Flowering',
+        'slug' => 'flowering',
+        'is_active' => true,
+    ]);
 
     $tree = Tree::create([
-        'tree_category_id' => $category->id,
         'common_name' => 'American Elm',
         'slug' => 'american-elm',
         'is_active' => true,
     ]);
+    $tree->categories()->attach([$deciduous->id, $flowering->id]);
 
     $response = $this->get(route('trees.show', ['tree' => $tree->slug]));
 
@@ -50,6 +55,7 @@ test('tree show page renders successfully for an active tree', function () {
         ->component('trees/show')
         ->where('tree.common_name', 'American Elm')
         ->where('tree.slug', 'american-elm')
+        ->has('tree.categories', 2)
     );
 });
 
@@ -61,11 +67,11 @@ test('tree show page returns 404 for an inactive tree', function () {
     ]);
 
     $tree = Tree::create([
-        'tree_category_id' => $category->id,
         'common_name' => 'American Elm',
         'slug' => 'american-elm',
         'is_active' => false,
     ]);
+    $tree->categories()->attach($category->id);
 
     $response = $this->get(route('trees.show', ['tree' => $tree->slug]));
 

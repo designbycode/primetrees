@@ -23,8 +23,6 @@ export default function TreesPage({ treeCategories = [] }: TreesProps) {
         number | "all"
     >("all");
     const [searchQuery, setSearchQuery] = useState("");
-    const [isIndigenousFilter, setIsIndigenousFilter] = useState(false);
-    const [isEvergreenFilter, setIsEvergreenFilter] = useState(false);
 
     useEffect(() => {
         if (typeof window === "undefined" || treeCategories.length === 0) {
@@ -68,25 +66,13 @@ export default function TreesPage({ treeCategories = [] }: TreesProps) {
         }
 
         return sourceTrees.filter((tree) => {
-            if (isIndigenousFilter && !tree.is_indigenous) {
-                return false;
-            }
-            if (isEvergreenFilter && !tree.is_evergreen) {
-                return false;
-            }
             return matchesTreeSearch(searchQuery, {
                 commonName: tree.common_name,
                 botanicalName: tree.botanical_name,
                 speciesName: tree.species?.name,
             });
         });
-    }, [
-        treeCategories,
-        selectedCategoryId,
-        searchQuery,
-        isIndigenousFilter,
-        isEvergreenFilter,
-    ]);
+    }, [treeCategories, selectedCategoryId, searchQuery]);
 
     const handleAddToQuote = (tree: Tree) => {
         const availableStock = (tree.stock || []).filter(
@@ -108,8 +94,6 @@ export default function TreesPage({ treeCategories = [] }: TreesProps) {
 
     const handleResetFilters = () => {
         setSearchQuery("");
-        setIsIndigenousFilter(false);
-        setIsEvergreenFilter(false);
         setSelectedCategoryId("all");
     };
 
@@ -144,14 +128,6 @@ export default function TreesPage({ treeCategories = [] }: TreesProps) {
                     onSelectCategory={setSelectedCategoryId}
                     searchQuery={searchQuery}
                     onSearchChange={setSearchQuery}
-                    isIndigenousFilter={isIndigenousFilter}
-                    onToggleIndigenous={() =>
-                        setIsIndigenousFilter(!isIndigenousFilter)
-                    }
-                    isEvergreenFilter={isEvergreenFilter}
-                    onToggleEvergreen={() =>
-                        setIsEvergreenFilter(!isEvergreenFilter)
-                    }
                     resultCount={filteredTrees.length}
                     activeCategoryDescription={activeCategory?.description}
                 />

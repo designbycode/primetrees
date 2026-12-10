@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { toast } from "sonner";
-import { NURSERY_CONTACT } from "@/data/nursery-profile";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 
 interface TreeDirectEnquiryCardProps {
     commonName: string;
@@ -13,6 +13,7 @@ export function TreeDirectEnquiryCard({
     botanicalName,
     initialSize,
 }: TreeDirectEnquiryCardProps) {
+    const settings = useSiteSettings();
     const [enquirySize, setEnquirySize] = useState(initialSize);
     const [enquiryQuantity, setEnquiryQuantity] = useState(1);
     const [enquiryName, setEnquiryName] = useState("");
@@ -161,8 +162,7 @@ export function TreeDirectEnquiryCard({
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                     <span className="text-xs text-nat-muted">
-                        Response within 1 business day ·{" "}
-                        {NURSERY_CONTACT.phoneDisplay}
+                        Response within 1 business day · {settings.phone}
                     </span>
                     <button
                         type="submit"

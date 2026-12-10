@@ -17,7 +17,7 @@ class TreesShowController extends Controller
             abort(404);
         }
 
-        $tree->load(['media', 'stock', 'species', 'category']);
+        $tree->load(['media', 'stock', 'species', 'categories']);
 
         return Inertia::render('trees/show', [
             'tree' => $tree,

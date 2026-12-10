@@ -31,12 +31,21 @@ const ERROR_COPY: Record<number, { title: string; description: string }> = {
     },
 };
 
+import { useSiteSettings } from "@/hooks/use-site-settings";
+
 export default function ErrorPage({ status }: ErrorPageProps) {
-    const info = ERROR_COPY[status] || {
-        title: "Unexpected error",
-        description:
-            "An unexpected error occurred. Return to the homepage or browse our availability list.",
-    };
+    const settings = useSiteSettings();
+    const info =
+        status === 500
+            ? {
+                  title: "Something went wrong",
+                  description: `We encountered an unexpected server issue. Please try again or call our sales desk on ${settings.phone}.`,
+              }
+            : ERROR_COPY[status] || {
+                  title: "Unexpected error",
+                  description:
+                      "An unexpected error occurred. Return to the homepage or browse our availability list.",
+              };
 
     return (
         <div className="relative overflow-hidden min-h-screen bg-nat-bg text-nat-ink flex items-center">

@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -92,8 +92,8 @@ class TreeCategory extends Model implements HasMedia
             ->quality(85);
     }
 
-    public function trees(): HasMany
+    public function trees(): BelongsToMany
     {
-        return $this->hasMany(Tree::class);
+        return $this->belongsToMany(Tree::class, 'tree_tree_category')->withTimestamps();
     }
 }

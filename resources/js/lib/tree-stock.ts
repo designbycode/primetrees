@@ -50,12 +50,12 @@ export interface Tree {
     image_urls: TreeImageUrls[];
     stock: TreeStock[];
     species?: Species;
-    category?: {
+    categories?: Array<{
         id: number;
         name: string;
         slug: string;
         description: string | null;
-    };
+    }>;
 }
 
 export interface TreeCategory {

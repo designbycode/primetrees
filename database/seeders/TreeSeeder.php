@@ -459,6 +459,30 @@ class TreeSeeder extends Seeder
 
         $treeSlugs = [];
 
+        $categoriesBySlug = TreeCategory::query()->pluck('id', 'slug');
+        $floweringKeywords = [
+            'aloe',
+            'bauhinia',
+            'bougainvillea',
+            'brachychiton',
+            'calodendrum',
+            'cassia',
+            'dais',
+            'delonix',
+            'erythrina',
+            'jacaranda',
+            'lagerstroemia',
+            'magnolia',
+            'nuxia',
+            'plumeria',
+            'schotia',
+            'spathodea',
+            'strelitzia',
+            'tabebuia',
+            'tecoma',
+            'virgilia',
+        ];
+
         foreach ($trees as $treeData) {
             $category = TreeCategory::where('slug', $treeData['category_slug'])->first();
             $species = Species::where('slug', $treeData['species_slug'])->first();
@@ -473,7 +497,6 @@ class TreeSeeder extends Seeder
             $tree = Tree::updateOrCreate(
                 ['slug' => $slug],
                 [
-                    'tree_category_id' => $category->id,
                     'species_id' => $species?->id,
                     'common_name' => $treeData['common_name'],
                     'botanical_name' => $treeData['botanical_name'],
@@ -483,6 +506,29 @@ class TreeSeeder extends Seeder
                     'is_active' => true,
                 ]
             );
+
+            $categorySlugs = [
+                $treeData['category_slug'],
+                $treeData['is_indigenous'] ? 'indigenous-trees' : 'exotic-trees',
+                $treeData['is_evergreen'] ? 'evergreen-trees' : 'deciduous-trees',
+            ];
+
+            $searchableName = strtolower($treeData['common_name'].' '.$treeData['botanical_name']);
+            foreach ($floweringKeywords as $keyword) {
+                if (str_contains($searchableName, $keyword)) {
+                    $categorySlugs[] = 'flowering-trees';
+                    break;
+                }
+            }
+
+            $categoryIds = collect($categorySlugs)
+                ->unique()
+                ->map(fn (string $catSlug): ?int => $categoriesBySlug->get($catSlug))
+                ->filter()
+                ->values()
+                ->all();
+
+            $tree->categories()->sync($categoryIds);
 
             $sizes = array_keys($treeData['stock']);
 

@@ -6,13 +6,14 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
-#[Fillable(['tree_category_id', 'species_id', 'common_name', 'botanical_name', 'slug', 'short_description', 'description', 'mature_height', 'mature_width', 'growth_rate', 'water_requirement', 'frost_tolerance', 'drought_tolerance', 'flower_colour', 'flowering_season', 'is_evergreen', 'is_indigenous', 'is_featured', 'is_active', 'meta_title', 'meta_description'])]
+#[Fillable(['species_id', 'common_name', 'botanical_name', 'slug', 'short_description', 'description', 'mature_height', 'mature_width', 'growth_rate', 'water_requirement', 'frost_tolerance', 'drought_tolerance', 'flower_colour', 'flowering_season', 'is_evergreen', 'is_indigenous', 'is_featured', 'is_active', 'meta_title', 'meta_description'])]
 class Tree extends Model implements HasMedia
 {
     use HasFactory;
@@ -76,9 +77,9 @@ class Tree extends Model implements HasMedia
             ->quality(85);
     }
 
-    public function category(): BelongsTo
+    public function categories(): BelongsToMany
     {
-        return $this->belongsTo(TreeCategory::class, 'tree_category_id');
+        return $this->belongsToMany(TreeCategory::class, 'tree_tree_category')->withTimestamps();
     }
 
     public function stock(): HasMany

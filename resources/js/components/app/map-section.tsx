@@ -3,7 +3,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Clock, MapPin, Navigation, Phone } from "lucide-react";
 import Wrapper from "@/components/app/wrapper";
-import { NURSERY_CONTACT } from "@/data/nursery-profile";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 
 const customIcon = L.divIcon({
     html: `
@@ -20,7 +20,8 @@ const customIcon = L.divIcon({
 });
 
 export default function MapSection() {
-    const position: [number, number] = [-33.7599571, 18.8092257];
+    const settings = useSiteSettings();
+    const position = settings.mapPosition;
 
     return (
         <section className="relative w-full overflow-hidden border-t border-nat-line bg-nat-surface-alt py-16 print:hidden">
@@ -39,7 +40,7 @@ export default function MapSection() {
             {/*/>*/}
             <Wrapper className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                 {/* Information Card */}
-                <div className="lg:col-span-5 flex flex-col justify-between p-7 md:p-8 bg-nat-surface border border-nat-line rounded-md shadow-[0_6px_24px_rgba(20,37,28,0.06)]">
+                <div className="lg:col-span-5 flex flex-col justify-between p-7 md:p-8 bg-nat-surface nat-burned-card border border-nat-line rounded-md">
                     <div className="space-y-6">
                         <div className="flex items-start justify-between gap-4">
                             <div>
@@ -76,7 +77,7 @@ export default function MapSection() {
                                         Address
                                     </span>
                                     <span className="text-sm font-medium text-nat-ink">
-                                        {NURSERY_CONTACT.fullAddress}
+                                        {settings.fullAddress}
                                     </span>
                                 </div>
                             </div>
@@ -92,10 +93,10 @@ export default function MapSection() {
                                         Opening Hours
                                     </span>
                                     <span className="text-sm font-medium text-nat-ink nat-tabular">
-                                        {NURSERY_CONTACT.weekdayHours}
+                                        {settings.weekday_hours}
                                     </span>
                                     <span className="block text-xs text-nat-muted">
-                                        {NURSERY_CONTACT.weekendHours}
+                                        {settings.weekend_hours}
                                     </span>
                                 </div>
                             </div>
@@ -111,10 +112,10 @@ export default function MapSection() {
                                         Sales Desk
                                     </span>
                                     <a
-                                        href={NURSERY_CONTACT.phoneHref}
+                                        href={settings.phoneHref}
                                         className="text-sm font-semibold text-nat-green hover:underline nat-tabular"
                                     >
-                                        {NURSERY_CONTACT.phoneDisplay}
+                                        {settings.phone}
                                     </a>
                                 </div>
                             </div>

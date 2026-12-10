@@ -9,11 +9,12 @@ import {
     visit,
 } from "@/routes";
 import Wrapper from "@/components/app/wrapper";
-import { NURSERY_CONTACT } from "@/data/nursery-profile";
 import { useQuoteBasket } from "@/hooks/use-quote-basket";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 
 export default function AppFooter() {
     const { openQuoteDrawer } = useQuoteBasket();
+    const settings = useSiteSettings();
 
     return (
         <footer className="bg-nat-dark text-nat-on-dark border-t border-white/10 mt-auto w-full print:hidden">
@@ -57,35 +58,38 @@ export default function AppFooter() {
                             Nursery &amp; Hours
                         </h3>
                         <address className="not-italic text-nat-on-dark/85 leading-relaxed">
-                            {NURSERY_CONTACT.farmName}
+                            {settings.farm_name}
                             <br />
-                            {NURSERY_CONTACT.street}
+                            {settings.street_address}
                             <br />
-                            {NURSERY_CONTACT.cityPostal}
+                            {settings.city_postal}
                         </address>
                         <div className="space-y-1 text-nat-on-dark/85 nat-tabular">
                             <p>
+                                Contact: {settings.contact_person}
+                            </p>
+                            <p>
                                 Phone:{" "}
                                 <a
-                                    href={NURSERY_CONTACT.phoneHref}
+                                    href={settings.phoneHref}
                                     className="font-semibold text-nat-on-dark hover:underline"
                                 >
-                                    {NURSERY_CONTACT.phoneDisplay}
+                                    {settings.phone}
                                 </a>
                             </p>
                             <p>
                                 Email:{" "}
                                 <a
-                                    href={NURSERY_CONTACT.emailHref}
+                                    href={settings.emailHref}
                                     className="hover:underline"
                                 >
-                                    {NURSERY_CONTACT.email}
+                                    {settings.email}
                                 </a>
                             </p>
                         </div>
                         <div className="pt-1 text-xs text-nat-on-dark/75 space-y-0.5 nat-tabular">
-                            <p>{NURSERY_CONTACT.weekdayHours}</p>
-                            <p>{NURSERY_CONTACT.weekendHours}</p>
+                            <p>{settings.weekday_hours}</p>
+                            <p>{settings.weekend_hours}</p>
                         </div>
                     </div>
 
@@ -181,30 +185,17 @@ export default function AppFooter() {
                             </Link>
                         </div>
                         <div className="flex items-center gap-6">
-                            <a
-                                href="https://www.facebook.com/primetrees/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-nat-on-dark transition-colors"
-                            >
-                                Facebook
-                            </a>
-                            <a
-                                href="https://www.instagram.com/primetrees/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-nat-on-dark transition-colors"
-                            >
-                                Instagram
-                            </a>
-                            <a
-                                href="https://www.youtube.com/channel/UC7mM3h6d8v6W2k9M3h6d8v6"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-nat-on-dark transition-colors"
-                            >
-                                YouTube
-                            </a>
+                            {settings.socialLinks.map((social) => (
+                                <a
+                                    key={social.label}
+                                    href={social.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hover:text-nat-on-dark transition-colors"
+                                >
+                                    {social.label}
+                                </a>
+                            ))}
                         </div>
                     </div>
                     <div className="pt-3.5 border-t border-white/10 text-nat-on-dark/70">

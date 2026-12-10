@@ -17,11 +17,11 @@ test('tree stocks table allows inline editing of quantity, price, and active tog
     ]);
 
     $tree = Tree::create([
-        'tree_category_id' => $category->id,
         'common_name' => 'Outeniqua Yellowwood',
         'slug' => 'outeniqua-yellowwood',
         'is_active' => true,
     ]);
+    $tree->categories()->attach($category->id);
 
     $stock = TreeStock::create([
         'tree_id' => $tree->id,

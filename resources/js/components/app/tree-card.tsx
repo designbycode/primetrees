@@ -24,7 +24,7 @@ export function TreeCard({ tree, onAddToQuote }: TreeCardProps) {
         .filter(Boolean);
 
     return (
-        <article className="group flex flex-col justify-between rounded-md border border-nat-line bg-nat-surface overflow-hidden hover:border-nat-green transition-colors shadow-[0_2px_12px_rgba(20,37,28,0.04)]">
+        <article className="group flex flex-col justify-between rounded-md border border-nat-line bg-nat-surface nat-burned-card overflow-hidden hover:border-nat-green transition-colors">
             <div>
                 <Link
                     href={show.url({ tree: tree.slug })}

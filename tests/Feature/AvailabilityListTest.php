@@ -19,12 +19,12 @@ test('availability list page renders successfully and displays stock data', func
     ]);
 
     $tree = Tree::create([
-        'tree_category_id' => $category->id,
         'species_id' => $species->id,
         'common_name' => 'American Elm Tree',
         'slug' => 'american-elm-tree',
         'is_active' => true,
     ]);
+    $tree->categories()->attach($category->id);
 
     $stock = TreeStock::create([
         'tree_id' => $tree->id,

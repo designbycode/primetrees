@@ -1,8 +1,9 @@
 import { Clock, MapPin, Phone } from "lucide-react";
 import { WatercolorInsetFrame } from "@/components/app/watercolor-inset-frame";
-import { NURSERY_CONTACT } from "@/data/nursery-profile";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 
 export function NurseryDetailsCard() {
+    const settings = useSiteSettings();
     return (
         <WatercolorInsetFrame
             as="section"
@@ -35,7 +36,7 @@ export function NurseryDetailsCard() {
                                 Farm Address
                             </span>
                             <span className="text-nat-ink font-medium">
-                                {NURSERY_CONTACT.fullAddress}
+                                {settings.fullAddress}
                             </span>
                         </div>
                     </div>
@@ -51,10 +52,10 @@ export function NurseryDetailsCard() {
                                 Opening Hours
                             </span>
                             <span className="text-nat-ink font-medium nat-tabular">
-                                {NURSERY_CONTACT.weekdayHours}
+                                {settings.weekday_hours}
                             </span>
                             <span className="block text-xs text-nat-muted">
-                                {NURSERY_CONTACT.weekendHours}
+                                {settings.weekend_hours}
                             </span>
                         </div>
                     </div>
@@ -70,16 +71,16 @@ export function NurseryDetailsCard() {
                                 Sales Desk
                             </span>
                             <a
-                                href={NURSERY_CONTACT.phoneHref}
+                                href={settings.phoneHref}
                                 className="font-semibold text-nat-green hover:underline nat-tabular block"
                             >
-                                {NURSERY_CONTACT.phoneDisplay}
+                                {settings.phone}
                             </a>
                             <a
-                                href={NURSERY_CONTACT.emailHref}
+                                href={settings.emailHref}
                                 className="text-xs text-nat-muted hover:underline"
                             >
-                                {NURSERY_CONTACT.email}
+                                {settings.email}
                             </a>
                         </div>
                     </div>

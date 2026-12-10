@@ -20,7 +20,7 @@ class SpeciesResource extends Resource
 
     protected static \UnitEnum|string|null $navigationGroup = 'Tree Management';
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTag;
 
     protected static ?int $navigationSort = 4;
 

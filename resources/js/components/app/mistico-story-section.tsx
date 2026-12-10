@@ -6,7 +6,7 @@ export function MisticoStorySection() {
     return (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6">
-                <div className="overflow-hidden rounded-md border border-nat-line bg-nat-surface-alt aspect-[4/3] shadow-[0_6px_24px_rgba(20,37,28,0.08)]">
+                <div className="overflow-hidden rounded-md border border-nat-line bg-nat-surface-alt nat-burned-card aspect-[4/3]">
                     <img
                         src="/images/nursery/hero-nursery.jpg"
                         alt="Rows of wholesale trees growing at Mistico Farm in Paarl"
@@ -45,7 +45,7 @@ export function MisticoStorySection() {
                                 src={s.iconSrc}
                                 alt={s.iconAlt}
                                 loading="lazy"
-                                className="size-11 shrink-0 object-contain mix-blend-multiply"
+                                className="size-11 shrink-0 object-contain mix-blend-multiply brightness-105 contrast-110"
                             />
                             <div>
                                 <dd className="font-serif-display text-xl leading-tight font-semibold text-nat-dark nat-tabular">

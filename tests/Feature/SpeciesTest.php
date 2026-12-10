@@ -25,12 +25,12 @@ test('a tree belongs to a species', function () {
     ]);
 
     $tree = Tree::create([
-        'tree_category_id' => $category->id,
         'species_id' => $species->id,
         'common_name' => 'Elm',
         'slug' => 'elm',
         'is_active' => true,
     ]);
+    $tree->categories()->attach($category->id);
 
     expect($tree->species->id)->toBe($species->id);
     expect($species->trees->first()->id)->toBe($tree->id);
@@ -64,12 +64,12 @@ test('tree filament resource can list trees with species column', function () {
     ]);
 
     $tree = Tree::create([
-        'tree_category_id' => $category->id,
         'species_id' => $species->id,
         'common_name' => 'Elm',
         'slug' => 'elm',
         'is_active' => true,
     ]);
+    $tree->categories()->attach($category->id);
 
     actingAs($user)
         ->get(TreeResource::getUrl('index'))

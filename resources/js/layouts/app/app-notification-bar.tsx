@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Clock, MapPin } from "lucide-react";
 import Wrapper from "@/components/app/wrapper";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 
 const FIXED_SA_HOLIDAYS = new Set([
     "01-01", // New Year's Day
@@ -48,6 +49,7 @@ function checkNurseryOpen(): boolean {
 
 export default function AppNotificationBar() {
     const [isOpenNow, setIsOpenNow] = useState<boolean | null>(null);
+    const settings = useSiteSettings();
 
     useEffect(() => {
         setIsOpenNow(checkNurseryOpen());
@@ -57,8 +59,12 @@ export default function AppNotificationBar() {
         return () => window.clearInterval(timer);
     }, []);
 
+    if (!settings.show_notification_bar) {
+        return null;
+    }
+
     return (
-        <div className="bg-nat-dark text-nat-on-dark text-xs border-b border-white/10 print:hidden">
+        <div className="bg-nat-dark text-nat-on-dark text-xs border-b mb-3 border-white/10 print:hidden">
             <Wrapper className="py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5">
                 <div className="flex items-center gap-1.5 text-nat-on-dark/85">
                     <MapPin
@@ -66,8 +72,7 @@ export default function AppNotificationBar() {
                         aria-hidden="true"
                     />
                     <span>
-                        Mistico Equestrian Centre, R312, Suid-Agter-Paarl Rd,
-                        Paarl, 7630
+                        {settings.notification_bar_text || settings.fullAddress}
                     </span>
                 </div>
 
@@ -78,8 +83,7 @@ export default function AppNotificationBar() {
                             aria-hidden="true"
                         />
                         <span>
-                            Mon to Fri: 08:00 to 17:00 (Closed on public
-                            holidays)
+                            {settings.weekday_hours} (Closed on public holidays)
                         </span>
                     </span>
 

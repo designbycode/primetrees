@@ -97,11 +97,11 @@ export default function TreeShowPage({ tree }: TreeShowProps) {
                     <div className="lg:col-span-6 space-y-8">
                         <div>
                             <div className="flex flex-wrap items-center gap-2 mb-3">
-                                {tree.category && (
-                                    <span className="nat-eyebrow">
-                                        {tree.category.name}
+                                {tree.categories?.map((cat) => (
+                                    <span key={cat.id} className="nat-eyebrow">
+                                        {cat.name}
                                     </span>
-                                )}
+                                ))}
                                 <span className="inline-flex items-center rounded-sm bg-nat-green-soft px-2.5 py-0.5 text-xs font-medium text-nat-green-deep">
                                     {tree.is_evergreen
                                         ? "Evergreen"

@@ -1,8 +1,10 @@
 import Wrapper from "@/components/app/wrapper";
 import { PageHeader } from "@/components/app/page-header";
 import { FixedBotanicalBg } from "@/components/app/fixed-botanical-bg";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 
 export default function PrivacyPolicyPage() {
+    const settings = useSiteSettings();
     return (
         <section className="relative overflow-hidden bg-nat-bg">
             <FixedBotanicalBg variant="light" />
@@ -13,7 +15,7 @@ export default function PrivacyPolicyPage() {
                 description="How Prime Trees collects, uses, and protects your contact and trade enquiry information."
             />
 
-            <div className="rounded-md border border-nat-line bg-nat-surface p-6 sm:p-10 space-y-6 text-sm sm:text-base text-nat-muted leading-relaxed">
+            <div className="rounded-md border border-nat-line bg-nat-surface nat-burned-card p-6 sm:p-10 space-y-6 text-sm sm:text-base text-nat-muted leading-relaxed">
                 <section className="space-y-2">
                     <h2 className="font-serif-display text-xl font-semibold text-nat-dark">
                         1. Information we collect
@@ -62,17 +64,17 @@ export default function PrivacyPolicyPage() {
                         To request access to, correction of, or deletion of your
                         contact records, please contact our Paarl office at{" "}
                         <a
-                            href="mailto:bruce@primetrees.co.za"
+                            href={settings.emailHref}
                             className="font-medium text-nat-green hover:underline"
                         >
-                            bruce@primetrees.co.za
+                            {settings.email}
                         </a>{" "}
                         or call{" "}
                         <a
-                            href="tel:0213005883"
+                            href={settings.phoneHref}
                             className="font-medium text-nat-green hover:underline nat-tabular"
                         >
-                            021 300 5883
+                            {settings.phone}
                         </a>
                         .
                     </p>

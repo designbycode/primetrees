@@ -47,61 +47,79 @@ export function TestimonialsPreviewSection({
                 </div>
 
                 {isCarousel ? (
-                    <div className="relative">
-                        <Swiper
-                            modules={[Navigation, Pagination, Autoplay]}
-                            spaceBetween={24}
-                            slidesPerView={1}
-                            loop
-                            autoplay={{
-                                delay: 5000,
-                                disableOnInteraction: false,
-                            }}
-                            breakpoints={{
-                                640: {
-                                    slidesPerView: 2,
-                                },
-                                1024: {
-                                    slidesPerView: 3,
-                                },
-                            }}
-                            navigation={{
-                                prevEl: ".testimonials-prev",
-                                nextEl: ".testimonials-next",
-                                disabledClass: "opacity-40 pointer-events-none",
-                            }}
-                            pagination={{
-                                clickable: true,
-                            }}
-                        >
-                            {testimonials.map((testimonial) => (
-                                <SwiperSlide
-                                    key={testimonial.id ?? testimonial.company}
-                                    className="!h-auto flex items-stretch"
-                                >
-                                    <TestimonialCard
-                                        testimonial={testimonial}
-                                        variant="dark"
-                                        usePreviewQuote
-                                    />
-                                </SwiperSlide>
-                            ))}
-                        </Swiper>
+                    <div>
+                        <div className="relative">
+                            <Swiper
+                                modules={[Navigation, Pagination, Autoplay]}
+                                spaceBetween={24}
+                                slidesPerView={1}
+                                loop
+                                autoplay={{
+                                    delay: 5000,
+                                    disableOnInteraction: false,
+                                }}
+                                breakpoints={{
+                                    640: {
+                                        slidesPerView: 2,
+                                    },
+                                    1024: {
+                                        slidesPerView: 3,
+                                    },
+                                }}
+                                navigation={{
+                                    prevEl: ".testimonials-prev",
+                                    nextEl: ".testimonials-next",
+                                    disabledClass:
+                                        "opacity-40 pointer-events-none",
+                                }}
+                                pagination={{
+                                    el: ".testimonials-pagination",
+                                    clickable: true,
+                                    bulletClass:
+                                        "inline-block size-2.5 rounded-full bg-nat-on-dark/30 cursor-pointer transition-all duration-200 hover:bg-nat-on-dark/60",
+                                    bulletActiveClass: "!bg-nat-accent !w-6",
+                                }}
+                            >
+                                {testimonials.map((testimonial) => (
+                                    <SwiperSlide
+                                        key={
+                                            testimonial.id ??
+                                            testimonial.company
+                                        }
+                                        className="!h-auto flex items-stretch"
+                                    >
+                                        <TestimonialCard
+                                            testimonial={testimonial}
+                                            variant="light"
+                                            usePreviewQuote
+                                        />
+                                    </SwiperSlide>
+                                ))}
+                            </Swiper>
 
-                        <button
-                            type="button"
-                            className="testimonials-prev absolute top-1/2 left-0 md:-left-6 z-20 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-nat-dark/80 text-nat-on-dark ring-1 ring-nat-on-dark/20 hover:bg-nat-dark transition-colors"
-                            aria-label="Previous testimonial"
-                        >
-                            <ArrowLeft className="size-4" aria-hidden="true" />
-                        </button>
-                        <button
-                            type="button"
-                            className="testimonials-next absolute top-1/2 -right-4 md:-right-6 z-20 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-nat-dark/80 text-nat-on-dark ring-1 ring-nat-on-dark/20 hover:bg-nat-dark transition-colors"
-                            aria-label="Next testimonial"
-                        >
-                            <ArrowRight className="size-4" aria-hidden="true" />
-                        </button>
+                            <button
+                                type="button"
+                                className="testimonials-prev absolute top-1/2 left-0 md:-left-6 z-20 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-nat-dark/80 text-nat-on-dark ring-1 ring-nat-on-dark/20 hover:bg-nat-dark transition-colors"
+                                aria-label="Previous testimonial"
+                            >
+                                <ArrowLeft
+                                    className="size-4"
+                                    aria-hidden="true"
+                                />
+                            </button>
+                            <button
+                                type="button"
+                                className="testimonials-next absolute top-1/2 -right-4 md:-right-6 z-20 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-nat-dark/80 text-nat-on-dark ring-1 ring-nat-on-dark/20 hover:bg-nat-dark transition-colors"
+                                aria-label="Next testimonial"
+                            >
+                                <ArrowRight
+                                    className="size-4"
+                                    aria-hidden="true"
+                                />
+                            </button>
+                        </div>
+
+                        <div className="testimonials-pagination mt-8 flex items-center justify-center gap-2" />
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -109,7 +127,7 @@ export function TestimonialsPreviewSection({
                             <TestimonialCard
                                 key={testimonial.id ?? testimonial.company}
                                 testimonial={testimonial}
-                                variant="dark"
+                                variant="light"
                                 usePreviewQuote
                             />
                         ))}

@@ -5,7 +5,7 @@ import { availabilityList } from "@/routes";
 
 export function SaliAccreditationSection() {
     return (
-        <section className="bg-nat-bg py-14 md:py-16">
+        <section className="bg-nat-bg nat-burned-section py-14 md:py-16">
             <Wrapper className="flex flex-col md:flex-row md:items-center justify-between gap-6 sali-wipe">
                 <div className="flex items-center gap-5">
                     <img

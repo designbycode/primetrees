@@ -7,10 +7,6 @@ interface TreeFiltersBarProps {
     onSelectCategory: (id: number | "all") => void;
     searchQuery: string;
     onSearchChange: (value: string) => void;
-    isIndigenousFilter: boolean;
-    onToggleIndigenous: () => void;
-    isEvergreenFilter: boolean;
-    onToggleEvergreen: () => void;
     resultCount: number;
     activeCategoryDescription?: string | null;
 }
@@ -21,10 +17,6 @@ export function TreeFiltersBar({
     onSelectCategory,
     searchQuery,
     onSearchChange,
-    isIndigenousFilter,
-    onToggleIndigenous,
-    isEvergreenFilter,
-    onToggleEvergreen,
     resultCount,
     activeCategoryDescription,
 }: TreeFiltersBarProps) {
@@ -96,34 +88,8 @@ export function TreeFiltersBar({
                     )}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5">
-                    <button
-                        type="button"
-                        aria-pressed={isIndigenousFilter}
-                        onClick={onToggleIndigenous}
-                        className={`px-3.5 py-2 rounded-sm text-sm font-medium border transition-colors min-h-[44px] ${
-                            isIndigenousFilter
-                                ? "bg-nat-green-soft border-nat-green text-nat-green-deep"
-                                : "bg-nat-surface border-nat-line text-nat-ink hover:bg-nat-surface-alt"
-                        }`}
-                    >
-                        Indigenous only
-                    </button>
-
-                    <button
-                        type="button"
-                        aria-pressed={isEvergreenFilter}
-                        onClick={onToggleEvergreen}
-                        className={`px-3.5 py-2 rounded-sm text-sm font-medium border transition-colors min-h-[44px] ${
-                            isEvergreenFilter
-                                ? "bg-nat-green-soft border-nat-green text-nat-green-deep"
-                                : "bg-nat-surface border-nat-line text-nat-ink hover:bg-nat-surface-alt"
-                        }`}
-                    >
-                        Evergreen only
-                    </button>
-
-                    <span className="text-sm text-nat-muted nat-tabular ml-1">
+                <div className="flex items-center">
+                    <span className="text-sm text-nat-muted nat-tabular">
                         {resultCount} species
                     </span>
                 </div>

@@ -478,162 +478,6 @@ function useQuoteBasket() {
 	};
 	return ctx;
 }
-// resources/images/prime-trees-western-cape-town-174.png
-var prime_trees_western_cape_town_174_default = "/build/assets/prime-trees-western-cape-town-174-Cf1Sj_s5.png";
-// resources/js/layouts/app/app-navigation.tsx
-var navLinks = [
-	{
-		id: "home",
-		label: "Home",
-		href: home.url()
-	},
-	{
-		id: "about",
-		label: "About",
-		href: about.url()
-	},
-	{
-		id: "trees",
-		label: "Trees",
-		href: trees.url()
-	},
-	{
-		id: "availability",
-		label: "Availability",
-		href: availabilityList.url()
-	},
-	{
-		id: "testimonials",
-		label: "Testimonials",
-		href: testimonials.url()
-	},
-	{
-		id: "delivery",
-		label: "Delivery & Visit",
-		href: visit.url()
-	}
-];
-function AppNavigation() {
-	const { isCurrentUrl, isCurrentOrParentUrl } = useCurrentUrl();
-	const { items, openQuoteDrawer } = useQuoteBasket();
-	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-	return /* @__PURE__ */ jsxs("header", {
-		className: "sticky top-0 z-40 border-b border-nat-line bg-nat-bg/95 backdrop-blur-md print:hidden",
-		children: [/* @__PURE__ */ jsxs(Wrapper, {
-			className: "py-3.5 flex items-center justify-between gap-4",
-			children: [
-				/* @__PURE__ */ jsx(Link, {
-					prefetch: true,
-					href: home.url(),
-					className: "flex items-center gap-3 group focus-visible:outline-3 focus-visible:outline-nat-accent focus-visible:outline-offset-4 rounded-sm",
-					children: /* @__PURE__ */ jsx("img", {
-						src: prime_trees_western_cape_town_174_default,
-						alt: "Prime Trees",
-						className: "h-14 sm:h-16 w-auto transition-transform duration-200 group-hover:scale-[1.02]"
-					})
-				}),
-				/* @__PURE__ */ jsx("nav", {
-					"aria-label": "Primary",
-					className: "hidden lg:flex items-center gap-7",
-					children: navLinks.map((link) => {
-						const isActive = link.href === home.url() ? isCurrentUrl(link.href) : isCurrentOrParentUrl(link.href);
-						return /* @__PURE__ */ jsx(Link, {
-							prefetch: true,
-							href: link.href,
-							"aria-current": isActive ? "page" : void 0,
-							className: `text-sm font-medium transition-colors py-1 border-b-2 ${isActive ? "border-nat-green text-nat-dark" : "border-transparent text-nat-muted hover:text-nat-dark"}`,
-							children: link.label
-						}, link.id);
-					})
-				}),
-				/* @__PURE__ */ jsxs("div", {
-					className: "hidden md:flex items-center gap-3",
-					children: [/* @__PURE__ */ jsxs("a", {
-						href: "tel:0213005883",
-						className: "hidden xl:inline-flex items-center gap-2.5 min-h-[44px] px-2 py-1 rounded-md transition-colors hover:bg-nat-green-soft/50 focus-visible:outline-3 focus-visible:outline-nat-accent focus-visible:outline-offset-3",
-						children: [/* @__PURE__ */ jsx("span", {
-							className: "inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-nat-green-soft text-nat-green",
-							children: /* @__PURE__ */ jsx(Phone, {
-								className: "size-4",
-								"aria-hidden": "true"
-							})
-						}), /* @__PURE__ */ jsxs("span", {
-							className: "flex flex-col leading-[1.15]",
-							children: [/* @__PURE__ */ jsx("span", {
-								className: "text-[10px] font-semibold tracking-[0.08em] uppercase text-nat-muted",
-								children: "Sales Desk"
-							}), /* @__PURE__ */ jsx("span", {
-								className: "text-sm font-semibold text-nat-dark nat-tabular",
-								children: "021 300 5883"
-							})]
-						})]
-					}), /* @__PURE__ */ jsxs("button", {
-						type: "button",
-						onClick: openQuoteDrawer,
-						className: "inline-flex items-center gap-2.5 min-h-[44px] px-5 rounded-sm bg-nat-green text-nat-on-dark text-[15px] font-semibold leading-none cursor-pointer transition-colors hover:bg-nat-green-deep focus-visible:outline-3 focus-visible:outline-nat-accent focus-visible:outline-offset-3",
-						children: [
-							/* @__PURE__ */ jsx(ShoppingBag, {
-								className: "size-4",
-								"aria-hidden": "true"
-							}),
-							/* @__PURE__ */ jsx("span", { children: "Request a quote" }),
-							items.length > 0 && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
-								className: "w-px h-4 bg-nat-on-dark/30",
-								"aria-hidden": "true"
-							}), /* @__PURE__ */ jsx("span", {
-								className: "text-[13px] text-nat-accent-soft nat-tabular",
-								children: items.length
-							})] })
-						]
-					})]
-				}),
-				/* @__PURE__ */ jsxs("div", {
-					className: "flex lg:hidden items-center gap-2",
-					children: [/* @__PURE__ */ jsxs("button", {
-						type: "button",
-						onClick: openQuoteDrawer,
-						className: "inline-flex items-center gap-1.5 rounded-sm bg-nat-green px-3 py-2.5 text-xs font-semibold text-nat-on-dark min-h-[44px]",
-						children: [items.length > 0 && /* @__PURE__ */ jsx("span", {
-							className: "rounded-sm bg-nat-accent px-1.5 py-0.5 text-[11px] text-white nat-tabular",
-							children: items.length
-						}), /* @__PURE__ */ jsx("span", { children: "Quote" })]
-					}), /* @__PURE__ */ jsx("button", {
-						type: "button",
-						onClick: () => setIsMobileMenuOpen(!isMobileMenuOpen),
-						className: "flex size-11 items-center justify-center rounded-sm border border-nat-line bg-nat-surface text-nat-ink hover:bg-nat-surface-alt",
-						"aria-label": isMobileMenuOpen ? "Close menu" : "Open menu",
-						"aria-expanded": isMobileMenuOpen,
-						children: isMobileMenuOpen ? /* @__PURE__ */ jsx(X, { className: "size-5" }) : /* @__PURE__ */ jsx(Menu, { className: "size-5" })
-					})]
-				})
-			]
-		}), isMobileMenuOpen && /* @__PURE__ */ jsx("div", {
-			className: "lg:hidden border-t border-nat-line bg-nat-bg",
-			children: /* @__PURE__ */ jsxs(Wrapper, {
-				className: "py-4 flex flex-col gap-1",
-				children: [navLinks.map((link) => {
-					const isActive = link.href === home.url() ? isCurrentUrl(link.href) : isCurrentOrParentUrl(link.href);
-					return /* @__PURE__ */ jsx(Link, {
-						href: link.href,
-						onClick: () => setIsMobileMenuOpen(false),
-						className: `px-3 py-3 rounded-sm text-base font-medium min-h-[44px] flex items-center ${isActive ? "bg-nat-green-soft text-nat-green-deep" : "text-nat-ink hover:bg-nat-surface-alt"}`,
-						children: link.label
-					}, link.id);
-				}), /* @__PURE__ */ jsxs("div", {
-					className: "mt-3 pt-3 border-t border-nat-line flex items-center justify-between px-3",
-					children: [/* @__PURE__ */ jsxs("a", {
-						href: "tel:0213005883",
-						className: "inline-flex items-center gap-2 text-sm font-semibold text-nat-green nat-tabular",
-						children: [/* @__PURE__ */ jsx(Phone, { className: "size-4" }), "021 300 5883"]
-					}), /* @__PURE__ */ jsx("span", {
-						className: "text-xs text-nat-muted",
-						children: "Mon–Fri 08:00–17:00"
-					})]
-				})]
-			})
-		})]
-	});
-}
 // resources/js/data/nursery-profile.ts
 var NURSERY_CONTACT = {
 	farmName: "Mistico Equestrian Centre",
@@ -695,9 +539,289 @@ var NURSERY_STATS = [
 		iconAlt: "Watercolor illustration of a botanical heritage wreath seal"
 	}
 ];
+// resources/js/hooks/use-site-settings.ts
+var DEFAULT_SITE_SETTINGS = {
+	contact_person: "Bruce Stewart",
+	phone: NURSERY_CONTACT.phoneDisplay,
+	email: NURSERY_CONTACT.email,
+	whatsapp: "",
+	farm_name: NURSERY_CONTACT.farmName,
+	street_address: NURSERY_CONTACT.street,
+	city_postal: NURSERY_CONTACT.cityPostal,
+	weekday_hours: NURSERY_CONTACT.weekdayHours,
+	weekend_hours: NURSERY_CONTACT.weekendHours,
+	map_latitude: "-33.7599571",
+	map_longitude: "18.8092257",
+	facebook_url: "https://www.facebook.com/primetrees/",
+	instagram_url: "https://www.instagram.com/primetrees/",
+	youtube_url: "https://www.youtube.com/channel/UC7mM3h6d8v6W2k9M3h6d8v6",
+	linkedin_url: "",
+	show_notification_bar: true,
+	notification_bar_text: "",
+	backup_notification_email: NURSERY_CONTACT.email
+};
+function toPhoneHref(phone) {
+	const cleaned = phone.replace(/[^\d+]/g, "");
+	return cleaned ? `tel:${cleaned}` : NURSERY_CONTACT.phoneHref;
+}
+function parseCoordinate(value, fallback) {
+	const parsed = Number.parseFloat(value);
+	return Number.isFinite(parsed) ? parsed : fallback;
+}
+function resolveSiteSettings(raw) {
+	const merged = {
+		...DEFAULT_SITE_SETTINGS,
+		...raw ?? {},
+		contact_person: raw?.contact_person?.trim() || DEFAULT_SITE_SETTINGS.contact_person,
+		phone: raw?.phone?.trim() || DEFAULT_SITE_SETTINGS.phone,
+		email: raw?.email?.trim() || DEFAULT_SITE_SETTINGS.email,
+		whatsapp: raw?.whatsapp?.trim() ?? DEFAULT_SITE_SETTINGS.whatsapp,
+		farm_name: raw?.farm_name?.trim() || DEFAULT_SITE_SETTINGS.farm_name,
+		street_address: raw?.street_address?.trim() || DEFAULT_SITE_SETTINGS.street_address,
+		city_postal: raw?.city_postal?.trim() || DEFAULT_SITE_SETTINGS.city_postal,
+		weekday_hours: raw?.weekday_hours?.trim() || DEFAULT_SITE_SETTINGS.weekday_hours,
+		weekend_hours: raw?.weekend_hours?.trim() || DEFAULT_SITE_SETTINGS.weekend_hours,
+		map_latitude: raw?.map_latitude?.trim() || DEFAULT_SITE_SETTINGS.map_latitude,
+		map_longitude: raw?.map_longitude?.trim() || DEFAULT_SITE_SETTINGS.map_longitude,
+		facebook_url: raw?.facebook_url !== void 0 ? raw.facebook_url.trim() : DEFAULT_SITE_SETTINGS.facebook_url,
+		instagram_url: raw?.instagram_url !== void 0 ? raw.instagram_url.trim() : DEFAULT_SITE_SETTINGS.instagram_url,
+		youtube_url: raw?.youtube_url !== void 0 ? raw.youtube_url.trim() : DEFAULT_SITE_SETTINGS.youtube_url,
+		linkedin_url: raw?.linkedin_url !== void 0 ? raw.linkedin_url.trim() : DEFAULT_SITE_SETTINGS.linkedin_url,
+		show_notification_bar: raw?.show_notification_bar ?? DEFAULT_SITE_SETTINGS.show_notification_bar,
+		notification_bar_text: raw?.notification_bar_text?.trim() ?? DEFAULT_SITE_SETTINGS.notification_bar_text,
+		backup_notification_email: raw?.backup_notification_email?.trim() || DEFAULT_SITE_SETTINGS.backup_notification_email
+	};
+	const addressParts = [
+		merged.farm_name,
+		merged.street_address,
+		merged.city_postal
+	].filter(Boolean);
+	const socialLinks = [
+		{
+			label: "Facebook",
+			href: merged.facebook_url
+		},
+		{
+			label: "Instagram",
+			href: merged.instagram_url
+		},
+		{
+			label: "YouTube",
+			href: merged.youtube_url
+		},
+		{
+			label: "LinkedIn",
+			href: merged.linkedin_url
+		}
+	].filter((item) => item.href.length > 0);
+	return {
+		...merged,
+		phoneHref: toPhoneHref(merged.phone),
+		emailHref: `mailto:${merged.email}`,
+		fullAddress: addressParts.join(", "),
+		mapPosition: [parseCoordinate(merged.map_latitude, -33.7599571), parseCoordinate(merged.map_longitude, 18.8092257)],
+		socialLinks
+	};
+}
+function useSiteSettings() {
+	return resolveSiteSettings(usePage().props.siteSettings);
+}
+// resources/images/main-logo.png
+var main_logo_default = "/build/assets/main-logo-DiM7_PML.png";
+// resources/js/layouts/app/app-navigation.tsx
+var navLinks = [
+	{
+		id: "home",
+		label: "Home",
+		href: home.url()
+	},
+	{
+		id: "about",
+		label: "About",
+		href: about.url()
+	},
+	{
+		id: "trees",
+		label: "Trees",
+		href: trees.url()
+	},
+	{
+		id: "availability",
+		label: "Availability",
+		href: availabilityList.url()
+	},
+	{
+		id: "testimonials",
+		label: "Testimonials",
+		href: testimonials.url()
+	},
+	{
+		id: "delivery",
+		label: "Delivery & Visit",
+		href: visit.url()
+	}
+];
+function AppNavigation() {
+	const { isCurrentUrl, isCurrentOrParentUrl } = useCurrentUrl();
+	const { items, openQuoteDrawer } = useQuoteBasket();
+	const settings = useSiteSettings();
+	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+	return /* @__PURE__ */ jsxs("header", {
+		className: "sticky top-3 z-40 border border-nat-accent/25 bg-linear-to-b from-nat-surface/95 via-nat-bg/95 to-nat-surface-alt/95 backdrop-blur-md shadow-[inset_0_0_20px_rgba(140,88,42,0.16),inset_0_-2px_6px_rgba(20,37,28,0.08),0_6px_20px_rgba(20,37,28,0.06)] print:hidden",
+		children: [/* @__PURE__ */ jsxs(Wrapper, {
+			className: "py-3.5 pl-65! relative flex items-center justify-between gap-4",
+			children: [
+				/* @__PURE__ */ jsxs("div", {
+					className: "absolute -left-6",
+					children: [/* @__PURE__ */ jsx("div", {
+						"aria-hidden": "true",
+						className: "pointer-events-none absolute inset-0 -translate-x-1 translate-y-1 rounded-xl -skew-x-18 bg-linear-to-br from-nat-green via-nat-in-stock to-nat-green-deep shadow-[0_0_24px_rgba(31,77,54,0.45)]"
+					}), /* @__PURE__ */ jsx(Link, {
+						prefetch: true,
+						href: home.url(),
+						className: "relative z-10 flex items-center gap-3 group px-12 rounded-xl -skew-x-18 border border-nat-green/25 bg-linear-to-b from-nat-surface/95 via-nat-bg/95 to-nat-surface-alt/95 backdrop-blur-md shadow-[inset_0_0_20px_rgba(140,88,42,0.16),inset_0_-2px_6px_rgba(20,37,28,0.08),0_6px_20px_rgba(20,37,28,0.06)]",
+						children: /* @__PURE__ */ jsx("img", {
+							src: main_logo_default,
+							alt: "Prime Trees",
+							className: "h-24 skew-x-18"
+						})
+					})]
+				}),
+				/* @__PURE__ */ jsx("nav", {
+					"aria-label": "Primary",
+					className: "hidden lg:flex items-center gap-7",
+					children: navLinks.map((link) => {
+						const isActive = link.href === home.url() ? isCurrentUrl(link.href) : isCurrentOrParentUrl(link.href);
+						return /* @__PURE__ */ jsx(Link, {
+							prefetch: true,
+							href: link.href,
+							"aria-current": isActive ? "page" : void 0,
+							className: `text-sm font-medium transition-colors py-1 border-b-2 ${isActive ? "border-nat-green text-nat-dark" : "border-transparent text-nat-muted hover:text-nat-dark"}`,
+							children: link.label
+						}, link.id);
+					})
+				}),
+				/* @__PURE__ */ jsxs("div", {
+					className: "hidden md:flex ml-auto lg:ml-0 items-center gap-3",
+					children: [/* @__PURE__ */ jsxs("a", {
+						href: settings.phoneHref,
+						className: "hidden xl:inline-flex items-center gap-2.5 min-h-11 px-2 py-1 rounded-xl transition-colors hover:bg-nat-green-soft/50 focus-visible:outline-3 focus-visible:outline-nat-accent focus-visible:outline-offset-3",
+						children: [/* @__PURE__ */ jsx("span", {
+							className: "inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-nat-green-soft text-nat-green",
+							children: /* @__PURE__ */ jsx(Phone, {
+								className: "size-4",
+								"aria-hidden": "true"
+							})
+						}), /* @__PURE__ */ jsxs("span", {
+							className: "flex flex-col leading-[1.15]",
+							children: [/* @__PURE__ */ jsx("span", {
+								className: "text-[10px] font-semibold tracking-[0.08em] uppercase text-nat-muted",
+								children: "Sales Desk"
+							}), /* @__PURE__ */ jsx("span", {
+								className: "text-sm font-semibold text-nat-dark nat-tabular",
+								children: settings.phone
+							})]
+						})]
+					}), /* @__PURE__ */ jsxs("button", {
+						type: "button",
+						onClick: openQuoteDrawer,
+						className: "inline-flex items-center gap-2.5 min-h-[44px] px-5 rounded-sm bg-nat-accent text-white text-[15px] font-semibold leading-none cursor-pointer transition-colors hover:bg-[#9e5225] focus-visible:outline-3 focus-visible:outline-nat-accent focus-visible:outline-offset-3",
+						children: [
+							/* @__PURE__ */ jsx(ShoppingBag, {
+								className: "size-4",
+								"aria-hidden": "true"
+							}),
+							/* @__PURE__ */ jsx("span", { children: "Request a quote" }),
+							items.length > 0 && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
+								className: "w-px h-4 bg-white/30",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ jsx("span", {
+								className: "text-[13px] text-white/90 nat-tabular",
+								children: items.length
+							})] })
+						]
+					})]
+				}),
+				/* @__PURE__ */ jsxs("div", {
+					className: "flex lg:hidden ml-auto md:ml-0 items-center gap-2",
+					children: [/* @__PURE__ */ jsxs("button", {
+						type: "button",
+						onClick: openQuoteDrawer,
+						className: "md:hidden inline-flex items-center gap-1.5 rounded-sm bg-nat-accent px-3 py-2.5 text-xs font-semibold text-white min-h-[44px] cursor-pointer hover:bg-[#9e5225]",
+						children: [
+							/* @__PURE__ */ jsx(ShoppingBag, {
+								className: "size-3.5",
+								"aria-hidden": "true"
+							}),
+							/* @__PURE__ */ jsx("span", { children: "Quote" }),
+							items.length > 0 && /* @__PURE__ */ jsx("span", {
+								className: "rounded-sm bg-white/20 px-1.5 py-0.5 text-[11px] text-white nat-tabular",
+								children: items.length
+							})
+						]
+					}), /* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: () => setIsMobileMenuOpen(!isMobileMenuOpen),
+						className: "flex size-11 items-center justify-center rounded-sm border border-nat-line bg-nat-surface text-nat-ink hover:bg-nat-surface-alt",
+						"aria-label": isMobileMenuOpen ? "Close menu" : "Open menu",
+						"aria-expanded": isMobileMenuOpen,
+						children: isMobileMenuOpen ? /* @__PURE__ */ jsx(X, { className: "size-5" }) : /* @__PURE__ */ jsx(Menu, { className: "size-5" })
+					})]
+				})
+			]
+		}), isMobileMenuOpen && /* @__PURE__ */ jsx("div", {
+			className: "lg:hidden border-t border-nat-line bg-nat-bg",
+			children: /* @__PURE__ */ jsxs(Wrapper, {
+				className: "py-4 flex flex-col gap-1",
+				children: [
+					navLinks.map((link) => {
+						const isActive = link.href === home.url() ? isCurrentUrl(link.href) : isCurrentOrParentUrl(link.href);
+						return /* @__PURE__ */ jsx(Link, {
+							href: link.href,
+							onClick: () => setIsMobileMenuOpen(false),
+							className: `px-3 py-3 rounded-sm text-base font-medium min-h-[44px] flex items-center ${isActive ? "bg-nat-green-soft text-nat-green-deep" : "text-nat-ink hover:bg-nat-surface-alt"}`,
+							children: link.label
+						}, link.id);
+					}),
+					/* @__PURE__ */ jsxs("button", {
+						type: "button",
+						onClick: () => {
+							setIsMobileMenuOpen(false);
+							openQuoteDrawer();
+						},
+						className: "mt-2 md:hidden inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-sm bg-nat-accent text-white text-sm font-semibold hover:bg-[#9e5225] transition-colors",
+						children: [
+							/* @__PURE__ */ jsx(ShoppingBag, {
+								className: "size-4",
+								"aria-hidden": "true"
+							}),
+							/* @__PURE__ */ jsx("span", { children: "Request a quote" }),
+							items.length > 0 && /* @__PURE__ */ jsx("span", {
+								className: "rounded-sm bg-white/20 px-1.5 py-0.5 text-xs text-white nat-tabular",
+								children: items.length
+							})
+						]
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "mt-3 pt-3 border-t border-nat-line flex items-center justify-between px-3",
+						children: [/* @__PURE__ */ jsxs("a", {
+							href: settings.phoneHref,
+							className: "inline-flex items-center gap-2 text-sm font-semibold text-nat-green nat-tabular",
+							children: [/* @__PURE__ */ jsx(Phone, { className: "size-4" }), settings.phone]
+						}), /* @__PURE__ */ jsx("span", {
+							className: "text-xs text-nat-muted",
+							children: settings.weekday_hours
+						})]
+					})
+				]
+			})
+		})]
+	});
+}
 // resources/js/layouts/app/app-footer.tsx
 function AppFooter() {
 	const { openQuoteDrawer } = useQuoteBasket();
+	const settings = useSiteSettings();
 	return /* @__PURE__ */ jsx("footer", {
 		className: "bg-nat-dark text-nat-on-dark border-t border-white/10 mt-auto w-full print:hidden",
 		children: /* @__PURE__ */ jsxs(Wrapper, {
@@ -750,36 +874,40 @@ function AppFooter() {
 							/* @__PURE__ */ jsxs("address", {
 								className: "not-italic text-nat-on-dark/85 leading-relaxed",
 								children: [
-									NURSERY_CONTACT.farmName,
+									settings.farm_name,
 									/* @__PURE__ */ jsx("br", {}),
-									NURSERY_CONTACT.street,
+									settings.street_address,
 									/* @__PURE__ */ jsx("br", {}),
-									NURSERY_CONTACT.cityPostal
+									settings.city_postal
 								]
 							}),
 							/* @__PURE__ */ jsxs("div", {
 								className: "space-y-1 text-nat-on-dark/85 nat-tabular",
-								children: [/* @__PURE__ */ jsxs("p", { children: [
-									"Phone:",
-									" ",
-									/* @__PURE__ */ jsx("a", {
-										href: NURSERY_CONTACT.phoneHref,
-										className: "font-semibold text-nat-on-dark hover:underline",
-										children: NURSERY_CONTACT.phoneDisplay
-									})
-								] }), /* @__PURE__ */ jsxs("p", { children: [
-									"Email:",
-									" ",
-									/* @__PURE__ */ jsx("a", {
-										href: NURSERY_CONTACT.emailHref,
-										className: "hover:underline",
-										children: NURSERY_CONTACT.email
-									})
-								] })]
+								children: [
+									/* @__PURE__ */ jsxs("p", { children: ["Contact: ", settings.contact_person] }),
+									/* @__PURE__ */ jsxs("p", { children: [
+										"Phone:",
+										" ",
+										/* @__PURE__ */ jsx("a", {
+											href: settings.phoneHref,
+											className: "font-semibold text-nat-on-dark hover:underline",
+											children: settings.phone
+										})
+									] }),
+									/* @__PURE__ */ jsxs("p", { children: [
+										"Email:",
+										" ",
+										/* @__PURE__ */ jsx("a", {
+											href: settings.emailHref,
+											className: "hover:underline",
+											children: settings.email
+										})
+									] })
+								]
 							}),
 							/* @__PURE__ */ jsxs("div", {
 								className: "pt-1 text-xs text-nat-on-dark/75 space-y-0.5 nat-tabular",
-								children: [/* @__PURE__ */ jsx("p", { children: NURSERY_CONTACT.weekdayHours }), /* @__PURE__ */ jsx("p", { children: NURSERY_CONTACT.weekendHours })]
+								children: [/* @__PURE__ */ jsx("p", { children: settings.weekday_hours }), /* @__PURE__ */ jsx("p", { children: settings.weekend_hours })]
 							})
 						]
 					}),
@@ -862,31 +990,15 @@ function AppFooter() {
 							className: "hover:text-nat-on-dark underline-offset-4 hover:underline",
 							children: "Privacy Policy"
 						})]
-					}), /* @__PURE__ */ jsxs("div", {
+					}), /* @__PURE__ */ jsx("div", {
 						className: "flex items-center gap-6",
-						children: [
-							/* @__PURE__ */ jsx("a", {
-								href: "https://www.facebook.com/primetrees/",
-								target: "_blank",
-								rel: "noopener noreferrer",
-								className: "hover:text-nat-on-dark transition-colors",
-								children: "Facebook"
-							}),
-							/* @__PURE__ */ jsx("a", {
-								href: "https://www.instagram.com/primetrees/",
-								target: "_blank",
-								rel: "noopener noreferrer",
-								className: "hover:text-nat-on-dark transition-colors",
-								children: "Instagram"
-							}),
-							/* @__PURE__ */ jsx("a", {
-								href: "https://www.youtube.com/channel/UC7mM3h6d8v6W2k9M3h6d8v6",
-								target: "_blank",
-								rel: "noopener noreferrer",
-								className: "hover:text-nat-on-dark transition-colors",
-								children: "YouTube"
-							})
-						]
+						children: settings.socialLinks.map((social) => /* @__PURE__ */ jsx("a", {
+							href: social.href,
+							target: "_blank",
+							rel: "noopener noreferrer",
+							className: "hover:text-nat-on-dark transition-colors",
+							children: social.label
+						}, social.label))
 					})]
 				}), /* @__PURE__ */ jsxs("div", {
 					className: "pt-3.5 border-t border-white/10 text-nat-on-dark/70",
@@ -944,6 +1056,7 @@ function checkNurseryOpen() {
 }
 function AppNotificationBar() {
 	const [isOpenNow, setIsOpenNow] = useState(null);
+	const settings = useSiteSettings();
 	useEffect(() => {
 		setIsOpenNow(checkNurseryOpen());
 		const timer = window.setInterval(() => {
@@ -951,8 +1064,9 @@ function AppNotificationBar() {
 		}, 6e4);
 		return () => window.clearInterval(timer);
 	}, []);
+	if (!settings.show_notification_bar) return null;
 	return /* @__PURE__ */ jsx("div", {
-		className: "bg-nat-dark text-nat-on-dark text-xs border-b border-white/10 print:hidden",
+		className: "bg-nat-dark text-nat-on-dark text-xs border-b mb-3 border-white/10 print:hidden",
 		children: /* @__PURE__ */ jsxs(Wrapper, {
 			className: "py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5",
 			children: [/* @__PURE__ */ jsxs("div", {
@@ -960,7 +1074,7 @@ function AppNotificationBar() {
 				children: [/* @__PURE__ */ jsx(MapPin, {
 					className: "size-3.5 text-nat-on-dark-muted shrink-0",
 					"aria-hidden": "true"
-				}), /* @__PURE__ */ jsx("span", { children: "Mistico Equestrian Centre, R312, Suid-Agter-Paarl Rd, Paarl, 7630" })]
+				}), /* @__PURE__ */ jsx("span", { children: settings.notification_bar_text || settings.fullAddress })]
 			}), /* @__PURE__ */ jsxs("div", {
 				className: "flex flex-wrap items-center gap-x-3 gap-y-1 text-nat-on-dark/90",
 				children: [/* @__PURE__ */ jsxs("span", {
@@ -968,7 +1082,7 @@ function AppNotificationBar() {
 					children: [/* @__PURE__ */ jsx(Clock, {
 						className: "size-3.5 text-nat-on-dark-muted shrink-0",
 						"aria-hidden": "true"
-					}), /* @__PURE__ */ jsx("span", { children: "Mon to Fri: 08:00 to 17:00 (Closed on public holidays)" })]
+					}), /* @__PURE__ */ jsxs("span", { children: [settings.weekday_hours, " (Closed on public holidays)"] })]
 				}), isOpenNow !== null && /* @__PURE__ */ jsxs("span", {
 					className: `inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 text-[11px] font-semibold ${isOpenNow ? "bg-nat-in-stock/30 text-nat-in-stock-soft border border-nat-on-dark-muted/30" : "bg-white/10 text-nat-on-dark/80 border border-white/15"}`,
 					children: [/* @__PURE__ */ jsx("span", {
@@ -982,6 +1096,7 @@ function AppNotificationBar() {
 }
 // resources/js/components/app/quote-drawer.tsx
 function QuoteDrawer() {
+	const settings = useSiteSettings();
 	const { items, isOpen, closeQuoteDrawer, updateQuantity, removeItem, clearBasket } = useQuoteBasket();
 	const [name, setName] = useState("");
 	const [company, setCompany] = useState("");
@@ -1020,7 +1135,7 @@ function QuoteDrawer() {
 		setIsSubmitting(true);
 		setTimeout(() => {
 			setIsSubmitting(false);
-			toast.success("Trade quote request received. Bruce Stewart and our Paarl sales team will respond within 1 business day.");
+			toast.success(`Trade quote request received. ${settings.contact_person} and our Paarl sales team will respond within 1 business day.`);
 			clearBasket();
 			setName("");
 			setCompany("");
@@ -1331,9 +1446,9 @@ function QuoteDrawer() {
 								"Direct line:",
 								" ",
 								/* @__PURE__ */ jsx("a", {
-									href: "tel:0213005883",
+									href: settings.phoneHref,
 									className: "font-semibold text-nat-green hover:underline",
-									children: "021 300 5883"
+									children: settings.phone
 								})
 							]
 						}), /* @__PURE__ */ jsx("button", {
@@ -1372,7 +1487,7 @@ var Toaster = ({ ...props }) => {
 	});
 };
 // resources/js/layouts/app-layout.tsx
-var MapSection = React.lazy(() => import("./assets/map-section-Bnc3jKhF.js"));
+var MapSection = React.lazy(() => import("./assets/map-section-CMIqalrF.js"));
 function AppLayout({ children, title }) {
 	const [isMounted, setIsMounted] = useState(false);
 	const { component } = usePage();
@@ -1426,15 +1541,15 @@ createServer((page) => createInertiaApp({
 	render: renderToString,
 	title: (title) => title ? `${title} - ${appName}` : appName,
 	resolve: (name) => resolvePageComponent(`./pages/${name}.tsx`, /* #__PURE__ */ Object.assign({
-		"./pages/about.tsx": () => import("./assets/about-x3h8YUUd.js"),
-		"./pages/availability-list.tsx": () => import("./assets/availability-list-BzuM-xLR.js"),
-		"./pages/error.tsx": () => import("./assets/error-Dy4iITJb.js"),
-		"./pages/home.tsx": () => import("./assets/home--Nm70yjA.js"),
-		"./pages/privacy-policy.tsx": () => import("./assets/privacy-policy-Dy23Wv_9.js"),
-		"./pages/testimonials.tsx": () => import("./assets/testimonials-uzwlXaP5.js"),
-		"./pages/trees/index.tsx": () => import("./assets/trees-Bw9U5r-O.js"),
-		"./pages/trees/show.tsx": () => import("./assets/show-BefufaxI.js"),
-		"./pages/visit.tsx": () => import("./assets/visit-CXV60vMP.js")
+		"./pages/about.tsx": () => import("./assets/about-M6EyDOZJ.js"),
+		"./pages/availability-list.tsx": () => import("./assets/availability-list-DQ9t7iBU.js"),
+		"./pages/error.tsx": () => import("./assets/error-B4HCaM41.js"),
+		"./pages/home.tsx": () => import("./assets/home-mZnFzc1r.js"),
+		"./pages/privacy-policy.tsx": () => import("./assets/privacy-policy-BKWPTZIb.js"),
+		"./pages/testimonials.tsx": () => import("./assets/testimonials-D9e-j1Yx.js"),
+		"./pages/trees/index.tsx": () => import("./assets/trees-CPZByL5l.js"),
+		"./pages/trees/show.tsx": () => import("./assets/show-BGp_vVCo.js"),
+		"./pages/visit.tsx": () => import("./assets/visit-Bu1Hgy1r.js")
 	})),
 	setup: ({ App, props }) => /* @__PURE__ */ jsx(App, { ...props }),
 	layout: (name) => {
@@ -1451,4 +1566,4 @@ createServer((page) => createInertiaApp({
 		});
 	}
 }));
-export { useQuoteBasket as a, about as c, testimonials as d, trees as f, queryParams as h, SECTORS_SUPPLIED as i, availabilityList as l, applyUrlDefaults as m, NURSERY_CONTACT as n, Wrapper as o, visit as p, NURSERY_STATS as r, cn as s, BUYER_ROLES as t, home as u };
+export { queryParams as _, NURSERY_STATS as a, Wrapper as c, availabilityList as d, home as f, applyUrlDefaults as g, visit as h, BUYER_ROLES as i, cn as l, trees as m, resolveSiteSettings as n, SECTORS_SUPPLIED as o, testimonials as p, useSiteSettings as r, useQuoteBasket as s, main_logo_default as t, about as u };

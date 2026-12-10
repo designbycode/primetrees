@@ -22,8 +22,10 @@ class TreeForm
                     ->description('Core naming, URL slug, and category or species classification used across the catalogue.')
                     ->columns(1)
                     ->schema([
-                        Select::make('tree_category_id')
-                            ->relationship('category', 'name')
+                        Select::make('categories')
+                            ->label('Categories')
+                            ->relationship('categories', 'name')
+                            ->multiple()
                             ->required()
                             ->searchable()
                             ->preload(),

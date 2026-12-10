@@ -1,6 +1,10 @@
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import mainLogo from "@/../images/main-logo.png";
+import {
+    resolveSiteSettings,
+    type SiteSettings,
+} from "@/hooks/use-site-settings";
 
 export interface AvailabilityPdfRow {
     commonName: string;
@@ -12,6 +16,7 @@ export interface AvailabilityPdfRow {
 interface GenerateAvailabilityPdfOptions {
     rows: AvailabilityPdfRow[];
     lastUpdatedLabel: string;
+    siteSettings?: Partial<SiteSettings>;
 }
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -31,7 +36,9 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 export async function downloadAvailabilityPdf({
     rows,
     lastUpdatedLabel,
+    siteSettings,
 }: GenerateAvailabilityPdfOptions): Promise<void> {
+    const settings = resolveSiteSettings(siteSettings);
     const doc = new jsPDF({
         orientation: "portrait",
         unit: "mm",
@@ -79,10 +86,10 @@ export async function downloadAvailabilityPdf({
     doc.setFontSize(8.5);
     doc.setTextColor(75, 85, 80);
     const companyLines = [
-        "Mistico Farm · Mistico Equestrian Centre",
-        "R312, Suid-Agter-Paarl Rd, Paarl, 7630, Western Cape",
-        "Tel: 021 300 5883  |  Email: bruce@primetrees.co.za",
-        "Hours: Mon–Fri 08:00 – 17:00  |  Sat & Sun: Closed",
+        settings.farm_name,
+        `${settings.street_address}, ${settings.city_postal}`,
+        `Tel: ${settings.phone}  |  Email: ${settings.email}`,
+        `Hours: ${settings.weekday_hours}  |  ${settings.weekend_hours}`,
     ];
     companyLines.forEach((line, idx) => {
         doc.text(line, rightX, 19.5 + idx * 4.3, { align: "right" });
@@ -160,7 +167,7 @@ export async function downloadAvailabilityPdf({
         doc.setFontSize(7.5);
         doc.setTextColor(115, 125, 120);
         doc.text(
-            "Prime Trees Wholesale Nursery · Mistico Farm, Paarl · 021 300 5883",
+            `Prime Trees Wholesale Nursery · ${settings.farm_name} · ${settings.phone}`,
             marginX,
             pageHeight - 8,
         );

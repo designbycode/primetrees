@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { toast } from "sonner";
 import { BUYER_ROLES } from "@/data/nursery-profile";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 
 const INQUIRY_TYPES = [
     "Schedule Nursery Tour",
@@ -10,6 +11,7 @@ const INQUIRY_TYPES = [
 ];
 
 export function VisitEnquiryFormCard() {
+    const settings = useSiteSettings();
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [phone, setPhone] = useState("");
@@ -41,7 +43,7 @@ export function VisitEnquiryFormCard() {
         setTimeout(() => {
             setIsSubmitting(false);
             toast.success(
-                `${inquiryType} request sent. Bruce and the Prime Trees team will respond within 1 business day.`,
+                `${inquiryType} request sent. ${settings.contact_person} and the Prime Trees team will respond within 1 business day.`,
             );
             setName("");
             setEmail("");

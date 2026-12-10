@@ -29,10 +29,9 @@ class TreesTable
                     ->description(fn (Tree $record): ?string => $record->botanical_name)
                     ->searchable(['common_name', 'botanical_name'])
                     ->sortable(),
-                TextColumn::make('category.name')
-                    ->label('Category')
+                TextColumn::make('categories.name')
+                    ->label('Categories')
                     ->badge()
-                    ->sortable()
                     ->searchable(),
                 TextColumn::make('species.name')
                     ->label('Species')
@@ -84,9 +83,10 @@ class TreesTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                SelectFilter::make('tree_category_id')
-                    ->label('Category')
-                    ->relationship('category', 'name')
+                SelectFilter::make('categories')
+                    ->label('Categories')
+                    ->relationship('categories', 'name')
+                    ->multiple()
                     ->searchable()
                     ->preload(),
                 SelectFilter::make('species_id')

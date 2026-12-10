@@ -12,6 +12,7 @@ import { PageHeader } from "@/components/app/page-header";
 import { FixedBotanicalBg } from "@/components/app/fixed-botanical-bg";
 import Wrapper from "@/components/app/wrapper";
 import { useQuoteBasket } from "@/hooks/use-quote-basket";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 import {
     downloadAvailabilityCsv,
     type AvailabilityStockRow,
@@ -27,6 +28,7 @@ export default function AvailabilityList({
     stocks = [],
 }: AvailabilityListProps) {
     const { addItem, openQuoteDrawer } = useQuoteBasket();
+    const settings = useSiteSettings();
 
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedSpecies, setSelectedSpecies] = useState("");
@@ -196,6 +198,7 @@ export default function AvailabilityList({
                     quantity: s.quantity,
                 })),
                 lastUpdatedLabel,
+                siteSettings: settings,
             });
             toast.success("Availability list downloaded as PDF.");
         } catch {

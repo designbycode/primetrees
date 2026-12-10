@@ -4,8 +4,10 @@ import { Minus, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { BUYER_ROLES } from "@/data/nursery-profile";
 import { useQuoteBasket } from "@/hooks/use-quote-basket";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 
 export function QuoteDrawer() {
+    const settings = useSiteSettings();
     const {
         items,
         isOpen,
@@ -72,7 +74,7 @@ export function QuoteDrawer() {
         setTimeout(() => {
             setIsSubmitting(false);
             toast.success(
-                "Trade quote request received. Bruce Stewart and our Paarl sales team will respond within 1 business day.",
+                `Trade quote request received. ${settings.contact_person} and our Paarl sales team will respond within 1 business day.`,
             );
             clearBasket();
             setName("");
@@ -423,10 +425,10 @@ export function QuoteDrawer() {
                             .<br />
                             Direct line:{" "}
                             <a
-                                href="tel:0213005883"
+                                href={settings.phoneHref}
                                 className="font-semibold text-nat-green hover:underline"
                             >
-                                021 300 5883
+                                {settings.phone}
                             </a>
                         </p>
                         <button

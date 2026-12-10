@@ -20,7 +20,7 @@ class TreeCategoryResource extends Resource
 
     protected static \UnitEnum|string|null $navigationGroup = 'Tree Management';
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFolder;
 
     protected static ?string $recordTitleAttribute = 'name';
 

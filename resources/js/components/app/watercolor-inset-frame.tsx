@@ -96,7 +96,7 @@ export function WatercolorInsetFrame({
             <div
                 className={cn(
                     "relative rounded-[6px]",
-                    isDark ? "bg-nat-dark/90" : "bg-nat-surface",
+                    isDark ? "bg-nat-dark/90" : "bg-nat-surface nat-burned-card",
                     innerClassName,
                 )}
             >

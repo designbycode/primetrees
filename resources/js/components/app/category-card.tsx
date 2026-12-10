@@ -11,7 +11,7 @@ export function CategoryCard({ category }: CategoryCardProps) {
     return (
         <Link
             href={`${trees.url()}?category=${category.slug}`}
-            className="group flex flex-col bg-nat-surface border border-nat-line rounded-md overflow-hidden hover:border-nat-green transition-colors shadow-[0_2px_10px_rgba(20,37,28,0.04)]"
+            className="group flex flex-col bg-nat-surface nat-burned-card border border-nat-line rounded-md overflow-hidden hover:border-nat-green transition-colors"
         >
             <div className="flex w-full aspect-5/4 items-center justify-center overflow-hidden">
                 <img

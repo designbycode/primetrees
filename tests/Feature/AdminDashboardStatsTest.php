@@ -23,7 +23,6 @@ test('admin dashboard renders nursery stats overview with model counts', functio
     ]);
 
     $tree = Tree::create([
-        'tree_category_id' => $category->id,
         'species_id' => $species->id,
         'common_name' => 'Outeniqua Yellowwood',
         'botanical_name' => 'Afrocarpus falcatus',
@@ -31,6 +30,7 @@ test('admin dashboard renders nursery stats overview with model counts', functio
         'is_indigenous' => true,
         'is_active' => true,
     ]);
+    $tree->categories()->attach($category->id);
 
     TreeStock::create([
         'tree_id' => $tree->id,
