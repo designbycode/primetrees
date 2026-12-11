@@ -6,7 +6,7 @@ export function MisticoStorySection() {
     return (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6">
-                <div className="overflow-hidden rounded-md border border-nat-line bg-nat-surface-alt nat-burned-card aspect-[4/3]">
+                <div className="overflow-hidden rounded-md border border-nat-line bg-nat-surface-alt nat-burned-card aspect-4/3">
                     <img
                         src="/images/nursery/hero-nursery.jpg"
                         alt="Rows of wholesale trees growing at Mistico Farm in Paarl"

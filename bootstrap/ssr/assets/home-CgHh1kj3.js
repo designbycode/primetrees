@@ -2,12 +2,12 @@ import { Link } from "@inertiajs/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { a as NURSERY_STATS, c as Wrapper, d as availabilityList, m as trees, p as testimonials, s as useQuoteBasket, u as about } from "../ssr.js";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
-import { t as WatercolorInsetFrame } from "./watercolor-inset-frame-MsCOsZ13.js";
+import { t as WatercolorInsetFrame } from "./watercolor-inset-frame-Ck6AZmDg.js";
 import { t as FixedBotanicalBg } from "./fixed-botanical-bg-CrtAZS6o.js";
 import { Autoplay, Navigation as Navigation$1, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 /* empty css                */
-import { t as TestimonialCard } from "./testimonial-card-pxfG76oL.js";
+import { t as TestimonialCard } from "./testimonial-card-DdE7w8Nc.js";
 // resources/js/components/app/about-teaser-section.tsx
 function AboutTeaserSection() {
 	return /* @__PURE__ */ jsx("section", {
@@ -70,7 +70,7 @@ function AvailabilityCalloutSection() {
 						src: "/images/nursery/availability-watercolor-ledger.jpg",
 						alt: "Watercolor illustration of a wholesale tree availability ledger",
 						loading: "lazy",
-						className: "size-24 shrink-0 object-contain mix-blend-multiply"
+						className: "size-24 shrink-0 object-contain mix-blend-multiply brightness-105 contrast-110"
 					}), /* @__PURE__ */ jsxs("div", { children: [
 						/* @__PURE__ */ jsx("p", {
 							className: "nat-eyebrow nat-eyebrow--accent mb-2",
@@ -120,7 +120,7 @@ function CategoryCard({ category }) {
 				children: category.subtitle
 			})] }), /* @__PURE__ */ jsxs("span", {
 				className: "mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-nat-green",
-				children: [/* @__PURE__ */ jsx("span", { children: "View gallery" }), /* @__PURE__ */ jsx(ArrowRight, {
+				children: [/* @__PURE__ */ jsx("span", { children: "View Category" }), /* @__PURE__ */ jsx(ArrowRight, {
 					className: "size-3.5 transition-transform group-hover:translate-x-0.5",
 					"aria-hidden": "true"
 				})]

@@ -80,7 +80,7 @@ function WatercolorInsetFrame({ children, as: Component = "div", variant = "ligh
 					accentClassName: accentColorClass
 				}),
 				/* @__PURE__ */ jsx("div", {
-					className: "relative z-10 h-full",
+					className: "relative h-full",
 					children
 				})
 			]

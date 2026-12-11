@@ -12,7 +12,7 @@ function MisticoStorySection() {
 		children: [/* @__PURE__ */ jsx("div", {
 			className: "lg:col-span-6",
 			children: /* @__PURE__ */ jsx("div", {
-				className: "overflow-hidden rounded-md border border-nat-line bg-nat-surface-alt nat-burned-card aspect-[4/3]",
+				className: "overflow-hidden rounded-md border border-nat-line bg-nat-surface-alt nat-burned-card aspect-4/3",
 				children: /* @__PURE__ */ jsx("img", {
 					src: "/images/nursery/hero-nursery.jpg",
 					alt: "Rows of wholesale trees growing at Mistico Farm in Paarl",

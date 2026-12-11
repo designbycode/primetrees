@@ -1541,15 +1541,15 @@ createServer((page) => createInertiaApp({
 	render: renderToString,
 	title: (title) => title ? `${title} - ${appName}` : appName,
 	resolve: (name) => resolvePageComponent(`./pages/${name}.tsx`, /* #__PURE__ */ Object.assign({
-		"./pages/about.tsx": () => import("./assets/about-M6EyDOZJ.js"),
+		"./pages/about.tsx": () => import("./assets/about-PCj_dD1Z.js"),
 		"./pages/availability-list.tsx": () => import("./assets/availability-list-DQ9t7iBU.js"),
 		"./pages/error.tsx": () => import("./assets/error-B4HCaM41.js"),
-		"./pages/home.tsx": () => import("./assets/home-mZnFzc1r.js"),
+		"./pages/home.tsx": () => import("./assets/home-CgHh1kj3.js"),
 		"./pages/privacy-policy.tsx": () => import("./assets/privacy-policy-BKWPTZIb.js"),
-		"./pages/testimonials.tsx": () => import("./assets/testimonials-D9e-j1Yx.js"),
+		"./pages/testimonials.tsx": () => import("./assets/testimonials-CtZwoJbn.js"),
 		"./pages/trees/index.tsx": () => import("./assets/trees-CPZByL5l.js"),
-		"./pages/trees/show.tsx": () => import("./assets/show-BGp_vVCo.js"),
-		"./pages/visit.tsx": () => import("./assets/visit-Bu1Hgy1r.js")
+		"./pages/trees/show.tsx": () => import("./assets/show-DaXHMc1D.js"),
+		"./pages/visit.tsx": () => import("./assets/visit-Cms-4q0M.js")
 	})),
 	setup: ({ App, props }) => /* @__PURE__ */ jsx(App, { ...props }),
 	layout: (name) => {

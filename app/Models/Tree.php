@@ -13,7 +13,7 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
-#[Fillable(['species_id', 'common_name', 'botanical_name', 'slug', 'short_description', 'description', 'mature_height', 'mature_width', 'growth_rate', 'water_requirement', 'frost_tolerance', 'drought_tolerance', 'flower_colour', 'flowering_season', 'is_evergreen', 'is_indigenous', 'is_featured', 'is_active', 'meta_title', 'meta_description'])]
+#[Fillable(['species_id', 'common_name', 'botanical_name', 'slug', 'short_description', 'description', 'fun_fact', 'mature_height', 'mature_width', 'growth_rate', 'water_requirement', 'frost_tolerance', 'drought_tolerance', 'flower_colour', 'flowering_season', 'is_evergreen', 'is_indigenous', 'is_featured', 'is_active', 'meta_title', 'meta_description'])]
 class Tree extends Model implements HasMedia
 {
     use HasFactory;

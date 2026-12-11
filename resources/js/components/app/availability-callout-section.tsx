@@ -15,7 +15,7 @@ export function AvailabilityCalloutSection() {
                                 src="/images/nursery/availability-watercolor-ledger.jpg"
                                 alt="Watercolor illustration of a wholesale tree availability ledger"
                                 loading="lazy"
-                                className="size-24 shrink-0 object-contain mix-blend-multiply"
+                                className="size-24 shrink-0 object-contain mix-blend-multiply brightness-105 contrast-110"
                             />
                             <div>
                                 <p className="nat-eyebrow nat-eyebrow--accent mb-2">
@@ -38,10 +38,7 @@ export function AvailabilityCalloutSection() {
                             className="nat-btn nat-btn--primary shrink-0"
                         >
                             <span>Open Availability List</span>
-                            <ArrowRight
-                                className="size-4"
-                                aria-hidden="true"
-                            />
+                            <ArrowRight className="size-4" aria-hidden="true" />
                         </Link>
                     </div>
                 </WatercolorInsetFrame>

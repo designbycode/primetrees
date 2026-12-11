@@ -1,4 +1,4 @@
-import { t as WatercolorInsetFrame } from "./watercolor-inset-frame-MsCOsZ13.js";
+import { t as WatercolorInsetFrame } from "./watercolor-inset-frame-Ck6AZmDg.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 // resources/js/components/app/testimonial-card.tsx
 function TestimonialCard({ testimonial, variant = "light", usePreviewQuote = false }) {

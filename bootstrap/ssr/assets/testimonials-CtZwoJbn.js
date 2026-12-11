@@ -4,7 +4,7 @@ import { t as PageHeader } from "./page-header-DfyncVXP.js";
 import { ArrowRight } from "lucide-react";
 import { c as Wrapper, d as availabilityList, m as trees, o as SECTORS_SUPPLIED, s as useQuoteBasket } from "../ssr.js";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
-import { t as TestimonialCard } from "./testimonial-card-pxfG76oL.js";
+import { t as TestimonialCard } from "./testimonial-card-DdE7w8Nc.js";
 // resources/js/components/app/sectors-supplied-section.tsx
 function SectorsSuppliedSection() {
 	const { openQuoteDrawer } = useQuoteBasket();

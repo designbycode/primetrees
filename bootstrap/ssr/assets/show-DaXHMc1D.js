@@ -376,13 +376,25 @@ function TreeShowPage({ tree }) {
 				}),
 				/* @__PURE__ */ jsxs("div", {
 					className: "grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start",
-					children: [/* @__PURE__ */ jsx(TreeGallerySection, {
-						images,
-						commonName: tree.common_name,
-						botanicalName: tree.botanical_name,
-						activeImageIndex,
-						onActiveImageChange: setActiveImageIndex,
-						onOpenLightbox: () => setIsLightboxOpen(true)
+					children: [/* @__PURE__ */ jsxs("div", {
+						className: "lg:col-span-6 space-y-6",
+						children: [/* @__PURE__ */ jsx(TreeGallerySection, {
+							images,
+							commonName: tree.common_name,
+							botanicalName: tree.botanical_name,
+							activeImageIndex,
+							onActiveImageChange: setActiveImageIndex,
+							onOpenLightbox: () => setIsLightboxOpen(true)
+						}), tree.fun_fact && /* @__PURE__ */ jsxs("div", {
+							className: "rounded-md border border-nat-line bg-nat-surface nat-burned-card px-5 py-4 text-sm text-nat-ink",
+							children: [/* @__PURE__ */ jsxs("span", {
+								className: "font-semibold text-nat-green-deep",
+								children: ["Fun fact:", " "]
+							}), /* @__PURE__ */ jsx("span", {
+								className: "text-nat-muted leading-relaxed",
+								children: tree.fun_fact
+							})]
+						})]
 					}), /* @__PURE__ */ jsxs("div", {
 						className: "lg:col-span-6 space-y-8",
 						children: [

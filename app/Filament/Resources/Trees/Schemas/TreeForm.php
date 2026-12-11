@@ -50,6 +50,10 @@ class TreeForm
                             ->columnSpanFull(),
                         Textarea::make('description')
                             ->columnSpanFull(),
+                        Textarea::make('fun_fact')
+                            ->label('Fun Fact')
+                            ->rows(2)
+                            ->columnSpanFull(),
                         SpatieMediaLibraryFileUpload::make('images')
                             ->collection('images')
                             ->multiple()

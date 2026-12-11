@@ -36,6 +36,7 @@ export interface Tree {
     slug: string;
     short_description: string | null;
     description: string | null;
+    fun_fact?: string | null;
     mature_height: string | null;
     mature_width: string | null;
     growth_rate: string | null;

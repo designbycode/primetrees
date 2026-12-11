@@ -166,7 +166,7 @@ export function WatercolorInsetFrame({
                     accentClassName={accentColorClass}
                 />
 
-                <div className="relative z-10 h-full">{children}</div>
+                <div className="relative h-full">{children}</div>
             </div>
         </Component>
     );

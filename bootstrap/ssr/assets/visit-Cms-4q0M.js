@@ -1,6 +1,6 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Clock, MapPin, Phone } from "lucide-react";
-import { t as WatercolorInsetFrame } from "./watercolor-inset-frame-MsCOsZ13.js";
+import { t as WatercolorInsetFrame } from "./watercolor-inset-frame-Ck6AZmDg.js";
 import { c as Wrapper, i as BUYER_ROLES, r as useSiteSettings } from "../ssr.js";
 import { t as PageHeader } from "./page-header-DfyncVXP.js";
 import { t as FixedBotanicalBg } from "./fixed-botanical-bg-CrtAZS6o.js";

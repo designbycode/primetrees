@@ -31,7 +31,7 @@ export function CategoryCard({ category }: CategoryCardProps) {
                     </p>
                 </div>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-nat-green">
-                    <span>View gallery</span>
+                    <span>View Category</span>
                     <ArrowRight
                         className="size-3.5 transition-transform group-hover:translate-x-0.5"
                         aria-hidden="true"

@@ -85,14 +85,27 @@ export default function TreeShowPage({ tree }: TreeShowProps) {
                 </nav>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-                    <TreeGallerySection
-                        images={images}
-                        commonName={tree.common_name}
-                        botanicalName={tree.botanical_name}
-                        activeImageIndex={activeImageIndex}
-                        onActiveImageChange={setActiveImageIndex}
-                        onOpenLightbox={() => setIsLightboxOpen(true)}
-                    />
+                    <div className="lg:col-span-6 space-y-6">
+                        <TreeGallerySection
+                            images={images}
+                            commonName={tree.common_name}
+                            botanicalName={tree.botanical_name}
+                            activeImageIndex={activeImageIndex}
+                            onActiveImageChange={setActiveImageIndex}
+                            onOpenLightbox={() => setIsLightboxOpen(true)}
+                        />
+
+                        {tree.fun_fact && (
+                            <div className="rounded-md border border-nat-line bg-nat-surface nat-burned-card px-5 py-4 text-sm text-nat-ink">
+                                <span className="font-semibold text-nat-green-deep">
+                                    Fun fact:{" "}
+                                </span>
+                                <span className="text-nat-muted leading-relaxed">
+                                    {tree.fun_fact}
+                                </span>
+                            </div>
+                        )}
+                    </div>
 
                     <div className="lg:col-span-6 space-y-8">
                         <div>
